@@ -279,7 +279,14 @@ dialog small{display:block;color:var(--soft);font-size:13px;margin-top:4px;font-
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var muted=false,target=null;
 function editing(){return document.body.classList.contains('editing')}
-function speak(t){if(muted||!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}
+/* 가장 자연스러운 한국어 목소리 고르기: Edge의 Natural(선희 · 인준) → 구글 → 기본 */
+var voice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;var vs=speechSynthesis.getVoices().filter(function(v){return /^ko/i.test(v.lang)});
+  function f(re){return vs.filter(function(v){return re.test(v.name)})[0]}
+  voice=f(/SunHi.*(Natural|Online)/i)||f(/(Natural|Online)/i)||f(/Google/i)||vs[0]||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t){if(muted||!('speechSynthesis' in window))return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';
+  if(voice)u.voice=voice;u.rate=voice&&/Natural|Online/i.test(voice.name)?.95:.85;speechSynthesis.speak(u)}
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.15}):null;
 function watch(){$$('.card').forEach(function(c){io?io.observe(c):c.classList.add('show')})}watch();
 function progress(){var cs=$$('.card'),d=cs.filter(function(c){return c.classList.contains('done')}).length;
