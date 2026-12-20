@@ -246,7 +246,7 @@ dialog small{display:block;color:var(--soft);font-size:13px;margin-top:4px;font-
       <h2 class="jua" data-edit>주문 듣기 게임</h2>
       <div class="panel">
         <button class="listen" id="listen">🔊 손님 주문 듣기</button>
-        <div class="menu" id="menu">
+        <div class="menu" id="menu" data-ask="{} 한 잔 주세요." data-ok="맞아요! &quot;{} 한 잔 맞으세요?&quot;">
           <div class="item"><div class="mi" data-edit>☕</div><div class="mn" data-edit>아메리카노</div></div>
           <div class="item"><div class="mi" data-edit>🥛</div><div class="mn" data-edit>라테</div></div>
           <div class="item"><div class="mi" data-edit>🍵</div><div class="mn" data-edit>유자차</div></div>
@@ -324,7 +324,7 @@ markMe();
 /* 주문 게임 */
 var want=null;
 $('#listen').onclick=function(){var items=$$('#menu .item');$$('#menu .item').forEach(function(i){i.classList.remove('good','bad')});
-  want=items[Math.floor(Math.random()*items.length)];speak($('.mn',want).textContent+' 한 잔 주세요.');
+  want=items[Math.floor(Math.random()*items.length)];speak(($('#menu').dataset.ask||'{} 주세요.').replace('{}',$('.mn',want).textContent));
   $('#result').textContent='어떤 메뉴일까요? 눌러 봐요.'};
 
 document.addEventListener('click',function(e){
@@ -337,7 +337,7 @@ document.addEventListener('click',function(e){
   if(t.closest('#swap')){meStaff=!meStaff;markMe();return}
   var it=t.closest('#menu .item');
   if(it&&!editing()){if(!want){$('#result').textContent='먼저 🔊 손님 주문 듣기를 눌러요.';return}
-    var ok=it===want;it.classList.add(ok?'good':'bad');var m=ok?'맞아요! "'+$('.mn',it).textContent+' 한 잔 맞으세요?"':'다시 들어 볼까요?';
+    var ok=it===want;it.classList.add(ok?'good':'bad');var m=ok?($('#menu').dataset.ok||'맞아요!').replace('{}',$('.mn',it).textContent):'다시 들어 볼까요?';
     $('#result').textContent=m;speak(ok?'맞아요!':'다시 들어 볼까요?');if(!ok)setTimeout(function(){it.classList.remove('bad')},600);return}
   if(t.closest('.flip')&&q){q.dataset.a=q.dataset.a==='o'?'x':'o';t.closest('.flip').textContent='정답 바꾸기 (지금: '+q.dataset.a.toUpperCase()+')';return}
   var ob=t.closest('.ox button');
