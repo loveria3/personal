@@ -17,7 +17,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;
   font-size:16.5px;line-height:1.7;letter-spacing:-.01em;word-break:keep-all}
 a{color:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:44px 20px 72px}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 32px 72px}
 
 /* 머리 */
 .hero{background:var(--navy);color:#fff;border-radius:24px;padding:34px 32px 30px;box-shadow:var(--shadow)}
@@ -63,6 +63,14 @@ h2 small{font-size:14px;font-weight:500;color:var(--sub)}
 .ic.g{background:#e6f5ef;color:var(--green)}
 .ic.y{background:#fff6d6}
 .ic.t{background:#f1f2f4}
+@media(min-width:900px){
+  .lessons{grid-template-columns:repeat(3,1fr)}
+  .lessons .card{flex-direction:column;align-items:flex-start;padding:26px 24px}
+  .lessons .go{display:none}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:44px 48px 40px}
+  .hero h1{font-size:36px}
+}
 @media(max-width:640px){
   .wrap{padding:24px 14px 56px}
   .hero{padding:26px 22px;border-radius:20px}
