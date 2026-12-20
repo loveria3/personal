@@ -67,3 +67,13 @@ document.querySelectorAll('button.cp').forEach(function(b){
     else{fb(t,ok);}
   });
 });
+// 1229: 글 속 짧은 프롬프트(.say)도 눌러서 복사
+document.querySelectorAll('.say').forEach(function(s){
+  if(LOCK)return;
+  s.setAttribute('role','button');s.setAttribute('tabindex','0');s.title='눌러서 복사';
+  function go(){var t=s.innerText.trim();
+    var ok=function(){s.classList.add('copied');setTimeout(function(){s.classList.remove('copied');},1200);};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){fb(t,ok);});}else{fb(t,ok);}}
+  s.addEventListener('click',go);
+  s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+});

@@ -6,418 +6,202 @@
 <title>AI 활용 웹교안 제작 — 한국재활데이케어센터 종사자 워크숍</title>
 <meta name="author" content="강지애">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --stone:#E4E5DF;
-  --surface:#F7F7F4;
-  --ink:#21231F;
-  --moss:#6B7263;
-  --canola:#F2C230;
-  --line:rgba(33,35,31,.16);
-  --sans:"Pretendard Variable",Pretendard,system-ui,-apple-system,sans-serif;
-  --num:"Space Grotesk",var(--sans);
+  --ink:#1d2129; --sub:#646b75; --line:#e6e8eb; --bg:#f6f7f8; --card:#fff;
+  --navy:#1f3864; --navy-soft:#eef2f9; --yel:#ffd84d; --green:#0b7a5e;
+  --r:18px; --shadow:0 1px 2px rgba(20,30,50,.04),0 4px 14px rgba(20,30,50,.05);
 }
-
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  background:var(--stone);
-  color:var(--ink);
-  font-family:var(--sans);
-  line-height:1.6;
-  letter-spacing:-.01em;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  font-size:16.5px;line-height:1.7;letter-spacing:-.01em;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:44px 20px 72px}
+
+/* 머리 */
+.hero{background:var(--navy);color:#fff;border-radius:24px;padding:34px 32px 30px;box-shadow:var(--shadow)}
+.hero .kicker{display:inline-block;font-size:14px;font-weight:700;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;margin:0 0 14px}
+.hero h1{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:0}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{margin:12px 0 0;color:#d6deec;font-size:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.hero .meta span{font-size:14px;font-weight:600;background:#fff;color:var(--navy);border-radius:999px;padding:5px 12px}
+.hero .by{font-size:14.5px;color:#d6deec}
+.hero .by a{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid var(--yel)}
+
+/* 구역 제목 */
+h2{font-size:20px;letter-spacing:-.02em;margin:40px 4px 14px;display:flex;align-items:center;gap:10px}
+h2 small{font-size:14px;font-weight:500;color:var(--sub)}
+
+/* 카드 공통 */
+.card{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px 20px;text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:#c9d3e3;box-shadow:0 8px 24px rgba(20,30,50,.09)}
+.card:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--navy-soft);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.body{flex:1;min-width:0}
+.label{display:block;font-size:14px;font-weight:600;color:var(--sub)}
+.title{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;margin:2px 0 0}
+.desc{display:block;font-size:15px;color:var(--sub);margin:4px 0 0}
+.go{flex:none;color:#9aa3b0;font-size:20px;transition:transform .2s,color .2s}
+.card:hover .go{transform:translateX(3px);color:var(--navy)}
+
+/* 수업 카드 */
+.lessons{display:grid;gap:12px}
+.lessons .card{padding:22px 22px}
+.lessons .ic{width:60px;height:60px;font-size:26px;background:var(--navy);color:#fff}
+.lessons .ready .ic{background:var(--yel);color:var(--navy)}
+.lessons .title{font-size:19px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;background:var(--yel);color:var(--navy);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+
+/* 그리드 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{align-items:flex-start}
+.grid .ic{width:46px;height:46px;font-size:21px;border-radius:14px}
+.ic.g{background:#e6f5ef;color:var(--green)}
+.ic.y{background:#fff6d6}
+.ic.t{background:#f1f2f4}
+@media(max-width:640px){
+  .wrap{padding:24px 14px 56px}
+  .hero{padding:26px 22px;border-radius:20px}
+  .hero h1{font-size:25px}
+  .grid{grid-template-columns:1fr}
+  .card{padding:16px}
 }
 
-.wrap{max-width:760px;margin:0 auto;padding:64px 24px 96px}
+footer{margin:44px 4px 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--sub);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
+footer a{color:var(--navy);font-weight:700;text-decoration:none}
 
-/* ── 머리말 ───────────────────────────── */
-.masthead{margin-bottom:48px}
-.eyebrow{
-  font-family:var(--num);
-  font-size:12px;font-weight:700;
-  letter-spacing:.18em;text-transform:uppercase;
-  color:var(--moss);
-  margin:0 0 14px;
-}
-.masthead h1{
-  font-size:clamp(34px,8vw,52px);
-  font-weight:800;
-  letter-spacing:-.035em;
-  line-height:1.12;
-  margin:0 0 14px;
-}
-.masthead h1 em{
-  font-style:normal;
-  background:linear-gradient(to top,var(--canola) 34%,transparent 34%);
-  padding:0 .06em;
-}
-.lead{margin:0;color:var(--moss);font-size:16px;max-width:36em}
-
-/* ── 강사 표기 ─────────────────────────── */
-.by{margin:16px 0 0;font-size:15px;color:var(--moss)}
-.by a{
-  color:var(--ink);
-  font-weight:700;
-  text-decoration:none;
-  background:linear-gradient(to top,var(--canola) 30%,transparent 30%);
-  padding:0 .12em;
-  transition:background-size .25s ease;
-}
-.by a:hover,.by a:focus-visible{
-  background:linear-gradient(to top,var(--canola) 100%,transparent 100%);
-}
-.by .go{font-family:var(--num);font-size:13px;margin-left:2px}
-
-/* ── 차시 목록 ─────────────────────────── */
-.rail{
-  list-style:none;
-  margin:0;padding:0;
-  border-top:1px solid var(--line);
-}
-.rail li{border-bottom:1px solid var(--line)}
-
-.card{
-  display:grid;
-  grid-template-columns:76px 1fr 28px;
-  align-items:center;
-  gap:8px;
-  padding:22px 12px 22px 4px;
-  text-decoration:none;
-  color:inherit;
-  background:transparent;
-  transition:background .28s ease,padding .28s ease;
-}
-.card:hover,.card:focus-visible{
-  background:var(--surface);
-  padding-left:16px;
-}
-.card:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-
-.no{
-  font-family:var(--num);
-  font-size:40px;font-weight:700;
-  line-height:1;
-  letter-spacing:-.04em;
-  color:transparent;
-  -webkit-text-stroke:1.5px var(--ink);
-  transition:color .28s ease,-webkit-text-stroke-color .28s ease;
-}
-.card:hover .no,.card:focus-visible .no{
-  color:var(--canola);
-  -webkit-text-stroke-color:var(--ink);
-}
-
-.label{
-  font-size:12px;font-weight:600;
-  letter-spacing:.06em;
-  color:var(--moss);
-  margin:0 0 3px;
-}
-.title{
-  font-size:19px;font-weight:700;
-  letter-spacing:-.025em;
-  margin:0;
-}
-.desc{
-  font-size:14px;
-  color:var(--moss);
-  margin:4px 0 0;
-}
-
-.arrow{
-  font-family:var(--num);
-  font-size:18px;
-  color:var(--moss);
-  text-align:right;
-  transition:transform .28s ease,color .28s ease;
-}
-.card:hover .arrow,.card:focus-visible .arrow{
-  transform:translateX(4px);
-  color:var(--ink);
-}
-
-/* ── 꼬리말 ───────────────────────────── */
-.foot{
-  margin-top:44px;
-  padding-top:20px;
-  border-top:1px solid var(--line);
-  font-size:13px;
-  color:var(--moss);
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px 16px;
-  justify-content:space-between;
-}
-.foot a{color:var(--moss)}
-
-/* ── 등장 효과 ─────────────────────────── */
 @media (prefers-reduced-motion:no-preference){
-  .rail li{opacity:0;transform:translateY(10px);animation:rise .5s ease forwards}
-  .rail li:nth-child(1){animation-delay:.05s}
-  .rail li:nth-child(2){animation-delay:.11s}
-  .rail li:nth-child(3){animation-delay:.17s}
-  .rail li:nth-child(4){animation-delay:.23s}
-  .rail li:nth-child(5){animation-delay:.29s}
-  .rail li:nth-child(6){animation-delay:.35s}
-  .rail li:nth-child(7){animation-delay:.41s}
-  .rail li:nth-child(8){animation-delay:.47s}
-  @keyframes rise{to{opacity:1;transform:none}}
-}
-
-/* ── 7차시(집에서) ─────────────────────── */
-.rail li.home .no{-webkit-text-stroke-color:var(--moss)}
-.rail li.home .card:hover .no,.rail li.home .card:focus-visible .no{
-  -webkit-text-stroke-color:var(--ink);
-}
-.tag{
-  display:inline-block;
-  font-size:11px;font-weight:700;
-  letter-spacing:.04em;
-  color:var(--moss);
-  border:1px solid var(--line);
-  border-radius:3px;
-  padding:1px 6px;
-  margin-left:6px;
-  vertical-align:2px;
-}
-
-/* ── 참고 자료 ─────────────────────────── */
-.extra{margin-top:46px}
-.extra-head{
-  display:flex;align-items:baseline;gap:10px;
-  margin:0 0 14px;
-}
-.extra-head h2{
-  font-size:15px;font-weight:700;
-  letter-spacing:-.015em;
-  margin:0;
-}
-.extra-head .k{
-  font-family:var(--num);
-  font-size:11px;font-weight:700;
-  letter-spacing:.18em;text-transform:uppercase;
-  color:var(--moss);
-}
-.ref{
-  display:grid;
-  grid-template-columns:1fr 28px;
-  align-items:center;
-  gap:8px;
-  padding:20px 12px 20px 16px;
-  border:1px solid var(--line);
-  border-radius:4px;
-  background:var(--surface);
-  text-decoration:none;
-  color:inherit;
-  transition:border-color .28s ease,transform .28s ease;
-}
-.ref:hover,.ref:focus-visible{
-  border-color:var(--ink);
-  transform:translateY(-2px);
-}
-.ref:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.ref .label{margin:0 0 4px}
-.ref .title em{
-  font-style:normal;
-  background:linear-gradient(to top,var(--canola) 30%,transparent 30%);
-  padding:0 .1em;
-}
-.ref .desc{margin:5px 0 0}
-.ref .url{
-  font-family:var(--num);
-  font-size:12px;
-  color:var(--moss);
-  margin:9px 0 0;
-  word-break:break-all;
-}
-.ref .arrow{align-self:center}
-.refs{display:grid;gap:10px}
-.ref:hover .arrow,.ref:focus-visible .arrow{
-  transform:translateX(4px);
-  color:var(--ink);
-}
-
-@media (max-width:520px){
-  .wrap{padding:44px 18px 72px}
-  .card{grid-template-columns:58px 1fr 20px;padding:18px 8px}
-  .no{font-size:32px}
-  .title{font-size:17px}
-  .ref{grid-template-columns:1fr 20px;padding:18px 8px 18px 12px}
+  .card{animation:rise .45s ease both}
+  .lessons .card:nth-child(2){animation-delay:.05s}.lessons .card:nth-child(3){animation-delay:.1s}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 }
 </style>
 </head>
 <body>
 <main class="wrap">
 
-  <header class="masthead">
-    <p class="eyebrow">Claude &nbsp;·&nbsp; 2 sessions &nbsp;·&nbsp; 12.29</p>
+  <header class="hero">
+    <span class="kicker">종사자 워크숍 3교시</span>
     <h1>내 수업은 내가 만든다<br><em>프롬프트 · PPT · 웹교안 · QR</em></h1>
-    <p class="lead">한국재활데이케어센터 종사자 워크숍 3교시 — AI 활용 웹교안 제작. 수업은 무료 클로드로, 그림은 챗GPT로 만들어 옵니다. 사전 질의에서 나온 질문을 차시와 추가 실습에 나눠 담았어요.<br>2026년 12월 29일(화) 16:00~18:00</p>
-    <p class="by">만든 사람 —
-      <a href="https://loveria3.github.io/profile/" target="_blank" rel="noopener">강사 강지애</a><span class="go"> ↗</span>
-    </p>
+    <p>수업은 무료 클로드로, 그림은 챗GPT로 만들어 옵니다. 사전 질의에서 나온 질문을 차시와 추가 실습에 나눠 담았어요.</p>
+    <div class="meta"><span>📅 12월 29일(화)</span><span>⏰ 16:00~18:00</span><span>📍 슬로우 3층</span></div>
+    <p class="by">한국재활데이케어센터 · 강사 <a href="https://loveria3.github.io/profile/" target="_blank" rel="noopener">강지애 ↗</a></p>
   </header>
 
-  <ul class="rail">
-    <li class="home">
-      <a class="card" href="ready.html">
-        <span class="no">✓</span>
-        <span>
-          <span class="label">수업 전날까지 · 10분<span class="tag">먼저</span></span>
-          <p class="title">수업 전 준비 — 클로드 가입 · 챗GPT 로그인</p>
-          <p class="desc">구글 계정으로 가입 · 기능 켜기 · 가져올 것</p>
-        </span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="1.html">
-        <span class="no">01</span>
-        <span>
-          <span class="label">1차시 · 16:00~16:55</span>
-          <p class="title">설계도를 그리다 — 프롬프트 · 수업안 · PPT</p>
-          <p class="desc">프롬프트 다섯 칸 · 커리큘럼과 수업안 · PPT 파일</p>
-        </span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </li>
-    <li>
-      <a class="card" href="2.html">
-        <span class="no">02</span>
-        <span>
-          <span class="label">2차시 · 17:05~18:00</span>
-          <p class="title">손에 쥐는 교안 — 웹교안 · 그림 · 고치기 · QR</p>
-          <p class="desc">웹교안 · 챗GPT 캐릭터 그림 · ✏️ 코드 없이 고치기 · QR</p>
-        </span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </li>
-  </ul>
+  <h2>수업 <small>차례대로</small></h2>
+  <div class="lessons">
+    <a class="card ready" href="ready.html">
+      <span class="ic">✓</span>
+      <span class="body"><span class="label">수업 전날까지 · 10분<span class="chip">먼저</span></span>
+        <span class="title">수업 전 준비</span>
+        <span class="desc">클로드 가입 · 챗GPT 로그인 · 가져올 것</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="card" href="1.html">
+      <span class="ic">1</span>
+      <span class="body"><span class="label">1차시 · 16:00~16:55</span>
+        <span class="title">설계도를 그리다 — 프롬프트 · 수업안 · PPT</span>
+        <span class="desc">프롬프트 다섯 칸 · 커리큘럼과 수업안 · PPT 파일</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+    <a class="card" href="2.html">
+      <span class="ic">2</span>
+      <span class="body"><span class="label">2차시 · 17:05~18:00</span>
+        <span class="title">손에 쥐는 교안 — 웹교안 · 그림 · 고치기 · QR</span>
+        <span class="desc">웹교안 · 챗GPT 캐릭터 그림 · ✏️ 코드 없이 고치기 · QR</span></span>
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </div>
 
-  <section class="extra" id="extra">
-    <div class="extra-head">
-      <span class="k">More practice</span>
-      <h2>추가 실습 — 질문이 많았던 것끼리 묶었어요</h2>
-    </div>
-    <div class="refs">
-    <a class="ref" href="extra-prompt.html">
-      <span>
-        <span class="label">추가 ① · 질문 쓰기가 어렵다 · 자료 모으기</span>
-        <p class="title"><em>프롬프트 다섯 칸 연습장</em></p>
-        <p class="desc">빈칸 채우면 완성 · 자료 모으기 · 고쳐 달라는 말</p>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
+  <h2 id="extra">추가 실습 <small>질문이 많았던 것끼리</small></h2>
+  <div class="grid">
+    <a class="card" href="extra-prompt.html">
+      <span class="ic">🧭</span>
+      <span class="body"><span class="label">추가 ① · 질문 쓰기</span>
+        <span class="title">프롬프트 다섯 칸 연습장</span>
+        <span class="desc">빈칸 채우면 완성 · 자료 모으기 · 고쳐 달라는 말</span></span>
     </a>
-    <a class="ref" href="extra-topics.html">
-      <span>
-        <span class="label">추가 ② · 만들고 싶은 주제</span>
-        <p class="title"><em>주제별 교안 틀 8가지</em></p>
-        <p class="desc">손 씻기 · 요리 · 체조 · 역할극 · 보드게임 · 공예 · 음악 · 직원 교육</p>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
+    <a class="card" href="extra-topics.html">
+      <span class="ic">📚</span>
+      <span class="body"><span class="label">추가 ② · 만들고 싶은 주제</span>
+        <span class="title">주제별 교안 틀 8가지</span>
+        <span class="desc">손 씻기 · 요리 · 체조 · 역할극 · 보드게임 · 공예 · 음악 · 직원 교육</span></span>
     </a>
-    <a class="ref" href="extra-media.html">
-      <span>
-        <span class="label">추가 ③ · 그림과 영상 · 챗GPT</span>
-        <p class="title"><em>챗GPT로 그림책 · 영상</em></p>
-        <p class="desc">같은 캐릭터 · 인쇄 그림책 · 읽어 주는 그림책 · 영상 · 얼굴과 동작</p>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
+    <a class="card" href="extra-media.html">
+      <span class="ic g">🎨</span>
+      <span class="body"><span class="label">추가 ③ · 챗GPT</span>
+        <span class="title">그림책 · 영상</span>
+        <span class="desc">같은 캐릭터 · 인쇄 그림책 · 읽어 주는 그림책 · 얼굴과 동작</span></span>
     </a>
-    <a class="ref" href="extra-skill.html">
-      <span>
-        <span class="label">추가 ④ · 다음엔 한 줄로</span>
-        <p class="title"><em>나만의 교안 스킬</em></p>
-        <p class="desc">오늘 만든 방법을 easy-lesson 스킬로 저장하고 주제 한 줄로 새 교안</p>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
+    <a class="card" href="extra-skill.html">
+      <span class="ic">🧩</span>
+      <span class="body"><span class="label">추가 ④ · 다음엔 한 줄로</span>
+        <span class="title">나만의 교안 스킬</span>
+        <span class="desc">오늘 만든 방법을 스킬로 저장하고 주제 한 줄로 새 교안</span></span>
     </a>
-    <a class="ref" href="gpt.html">
-      <span>
-        <span class="label">수업 뒤 · 챗GPT만 쓰는 분</span>
-        <p class="title"><em>🟢 챗GPT로 따라 하기</em></p>
-        <p class="desc">같은 프롬프트로 챗GPT에서 — 되는 것 · 대신하는 방법</p>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
+    <a class="card" href="gpt.html">
+      <span class="ic g">🟢</span>
+      <span class="body"><span class="label">수업 뒤 · 챗GPT만 쓰는 분</span>
+        <span class="title">챗GPT로 따라 하기</span>
+        <span class="desc">같은 프롬프트로 — 되는 것 · 대신하는 방법</span></span>
     </a>
-    </div>
-  </section>
+    <a class="card" href="vercel-help.html">
+      <span class="ic">🌐</span>
+      <span class="body"><span class="label">2차시 · 4번</span>
+        <span class="title">버셀로 내 주소 받기</span>
+        <span class="desc">화면으로 따라 하기 · 고쳐 다시 올리기</span></span>
+    </a>
+  </div>
 
-  <section class="extra">
-    <div class="extra-head">
-      <span class="k">Materials</span>
-      <h2>수업에 쓰는 자료 · 비상용</h2>
-    </div>
-    <div class="refs">
-    <a class="ref" href="cafe-sample.html">
-      <span>
-        <span class="label">2차시 완성 예시 · 비상용</span>
-        <p class="title"><em>카페 손님 맞이 — 고쳐 쓰는 웹교안</em></p>
-        <p class="desc">듣기 · 다 했어요 · 힌트 퀴즈 · 글자 크게 · 소리 끄기 · ✏️ 고치기</p>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
+  <h2>자료 <small>내려받기 · 비상용</small></h2>
+  <div class="grid">
+    <a class="card" href="cafe-sample.html">
+      <span class="ic y">☕</span>
+      <span class="body"><span class="label">2차시 완성 예시</span>
+        <span class="title">카페 손님 맞이 웹교안</span>
+        <span class="desc">듣기 · 힌트 퀴즈 · 글자 크게 · ✏️ 고치기</span></span>
     </a>
-    <a class="ref" href="files/cafe-lesson1.pptx" download="카페_1회기_비상용.pptx">
-      <span>
-        <span class="label">1차시 비상용 · QR 넣기</span>
-        <p class="title"><em>카페 1회기 PPT (8장)</em></p>
-        <p class="desc">큰 글씨 · 말풍선 · 슬라이드 노트 · 마지막 장에 QR 넣을 자리</p>
-      </span>
-      <span class="arrow" aria-hidden="true">↓</span>
+    <a class="card" href="files/cafe-lesson1.pptx" download="카페_1회기_비상용.pptx">
+      <span class="ic y">📊</span>
+      <span class="body"><span class="label">1차시 비상용 · PPTX ↓</span>
+        <span class="title">카페 1회기 PPT (8장)</span>
+        <span class="desc">큰 글씨 · 말풍선 · 노트 · QR 넣을 자리</span></span>
     </a>
-    <a class="ref" href="files/target-card.txt" download="대상카드.txt">
-      <span>
-        <span class="label">1차시 실습 자료</span>
-        <p class="title"><em>대상 카드 (TXT)</em></p>
-        <p class="desc">카페 직무 예시 — 내 수업에 맞게 고쳐 쓰는 7줄 카드</p>
-      </span>
-      <span class="arrow" aria-hidden="true">↓</span>
+    <a class="card" href="files/target-card.txt" download="대상카드.txt">
+      <span class="ic y">🗂</span>
+      <span class="body"><span class="label">1차시 · TXT ↓</span>
+        <span class="title">대상 카드</span>
+        <span class="desc">내 수업에 맞게 고쳐 쓰는 7줄 카드</span></span>
     </a>
-    <a class="ref" href="files/easy-guide.txt" download="쉬운교안지침.txt">
-      <span>
-        <span class="label">1·2차시 실습 자료</span>
-        <p class="title"><em>쉬운 교안 지침 (TXT)</em></p>
-        <p class="desc">한 문장 한 가지 · 큰 글씨 · 그림과 함께 · 개인정보 금지</p>
-      </span>
-      <span class="arrow" aria-hidden="true">↓</span>
+    <a class="card" href="files/easy-guide.txt" download="쉬운교안지침.txt">
+      <span class="ic y">📏</span>
+      <span class="body"><span class="label">1·2차시 · TXT ↓</span>
+        <span class="title">쉬운 교안 지침</span>
+        <span class="desc">한 문장 한 가지 · 큰 글씨 · 개인정보 금지</span></span>
     </a>
-    <a class="ref" href="vercel-help.html">
-      <span>
-        <span class="label">2차시 · 4번</span>
-        <p class="title"><em>버셀로 내 주소 받기 — 화면으로 따라 하기</em></p>
-        <p class="desc">가입 · 끌어다 놓기 · 주소 확인 · 고쳐 다시 올리기</p>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
+    <a class="card" href="sample-store.html">
+      <span class="ic t">🛒</span>
+      <span class="body"><span class="label">다른 예시</span>
+        <span class="title">편의점에서 물건 사기</span>
+        <span class="desc">같은 틀로 주제만 바꾼 예</span></span>
     </a>
-    <a class="ref" href="teacher.html">
-      <span>
-        <span class="label">강사용</span>
-        <p class="title"><em>리허설 점검표</em></p>
-        <p class="desc">수업 전 무료 계정으로 눌러 볼 것 · 현장 준비</p>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
+    <a class="card" href="teacher.html">
+      <span class="ic t">🧪</span>
+      <span class="body"><span class="label">강사용</span>
+        <span class="title">리허설 점검표</span>
+        <span class="desc">수업 전 무료 계정으로 눌러 볼 것</span></span>
     </a>
-    <a class="ref" href="sample-store.html">
-      <span>
-        <span class="label">다른 예시</span>
-        <p class="title"><em>편의점에서 물건 사기 — 웹교안</em></p>
-        <p class="desc">같은 틀로 주제만 바꾼 예</p>
-      </span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-    </div>
-  </section>
+  </div>
 
-  <footer class="foot">
-    <span>AI 교안 제작 특강 · 만든 사람
-      <a href="https://loveria3.github.io/profile/" target="_blank" rel="noopener"><b>강사 강지애</b></a></span>
+  <footer>
+    <span>AI 교안 제작 · 만든 사람 <a href="https://loveria3.github.io/profile/" target="_blank" rel="noopener">강사 강지애</a></span>
     <span>2026년 12월 기준 · AI 메뉴 이름은 바뀔 수 있어요</span>
   </footer>
-
 </main>
 </body>
 </html>
