@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카페 손님 맞이 — 쉬운 웹교안</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1ea;color:#2b1d14;font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;font-size:24px;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;align-items:center;gap:14px}
+.top svg{width:96px;height:96px;flex:none}
+h1{font-size:32px;margin:0;line-height:1.3}
+.sub{font-size:21px;margin:4px 0 0;color:#6b4f3a}
+#cheer{display:none;background:#ffd84d;border-radius:20px;padding:16px;text-align:center;font-size:28px;font-weight:800;margin:16px 0 0}
+#cheer.on{display:block;animation:pop .5s ease}
+.cards{display:grid;gap:16px;margin-top:18px}
+.card{background:#fff;border:3px solid #e8dccd;border-radius:22px;padding:18px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,border-color .3s,background .3s}
+.card.show{opacity:1;transform:none}
+.card.done{border-color:#2f8f5b;background:#f0fbf4}
+.photo{height:170px;border-radius:16px;background:#f3e7d8;display:flex;align-items:center;justify-content:center;font-size:84px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.step{display:inline-block;background:#6b3e1f;color:#fff;border-radius:12px;padding:2px 14px;font-size:20px;font-weight:700;margin:12px 0 4px}
+.card p{margin:4px 0;font-weight:700}
+.say-line{background:#fff6d6;border-radius:12px;padding:6px 12px;display:inline-block;margin-top:6px}
+.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+button{font:inherit;font-size:21px;font-weight:800;border:0;border-radius:16px;padding:12px 16px;cursor:pointer;min-height:58px}
+.b-say{background:#f1e4d3;color:#2b1d14}
+.b-ok{background:#6b3e1f;color:#fff}
+.card.done .b-ok{background:#2f8f5b}
+h2{font-size:28px;margin:34px 0 12px}
+.q{background:#fff;border:3px solid #e8dccd;border-radius:22px;padding:18px;margin-bottom:14px}
+.q .qt{margin:0 0 12px;font-weight:700}
+.ox{display:flex;gap:12px}
+.ox button{flex:1;font-size:40px;min-height:80px;background:#f6efe6;color:#2b1d14}
+.hint{margin-top:10px}
+.hint summary{cursor:pointer;font-size:20px;font-weight:700;color:#8a5a2b;list-style:none}
+.hint summary::-webkit-details-marker{display:none}
+.hint p{margin:8px 0 0;font-size:21px;animation:pop .4s ease}
+.ans{margin-top:10px;font-weight:800;font-size:22px}
+.ans.good{color:#2f8f5b}.ans.bad{color:#b4541a}
+.wave{transform-origin:70px 62px;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+footer{margin-top:36px;font-size:15px;color:#8a7360;text-align:center}
+/* 선생님용 고치기 */
+#tools{margin-top:24px;text-align:center}
+#tools button{font-size:16px;min-height:44px;padding:8px 14px;background:#e9e2d9;color:#5a4636;margin:4px}
+#editbar{display:none;position:sticky;top:0;z-index:9;background:#2b1d14;color:#fff;border-radius:0 0 16px 16px;padding:10px 12px;font-size:16px}
+body.editing #editbar{display:block}
+#editbar b{color:#ffd84d}
+#editbar button{font-size:15px;min-height:40px;padding:6px 12px;margin:4px 4px 0 0;background:#ffd84d;color:#2b1d14}
+body.editing [data-edit]{outline:2px dashed #e0a100;outline-offset:3px;border-radius:6px;background:#fffbea}
+body.editing .photo{outline:3px dashed #e0a100;cursor:pointer;position:relative}
+body.editing .photo::after{content:"📷 눌러서 사진 바꾸기";position:absolute;bottom:8px;left:8px;background:#2b1d14;color:#fff;font-size:14px;padding:3px 8px;border-radius:8px}
+.edit-only{display:none}
+body.editing .edit-only{display:inline-block}
+.edit-only{font-size:15px!important;min-height:40px!important;padding:6px 12px!important;background:#ffe8a3!important;color:#2b1d14!important}
+@media(min-width:900px){.wrap{max-width:1040px}.cards{grid-template-columns:1fr 1fr 1fr}body{font-size:26px}h1{font-size:42px}}
+</style>
+</head>
+<body>
+<div id="editbar">✏️ <b>고치기 모드</b> — 점선 글자를 눌러 고치고, 사진 칸을 눌러 바꾸세요.
+  <div><button id="addCard">＋ 카드 추가</button><button id="save">💾 새 파일로 저장 (index.html)</button><button id="endEdit">✔ 고치기 끝</button></div></div>
+<div class="wrap">
+  <div class="top">
+    <!-- 캐릭터: 모든 장면에 같은 그림을 다시 씁니다 -->
+    <svg viewBox="0 0 120 120" aria-label="카페 직원 캐릭터 슬로우">
+      <circle cx="60" cy="60" r="58" fill="#f3e7d8"/>
+      <rect x="34" y="70" width="52" height="40" rx="14" fill="#6b3e1f"/>
+      <rect x="46" y="74" width="28" height="30" rx="6" fill="#fff"/>
+      <circle cx="60" cy="46" r="22" fill="#ffd9b8"/>
+      <path d="M38 40 Q60 14 82 40 Q72 30 60 30 Q48 30 38 40Z" fill="#3a2414"/>
+      <circle cx="52" cy="47" r="3" fill="#2b1d14"/><circle cx="68" cy="47" r="3" fill="#2b1d14"/>
+      <path d="M52 56 Q60 62 68 56" stroke="#2b1d14" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g class="wave"><rect x="80" y="52" width="10" height="26" rx="5" fill="#ffd9b8"/></g>
+    </svg>
+    <div><h1 data-edit>카페 손님 맞이</h1><p class="sub" data-edit>오늘은 3가지를 배워요</p></div>
+  </div>
+  <div id="cheer">오늘도 멋져요! 🎉</div>
+
+  <div class="cards" id="cards">
+    <div class="card"><div class="photo">👋</div><span class="step">1</span>
+      <p data-edit>손님이 오면 인사해요.</p>
+      <p class="say-line" data-edit>"어서 오세요!"</p>
+      <div class="row"><button class="b-say">🔊 듣기</button><button class="b-ok">다 했어요</button><button class="edit-only del">🗑 이 카드 지우기</button></div></div>
+    <div class="card"><div class="photo">👂</div><span class="step">2</span>
+      <p data-edit>손님 말을 끝까지 들어요.</p>
+      <p class="say-line" data-edit>"무엇을 드릴까요?"</p>
+      <div class="row"><button class="b-say">🔊 듣기</button><button class="b-ok">다 했어요</button><button class="edit-only del">🗑 이 카드 지우기</button></div></div>
+    <div class="card"><div class="photo">🔁</div><span class="step">3</span>
+      <p data-edit>주문을 다시 말해요.</p>
+      <p class="say-line" data-edit>"따뜻한 라테 한 잔 맞으세요?"</p>
+      <div class="row"><button class="b-say">🔊 듣기</button><button class="b-ok">다 했어요</button><button class="edit-only del">🗑 이 카드 지우기</button></div></div>
+  </div>
+
+  <h2 data-edit>✋ 퀴즈</h2>
+  <div id="quiz">
+    <div class="q" data-a="o"><p class="qt" data-edit>1. 손님이 오면 먼저 인사해요.</p>
+      <div class="ox"><button data-v="o">⭕</button><button data-v="x">❌</button></div>
+      <details class="hint"><summary>💡 힌트 보기</summary><p data-edit>1번 카드를 다시 봐요. "어서 오세요!"</p></details>
+      <button class="edit-only flip">정답 바꾸기 (지금: O)</button><div class="ans"></div></div>
+    <div class="q" data-a="x"><p class="qt" data-edit>2. 손님 말이 끝나기 전에 커피를 만들어요.</p>
+      <div class="ox"><button data-v="o">⭕</button><button data-v="x">❌</button></div>
+      <details class="hint"><summary>💡 힌트 보기</summary><p data-edit>손님 말을 끝까지 들어요.</p></details>
+      <button class="edit-only flip">정답 바꾸기 (지금: X)</button><div class="ans"></div></div>
+    <div class="q" data-a="o"><p class="qt" data-edit>3. 주문을 다시 말해서 확인해요.</p>
+      <div class="ox"><button data-v="o">⭕</button><button data-v="x">❌</button></div>
+      <details class="hint"><summary>💡 힌트 보기</summary><p data-edit>"따뜻한 라테 한 잔 맞으세요?"</p></details>
+      <button class="edit-only flip">정답 바꾸기 (지금: O)</button><div class="ans"></div></div>
+  </div>
+
+  <footer data-edit>쉬운 웹교안 예시 · 가상 수업 자료 · 2026년 12월</footer>
+  <div id="tools"><button id="startEdit">✏️ 선생님용: 고치기</button></div>
+</div>
+<input type="file" id="pick" accept="image/*" hidden>
+<script>
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function editing(){return document.body.classList.contains('editing')}
+function speak(t){
+  if(!('speechSynthesis' in window)){alert('이 브라우저는 읽어 주기를 지원하지 않아요.');return;}
+  speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;speechSynthesis.speak(u);
+}
+// 카드가 화면에 들어오면 부드럽게 나타나기
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.15}):null;
+function watch(){$$('.card').forEach(function(c){io?io.observe(c):c.classList.add('show')})}
+watch();
+function checkCheer(){var cs=$$('.card');$('#cheer').classList.toggle('on',cs.length>0&&cs.every(function(c){return c.classList.contains('done')}))}
+var photoTarget=null;
+document.addEventListener('click',function(e){
+  var t=e.target, card=t.closest('.card'), q=t.closest('.q');
+  if(t.closest('.b-say')&&card){speak($$('[data-edit]',card).map(function(p){return p.textContent}).join(' '));return}
+  if(t.closest('.b-ok')&&card){card.classList.toggle('done');t.closest('.b-ok').textContent=card.classList.contains('done')?'⭐ 잘했어요':'다 했어요';checkCheer();return}
+  if(t.closest('.del')&&card){if(confirm('이 카드를 지울까요?')){card.remove();renumber();checkCheer()}return}
+  if(t.closest('.photo')&&editing()){photoTarget=t.closest('.photo');$('#pick').click();return}
+  if(t.closest('.flip')&&q){q.dataset.a=q.dataset.a==='o'?'x':'o';t.closest('.flip').textContent='정답 바꾸기 (지금: '+q.dataset.a.toUpperCase()+')';return}
+  var ob=t.closest('.ox button');
+  if(ob&&q&&!editing()){var good=ob.dataset.v===q.dataset.a,a=$('.ans',q);a.className='ans '+(good?'good':'bad');
+    a.textContent=good?'잘했어요! 👏':'다시 한번 볼까요? 힌트를 눌러 봐요.';speak(a.textContent);}
+});
+$('#pick').addEventListener('change',function(){
+  var f=this.files[0];if(!f||!photoTarget)return;
+  var r=new FileReader();r.onload=function(){
+    // 사진을 알맞은 크기로 줄여서 파일 안에 넣기
+    var img=new Image();img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,900/img.width);
+      c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      photoTarget.innerHTML='<img alt="수업 사진" src="'+c.toDataURL('image/jpeg',.82)+'">';};img.src=r.result;};
+  r.readAsDataURL(f);this.value='';
+});
+function renumber(){$$('.card .step').forEach(function(s,i){s.textContent=i+1})}
+function setEdit(on){document.body.classList.toggle('editing',on);$$('[data-edit]').forEach(function(el){on?el.setAttribute('contenteditable','true'):el.removeAttribute('contenteditable')})}
+$('#startEdit').onclick=function(){setEdit(true);window.scrollTo(0,0)};
+$('#endEdit').onclick=function(){setEdit(false)};
+$('#addCard').onclick=function(){var cs=$$('.card'),src=cs[cs.length-1];if(!src)return;var n=src.cloneNode(true);
+  n.classList.remove('done');$('.b-ok',n).textContent='다 했어요';$('.photo',n).innerHTML='🙂';
+  $$('[data-edit]',n).forEach(function(p,i){p.textContent=i?'"할 말을 적어요"':'새 카드 글을 적어요.'});
+  $('#cards').appendChild(n);renumber();n.classList.add('show');setEdit(true);n.scrollIntoView({behavior:'smooth'})};
+$('#save').onclick=function(){
+  setEdit(false);
+  var doc=document.documentElement.cloneNode(true);
+  $$('.card',doc).forEach(function(c){c.classList.remove('done','show');var b=$('.b-ok',c);if(b)b.textContent='다 했어요'});
+  $$('.ans',doc).forEach(function(a){a.textContent='';a.className='ans'});
+  $$('details',doc).forEach(function(d){d.removeAttribute('open')});
+  $('#cheer',doc).classList.remove('on');
+  var html='<!DOCTYPE html>\n'+doc.outerHTML;
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';
+  document.body.appendChild(a);a.click();a.remove();
+  alert('index.html로 저장했어요. 웹교안 폴더의 index.html을 이 파일로 바꾼 뒤 버셀 내 프로젝트에 다시 올리면 주소와 QR은 그대로예요.');
+};
+</script>
+</body>
+</html>
