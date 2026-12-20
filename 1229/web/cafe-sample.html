@@ -42,6 +42,9 @@ h2{font-size:28px;margin:34px 0 12px}
 .wave{transform-origin:70px 62px;animation:wave 1.6s ease-in-out infinite}
 @keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
 @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+#a11y{display:flex;gap:8px;justify-content:flex-end;margin-bottom:6px}
+#a11y button{font-size:17px;min-height:46px;padding:6px 14px;background:#fff;color:#2b1d14;border:2px solid #e8dccd}
+body.big{font-size:30px}body.big h1{font-size:40px}body.big button{font-size:25px}
 footer{margin-top:36px;font-size:15px;color:#8a7360;text-align:center}
 /* 선생님용 고치기 */
 #tools{margin-top:24px;text-align:center}
@@ -63,6 +66,7 @@ body.editing .edit-only{display:inline-block}
 <div id="editbar">✏️ <b>고치기 모드</b> — 점선 글자를 눌러 고치고, 사진 칸을 눌러 바꾸세요.
   <div><button id="addCard">＋ 카드 추가</button><button id="save">💾 새 파일로 저장 (index.html)</button><button id="endEdit">✔ 고치기 끝</button></div></div>
 <div class="wrap">
+  <div id="a11y"><button id="bigBtn" aria-pressed="false">가+ 글자 크게</button><button id="muteBtn" aria-pressed="false">🔊 소리 켜짐</button></div>
   <div class="top">
     <!-- 캐릭터: 모든 장면에 같은 그림을 다시 씁니다 -->
     <svg viewBox="0 0 120 120" aria-label="카페 직원 캐릭터 슬로우">
@@ -80,15 +84,15 @@ body.editing .edit-only{display:inline-block}
   <div id="cheer">오늘도 멋져요! 🎉</div>
 
   <div class="cards" id="cards">
-    <div class="card"><div class="photo">👋</div><span class="step">1</span>
+    <div class="card"><div class="photo" role="img" aria-label="손 흔드는 그림">👋</div><span class="step">1</span>
       <p data-edit>손님이 오면 인사해요.</p>
       <p class="say-line" data-edit>"어서 오세요!"</p>
       <div class="row"><button class="b-say">🔊 듣기</button><button class="b-ok">다 했어요</button><button class="edit-only del">🗑 이 카드 지우기</button></div></div>
-    <div class="card"><div class="photo">👂</div><span class="step">2</span>
+    <div class="card"><div class="photo" role="img" aria-label="듣는 귀 그림">👂</div><span class="step">2</span>
       <p data-edit>손님 말을 끝까지 들어요.</p>
       <p class="say-line" data-edit>"무엇을 드릴까요?"</p>
       <div class="row"><button class="b-say">🔊 듣기</button><button class="b-ok">다 했어요</button><button class="edit-only del">🗑 이 카드 지우기</button></div></div>
-    <div class="card"><div class="photo">🔁</div><span class="step">3</span>
+    <div class="card"><div class="photo" role="img" aria-label="다시 말하기 그림">🔁</div><span class="step">3</span>
       <p data-edit>주문을 다시 말해요.</p>
       <p class="say-line" data-edit>"따뜻한 라테 한 잔 맞으세요?"</p>
       <div class="row"><button class="b-say">🔊 듣기</button><button class="b-ok">다 했어요</button><button class="edit-only del">🗑 이 카드 지우기</button></div></div>
@@ -117,7 +121,9 @@ body.editing .edit-only{display:inline-block}
 <script>
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 function editing(){return document.body.classList.contains('editing')}
+var muted=false;
 function speak(t){
+  if(muted)return;
   if(!('speechSynthesis' in window)){alert('이 브라우저는 읽어 주기를 지원하지 않아요.');return;}
   speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=0.85;speechSynthesis.speak(u);
 }
@@ -144,11 +150,14 @@ $('#pick').addEventListener('change',function(){
     // 사진을 알맞은 크기로 줄여서 파일 안에 넣기
     var img=new Image();img.onload=function(){var c=document.createElement('canvas'),s=Math.min(1,900/img.width);
       c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      photoTarget.innerHTML='<img alt="수업 사진" src="'+c.toDataURL('image/jpeg',.82)+'">';};img.src=r.result;};
+      var cap=(photoTarget.parentNode.querySelector('[data-edit]')||{}).textContent||'수업 그림';
+      photoTarget.innerHTML='<img alt="'+cap.replace(/"/g,'')+'" src="'+c.toDataURL('image/jpeg',.82)+'">';};img.src=r.result;};
   r.readAsDataURL(f);this.value='';
 });
 function renumber(){$$('.card .step').forEach(function(s,i){s.textContent=i+1})}
 function setEdit(on){document.body.classList.toggle('editing',on);$$('[data-edit]').forEach(function(el){on?el.setAttribute('contenteditable','true'):el.removeAttribute('contenteditable')})}
+$('#bigBtn').onclick=function(){var on=document.body.classList.toggle('big');this.setAttribute('aria-pressed',on);this.textContent=on?'가− 글자 보통':'가+ 글자 크게'};
+$('#muteBtn').onclick=function(){muted=!muted;if(muted&&window.speechSynthesis)speechSynthesis.cancel();this.setAttribute('aria-pressed',muted);this.textContent=muted?'🔇 소리 꺼짐':'🔊 소리 켜짐'};
 $('#startEdit').onclick=function(){setEdit(true);window.scrollTo(0,0)};
 $('#endEdit').onclick=function(){setEdit(false)};
 $('#addCard').onclick=function(){var cs=$$('.card'),src=cs[cs.length-1];if(!src)return;var n=src.cloneNode(true);
@@ -161,7 +170,7 @@ $('#save').onclick=function(){
   $$('.card',doc).forEach(function(c){c.classList.remove('done','show');var b=$('.b-ok',c);if(b)b.textContent='다 했어요'});
   $$('.ans',doc).forEach(function(a){a.textContent='';a.className='ans'});
   $$('details',doc).forEach(function(d){d.removeAttribute('open')});
-  $('#cheer',doc).classList.remove('on');
+  $('#cheer',doc).classList.remove('on');doc.querySelector('body').classList.remove('big');
   var html='<!DOCTYPE html>\n'+doc.outerHTML;
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';
   document.body.appendChild(a);a.click();a.remove();

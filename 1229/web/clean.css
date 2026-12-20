@@ -1,0 +1,45 @@
+/* clean.css — 1229 교안 정리용 (lesson.css 위에 덮어씀)
+   원칙: 한 단계 = 제목 · 한 줄 목표 · 프롬프트 · 확인 한 줄. 나머지는 접기. */
+body{line-height:1.75}
+.wrap{max-width:760px}
+header{margin-bottom:8px}
+header h1{line-height:1.3}
+.sub{font-size:16px;line-height:1.7}
+.toprow{gap:8px}
+
+/* 맨 위 안내: 한 줄 + 칩 */
+.hook{padding:18px 22px}
+.hook .q{font-size:18px}
+.hook p{margin:8px 0 0}
+
+/* 단계 카드: 여백 넉넉히, 테두리 옅게 */
+section{padding:28px 28px 24px;margin:22px 0;border-color:#e6e9ee;box-shadow:none}
+.head{margin-bottom:4px}
+.goal{font-size:16.5px;color:#4a515b;margin:10px 0 0}
+.box{margin:18px 0 0;border-left-width:3px}
+.txt{line-height:1.8}
+.check{margin:16px 0 0;font-size:15px;color:#2f6b4f}
+.check::before{content:"✔ 확인  ";font-weight:800}
+.note{margin:16px 0 0;font-size:14.5px;color:#8a5a00}
+.note::before{content:"⚠ ";}
+
+/* 접는 상자 하나로 통일: 막히면 · 더 하기 · 챗GPT */
+details.more{margin:18px 0 0;padding:10px 16px;background:#fafbfc;border:1px solid #e6e9ee}
+details.more summary{font-size:14.5px;color:#5a6472;font-weight:700}
+details.more[open]{padding-bottom:14px}
+details.more > *:not(summary){font-size:15px}
+details.more ul{margin:8px 0 0;padding-left:20px}
+details.more li{margin:4px 0}
+details.more .box{margin-top:12px}
+
+/* 차시 흐름표 */
+.flowbar{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.flowbar span{font-size:14px;font-weight:700;background:#fff;border:1px solid #d5dbe3;border-radius:999px;padding:4px 12px;color:#33404f}
+
+/* 운영 칸 (짝 · 발표 · 성찰) */
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.ops div{background:#f6f8fb;border-radius:12px;padding:12px 14px;font-size:14.5px}
+.ops b{display:block;font-size:15px;margin-bottom:2px}
+@media(max-width:640px){.ops{grid-template-columns:1fr}section{padding:22px 18px}}
+.gpt-mini{margin:14px 0 0;font-size:14px;color:#0b7a5e}
+.gpt-mini a{font-weight:700;color:#0b7a5e}

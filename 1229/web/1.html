@@ -3,146 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1차시 — 설계도를 그리다: 프롬프트 · 강의안 · PPT</title>
+<title>1차시 — 프롬프트 · 수업안 · PPT</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="lesson.css?v=1229">
-<style>
-.gptlink{margin:12px 0 0;font-size:14.5px;color:var(--sub)}
-.gptlink a{font-weight:700;text-decoration:none;border-bottom:2px solid #10a37f;color:#0b7a5e}
-.formula{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 0}
-.formula div{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:10px 6px;text-align:center;font-weight:800;color:var(--navy);font-size:15.5px}
-.formula div small{display:block;font-weight:500;color:var(--sub);font-size:13px;margin-top:2px}
-@media(max-width:600px){.formula{grid-template-columns:repeat(3,1fr)}}
-.more-x{margin:12px 0 0;font-size:14.5px}
-.more-x a{font-weight:700}
-</style>
+<link rel="stylesheet" href="clean.css?v=2">
 </head>
 <body>
 <div class="wrap">
-<a class="home" href="index.html">← 자료실 처음으로</a>
+<a class="home" href="index.html">← 자료실</a>
 <header>
-  <p class="kicker">1차시 · 16:00~16:55 · 클로드(claude.ai)</p>
-  <h1>설계도를 그리다 — <em>프롬프트 · 강의안 · PPT</em></h1>
-  <p class="sub"><b>대상 카드 한 장</b> → 수업안 → <b>PPT 파일</b>까지. 오늘 예시는 <b>카페 손님 맞이</b>(인사하기 → 주문 듣기 → 주문 확인하기).</p>
+  <p class="kicker">1차시 · 16:00~16:55 · 클로드</p>
+  <h1>설계도를 그리다 — <em>프롬프트 · 수업안 · PPT</em></h1>
+  <p class="sub">대상 카드 한 장으로 커리큘럼, 수업안, PPT 파일까지 만듭니다.<br>오늘 예시는 <b>카페 손님 맞이</b>예요.</p>
+  <div class="flowbar"><span>0 준비</span><span>1 프롬프트 다섯 칸</span><span>2 커리큘럼·수업안</span><span>3 PPT</span><span>정리</span></div>
   <div class="toprow">
-    <a class="btn line" href="files/target-card.txt" download="대상카드.txt">대상 카드(txt) ↓</a>
-    <a class="btn line" href="files/easy-guide.txt" download="쉬운교안지침.txt">쉬운 교안 지침(txt) ↓</a>
+    <a class="btn line" href="files/target-card.txt" download="대상카드.txt">대상 카드 ↓</a>
+    <a class="btn line" href="files/easy-guide.txt" download="쉬운교안지침.txt">쉬운 교안 지침 ↓</a>
     <a class="btn line" href="files/cafe-lesson1.pptx" download="카페_1회기_비상용.pptx">비상용 PPT ↓</a>
   </div>
 </header>
 
-<div class="hook">
-  <p class="q">"질문을 어떻게 해야 원하는 결과가 나올까요?"</p>
-  <p>사전 질의에서 가장 많이 나온 질문이에요. 답은 <b>순서</b>입니다 — 대상 → 목표 → 활동 → 모양 → 조건. 오늘은 이 순서를 <b>대상 카드</b>로 한 번에 넣어 봅니다.</p>
-  <div class="take"><span>오늘 가져갈 것</span><span>🧭 프롬프트 다섯 칸</span><span>📋 커리큘럼표</span><span>📝 1회기 수업안</span><span>📊 PPT 파일</span></div>
-</div>
-
-<div class="tip">🧭 번호 단계는 함께, 점선 상자 <b>⚡</b>는 먼저 끝난 분이 한 걸음 더. <b>[대괄호]</b>는 내 내용으로 바꿔 쓰세요.</div>
-<nav class="jump">
-  <a href="#s0">준비</a><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#q">퀴즈</a>
-</nav>
+<nav class="jump"><a href="#s0">준비</a><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#q">정리</a></nav>
 
 <section id="s0" data-n="준비" data-t="준비">
-  <div class="head"><span class="num">0</span><h2>준비 — 클로드 켜고 재료 받기</h2><span class="time">5분</span></div>
-  <ol class="step">
-    <li><b>claude.ai</b> 로그인 — 아직 가입 전이면 <a href="ready.html" target="_blank" rel="noopener">사전 준비 안내</a>대로 <b>구글 계정으로 계속하기</b></li>
-    <li>왼쪽 아래 내 이름 → <b>설정 → 기능</b> → <b>코드 실행 및 파일 생성</b> 켜기</li>
-    <li>위의 <b>대상 카드</b> · <b>쉬운 교안 지침</b> 내려받기 → 입력창 <b>＋ → 파일 업로드</b></li>
-  </ol>
-  <p class="warnnote">⚠ 무료는 <b>사용 한도</b>가 있어요. 한도에 걸리면 당황하지 말고 <b>비상용 자료</b>로 다음 단계를 이어 가세요.</p>
+  <div class="head"><span class="num">0</span><h2>준비</h2><span class="time">5분</span></div>
+  <p class="goal">짝을 정하고, 클로드를 켜고, 자료 두 개를 올립니다.</p>
+  <div class="ops">
+    <div><b>👥 짝</b>AI를 자주 쓰는 분 + 처음인 분</div>
+    <div><b>⚙️ 설정</b>설정 → 기능 → 코드 실행 및 파일 생성 켜기</div>
+    <div><b>📎 올리기</b>대상 카드 · 지침을 ＋ → 파일 업로드</div>
+  </div>
+  <details class="more"><summary>아직 가입 전이라면</summary>
+    <p><a href="ready.html" target="_blank" rel="noopener">수업 전 준비</a>대로 claude.ai → Google로 계속하기. 무료는 사용 한도가 있으니, 한 번에 제대로 요청하세요.</p>
+  </details>
 </section>
 
 <section id="s1" data-n="1" class="key" data-t="프롬프트 다섯 칸">
-  <div class="head"><span class="num">1</span><h2>프롬프트는 다섯 칸 — 순서대로 채우면 된다</h2><span class="badge hot">핵심</span><span class="time">10분</span></div>
-  <div class="formula">
-    <div>① 대상<small>누구에게</small></div><div>② 목표<small>무엇을 할 수 있게</small></div><div>③ 활동<small>어떻게 해 보며</small></div><div>④ 모양<small>표·PPT·웹교안</small></div><div>⑤ 조건<small>쉬운 말·시간·금지</small></div>
-  </div>
+  <div class="head"><span class="num">1</span><h2>프롬프트는 다섯 칸</h2><span class="time">10분</span></div>
+  <p class="goal">대상 → 목표 → 활동 → 모양 → 조건. 이 순서로 채우면 원하는 결과가 나옵니다.</p>
   <table>
-    <tr><th>❌ 막연하게</th><td>"카페 교육 자료 만들어줘"</td></tr>
-    <tr><th>⭕ 다섯 칸으로</th><td>"<b>성인 발달장애인 6명</b>이 <b>손님에게 인사하고 주문을 다시 말할 수 있게</b>, <b>역할극으로</b> 연습하는 <b>40분 수업안을 표로</b>. <b>쉬운 말로, 실명은 넣지 말고</b>."</td></tr>
+    <tr><th>❌</th><td>카페 교육 자료 만들어줘</td></tr>
+    <tr><th>⭕</th><td><b>성인 발달장애인 6명</b>이 <b>주문을 다시 말해 확인할 수 있게</b>, <b>역할극으로</b> 연습하는 <b>40분 수업안을 표로</b>. <b>쉬운 말로, 실명 없이</b>.</td></tr>
   </table>
-  <div class="biz">
-    <p class="bt">자료는 어디서부터 모으나요? <span class="badge biz">초보자 질문</span></p>
+  <div class="box"><div class="bar"><span>막막할 때 — 클로드가 먼저 묻게 하기</span></div>
+<div class="txt"><span class="ph">[카페 손님 맞이]</span> 수업안을 만들고 싶어. 필요한 것을 나에게 한 번에 하나씩 질문해줘.</div></div>
+  <details class="more"><summary>자료는 어디서부터 모으나요?</summary>
     <ul>
-      <li><b>내 머릿속이 첫 자료</b> — 대상 카드 7줄만 채워도 충분히 시작할 수 있어요</li>
-      <li><b>지금 쓰는 자료</b> — 활동지 · 메뉴판 · 순서표 사진을 찍어 올리면 클로드가 읽어요 (이용인 얼굴·이름이 나온 건 빼고)</li>
-      <li><b>모르는 건 물어보기</b> — <span class="say">카페 직무 교육에서 보통 무엇을 가르쳐? 5가지만</span></li>
+      <li><b>내 머리</b>: 대상 카드 7줄이면 충분해요.</li>
+      <li><b>지금 쓰는 자료</b>: 활동지나 순서표를 사진으로 찍어 올려요. 이용인 이름과 얼굴은 빼고요.</li>
+      <li><b>클로드에게 묻기</b>: <span class="say">카페 직무 교육에서 보통 무엇을 가르쳐? 5가지만</span></li>
     </ul>
-  </div>
-  <div class="box"><div class="bar"><span>프롬프트 0 — 클로드에게 질문 받기 (막막할 때)</span></div>
-<div class="txt"><span class="ph">[카페 손님 맞이]</span> 수업안을 만들고 싶어.
-좋은 수업안에 필요한 것을 나에게 하나씩 질문해줘. 한 번에 한 질문만.</div></div>
-  <p class="more-x">➕ 더 연습하기 → <a href="extra-prompt.html">추가 실습 ① 프롬프트 다섯 칸 연습장</a></p>
+    <p>빈칸 채우기 연습 → <a href="extra-prompt.html">추가 실습 ①</a></p>
+  </details>
 </section>
 
 <section id="s2" data-n="2" class="key" data-t="커리큘럼과 수업안">
-  <div class="head"><span class="num">2</span><h2>대상 카드로 커리큘럼 → 1회기 수업안</h2><span class="badge hot">핵심</span><span class="time">15분</span></div>
-  <p class="one">대상 카드는 이미 <b>다섯 칸</b>이 채워진 프롬프트예요. 두 파일을 올리고 아래를 붙여 넣습니다.</p>
-  <div class="box"><div class="bar"><span>프롬프트 1-1 — 커리큘럼</span></div>
-<div class="txt">올린 대상카드.txt의 참여자에게 맞는 4회기 커리큘럼을 표로 만들어줘.
-열: 회기 / 제목 / 목표 / 직접 해 보는 활동 / 준비물.
-쉬운교안지침.txt를 따르고, 회기마다 역할극을 1개 이상 넣어줘.</div></div>
-  <div class="box"><div class="bar"><span>프롬프트 1-2 — 1회기 수업안</span></div>
-<div class="txt">1회기를 실제 수업에 쓸 수업안으로 만들어줘.
-도입-전개-정리, 단계마다 시간(분) · 강사가 할 말 · 참여자 활동 · 준비물.
-강사가 할 말은 참여자에게 직접 말하듯 쉬운 존댓말로.
-마지막에 긴장하거나 실수했을 때 도와주는 말 3가지.</div></div>
-  <ul class="chk">
-    <li>시간 합이 40분인지 · 어려운 낱말이 남았으면 → <span class="say">[낱말]을 더 쉬운 말로. 나머지는 그대로 둬.</span></li>
-    <li>가격 · 전화번호가 들어갔으면 → <span class="say">원본에 없는 값은 [확인 필요]로</span></li>
-  </ul>
-  <div class="adv"><p class="at">내 주제로 바꾸기</p>
-    <div class="box"><div class="bar"><span>⚡ 대상 카드만 바꿔서</span></div>
-<div class="txt">대상카드의 3번 '무엇을'을 <span class="ph">[손 씻기 / 스트레칭 / 요리 / 보드게임 / 음악]</span>으로 바꿔서 같은 방법으로 1회기 수업안을 만들어줘.</div></div>
-    <p>주제별로 잘 맞는 틀 → <a href="extra-topics.html">추가 실습 ② 주제별 교안 틀</a></p>
-  </div>
-  <p class="gptlink">🟢 챗GPT로는 — 같은 프롬프트 그대로 → <a href="gpt.html#g1" target="_blank" rel="noopener">따라 하기 1</a></p>
+  <div class="head"><span class="num">2</span><h2>커리큘럼 → 1회기 수업안</h2><span class="time">15분</span></div>
+  <p class="goal">대상 카드는 다섯 칸이 이미 채워진 프롬프트예요. 두 파일을 올리고 붙여 넣습니다.</p>
+  <div class="box"><div class="bar"><span>2-1 커리큘럼</span></div>
+<div class="txt">올린 대상카드.txt에 맞는 4회기 커리큘럼을 표로 만들어줘.
+열: 회기 / 제목 / 목표 / 활동 / 준비물. 쉬운교안지침.txt를 따르고, 회기마다 역할극 1개 이상.</div></div>
+  <div class="box"><div class="bar"><span>2-2 1회기 수업안</span></div>
+<div class="txt">1회기 수업안을 도입-전개-정리로. 단계마다 시간 · 강사가 할 말 · 참여자 활동 · 준비물.
+강사가 할 말은 쉬운 존댓말로. 마지막에 긴장하거나 실수했을 때 도와주는 말 3가지.</div></div>
+  <p class="check">시간 합이 40분인지, 어려운 낱말이 없는지</p>
+  <details class="more"><summary>고칠 때 · 내 주제로 바꾸기 · 챗GPT</summary>
+    <ul>
+      <li>한 곳만: <span class="say">[낱말]을 더 쉬운 말로. 나머지는 그대로 둬.</span></li>
+      <li>지어낸 값: <span class="say">원본에 없는 값은 [확인 필요]로</span></li>
+      <li>내 주제: 대상 카드 3번만 <span class="ph">[손 씻기 · 요리 · 음악 …]</span>으로 바꿔 다시 → <a href="extra-topics.html">주제별 틀</a></li>
+      <li>챗GPT도 같은 프롬프트 그대로 → <a href="gpt.html#g1">따라 하기 1</a></li>
+    </ul>
+  </details>
 </section>
 
 <section id="s3" data-n="3" class="key" data-t="PPT 만들기">
-  <div class="head"><span class="num">3</span><h2>수업안으로 PPT 파일 만들기</h2><span class="badge hot">핵심</span><span class="time">15분</span></div>
-  <p class="one">같은 대화에서 이어서. <b>한 번에 제대로</b> 요청할수록 한도를 아껴요.</p>
-  <div class="box"><div class="bar"><span>프롬프트 2-1 — PPT 파일</span></div>
-<div class="txt">위 1회기 수업안으로 TV 화면에 띄울 PPT 파일(.pptx)을 만들어줘.
-- <span class="ph">[8]</span>장, 한 장에 메시지 하나
-- 제목 44pt, 본문 32pt 이상, 진한 글씨와 밝은 바탕
-- 장마다 큰 그림(아이콘) 하나, 순서는 1 → 2 → 3 화살표로
-- 손님 · 직원이 할 말은 말풍선 모양으로
-- 슬라이드 노트에 강사가 할 말
-파일 이름은 <span class="ph">[카페_1회기]</span>.pptx</div></div>
-  <div class="box"><div class="bar"><span>프롬프트 2-2 — 한 장만 고치기</span></div>
-<div class="txt"><span class="ph">[3]</span>번 슬라이드만 <span class="ph">[글을 반으로 줄이고 그림을 더 크게]</span>. 나머지는 그대로 두고 다시 저장해줘.</div></div>
-  <ul class="chk">
-    <li>파일 카드 <b>다운로드</b> → 파워포인트(또는 한쇼)로 열어 <b>글자 크기 · 순서</b> 확인</li>
-  </ul>
-  <div class="tip">🛟 한도에 걸렸거나 파일이 안 나오면 → <a href="files/cafe-lesson1.pptx" download="카페_1회기_비상용.pptx"><b>비상용 PPT</b></a>를 열어 보고 2차시로.</div>
-  <div class="biz">
-    <p class="bt">PPT로 내보내면 애니메이션이 사라졌어요 <span class="badge biz">사전 질문</span></p>
-    <p>캔바 → PPT로 바꾸면 움직임이 빠질 때가 많아요. <b>움직임 · 눌러 보는 퀴즈</b>는 2차시의 <b>웹교안</b>이 더 잘 살립니다. PPT는 <b>강사가 띄우는 화면</b>, 웹교안은 <b>이용인이 손에 쥐는 화면</b>.</p>
-  </div>
-  <p class="gptlink">🟢 챗GPT로는 — 파일이 안 나오면 개요 → Gamma·Canva → <a href="gpt.html#g2" target="_blank" rel="noopener">따라 하기 2</a></p>
+  <div class="head"><span class="num">3</span><h2>수업안으로 PPT 파일</h2><span class="time">15분</span></div>
+  <p class="goal">같은 대화에서 이어서 합니다. PPT는 강사가 TV에 띄우는 자료예요.</p>
+  <div class="box"><div class="bar"><span>3-1 PPT 만들기</span></div>
+<div class="txt">위 1회기 수업안으로 TV에 띄울 PPT 파일(.pptx)을 <span class="ph">[8]</span>장 만들어줘.
+한 장에 메시지 하나, 제목 44pt · 본문 32pt 이상, 장마다 큰 그림 하나,
+할 말은 말풍선으로, 슬라이드 노트에 강사가 할 말. 파일 이름은 <span class="ph">[카페_1회기]</span>.pptx</div></div>
+  <div class="box"><div class="bar"><span>3-2 한 장만 고치기</span></div>
+<div class="txt"><span class="ph">[3]</span>번 슬라이드만 <span class="ph">[글은 반으로, 그림은 크게]</span>. 나머지는 그대로 두고 다시 저장해줘.</div></div>
+  <p class="check">다운로드해서 파워포인트로 열고 글자 크기와 순서 보기</p>
+  <details class="more"><summary>안 될 때 · 애니메이션 질문 · 챗GPT</summary>
+    <ul>
+      <li>한도에 걸리거나 파일이 안 나오면 → <a href="files/cafe-lesson1.pptx" download="카페_1회기_비상용.pptx">비상용 PPT</a></li>
+      <li>캔바에서 PPT로 내보내면 움직임이 빠지는 일이 많아요. 움직임과 눌러 보는 퀴즈는 2차시 웹교안이 더 잘 살립니다.</li>
+      <li>챗GPT는 파일이 안 나오면 개요 → Gamma · Canva → <a href="gpt.html#g2">따라 하기 2</a></li>
+    </ul>
+  </details>
 </section>
 
-<section id="q" data-n="퀴즈" data-t="OX 퀴즈">
-  <div class="head"><span class="num y">?</span><h2>OX 퀴즈</h2><span class="time">5분</span></div>
+<section id="q" data-n="정리" data-t="정리">
+  <div class="head"><span class="num y">✓</span><h2>정리</h2><span class="time">5분</span></div>
+  <div class="ops">
+    <div><b>🖥 보여 주기</b>짝끼리 PPT 1장씩 보여 주기</div>
+    <div><b>💬 한 줄</b>"이 프롬프트, 센터에서 ○○에 쓰겠다"</div>
+    <div><b>☕ 쉬기</b>10분 뒤 같은 대화로 2차시</div>
+  </div>
   <div class="quiz">
-    <details><summary>프롬프트는 짧을수록 좋다.</summary>
-      <p><span class="x">X</span> — 짧은 것보다 <b>다섯 칸(대상 · 목표 · 활동 · 모양 · 조건)</b>이 채워진 게 좋아요.</p></details>
-    <details><summary>강의안을 더 정확하게 만들려면 이용인 실제 사례를 자세히 넣는다.</summary>
-      <p><span class="x">X</span> — 실명 · 사례는 넣지 않아요. <b>가상 인물</b>로도 충분합니다.</p></details>
-    <details><summary>PPT 한 장만 고치고 싶으면 처음부터 다시 만들어야 한다.</summary>
-      <p><span class="x">X</span> — <b>"3번만 고쳐줘. 나머지는 그대로 둬."</b></p></details>
+    <details><summary>프롬프트는 짧을수록 좋다.</summary><p><span class="x">X</span> 다섯 칸이 채워진 게 좋아요.</p></details>
+    <details><summary>PPT 한 장만 고치려면 처음부터 다시 만든다.</summary><p><span class="x">X</span> "3번만 고쳐줘. 나머지는 그대로 둬."</p></details>
   </div>
 </section>
 
-<div class="end">
-  <h2>1차시 기억할 것</h2>
-  <p><b>1.</b> 프롬프트는 <b>대상 → 목표 → 활동 → 모양 → 조건</b></p>
-  <p><b>2.</b> 수업안 하나로 PPT까지 — 고칠 땐 <b>"나머지는 그대로 둬"</b></p>
-  <p class="next">☕ 10분 쉬고 2차시 — 같은 수업안으로 <b>휴대폰 웹교안</b>을 만들고, 코드 없이 고쳐서 <b>QR</b>로 나눕니다.</p>
-</div>
-
-<footer>AI 교안 제작 · 1차시 &nbsp;|&nbsp; 한국재활데이케어센터 종사자 워크숍 · 강사 강지애</footer>
+<footer>AI 교안 제작 · 1차시 · 한국재활데이케어센터 종사자 워크숍 · 강사 강지애</footer>
 </div>
 <script src="lesson.js?v=1229"></script>
 </body>
