@@ -61,3 +61,105 @@ table{width:100%}
 .say::after{content:" 📋";font-size:.8em;opacity:.55}
 .say:hover{background:#e3ebf7}
 .say.copied::after{content:" ✔ 복사됨";opacity:1;color:#2f6b4f;font-weight:700}
+
+
+/* =====================================================================
+   글자 · 색 정리 (2026-12-22)
+   큰 제목은 두껍고 촘촘하게, 본문은 중간 굵기로 넉넉하게. 흰 바탕 + 파랑 하나.
+   ===================================================================== */
+:root{
+  --ink:#112445; --sub:#52627a; --line:#dfe7f1; --bg:#fff; --card:#fff;
+  --navy:#1858d3; --navy-soft:#eaf2ff; --soft:#f3f7fd; --blue:#1858d3; --deep:#14315f;
+}
+body{font-size:17px;font-weight:500;letter-spacing:-.02em;color:#33445f;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:750;color:var(--ink)}
+p,li{text-wrap:pretty}
+.home{font-size:15px;font-weight:650;margin-bottom:28px}
+
+header{margin-bottom:14px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--navy);margin:0 0 14px}
+.kicker::before{content:"";flex:none;width:26px;height:3px;border-radius:2px;background:var(--navy)}
+header h1{font-size:clamp(31px,4.6vw,46px);line-height:1.18;font-weight:850;letter-spacing:-.05em;color:var(--ink);text-wrap:balance}
+header h1 em{color:var(--navy)}
+header h1 em.ln{display:block}
+.sub{font-size:17.5px;font-weight:500;line-height:1.75;color:var(--sub);margin-top:18px}
+.toprow{margin-top:24px;gap:10px}
+.btn,.dl{border-radius:14px;padding:13px 22px;font-size:16px;font-weight:700;letter-spacing:-.025em}
+.btn:hover,.dl:hover,button.cp:hover{background:#1148b3}
+.btn.line{background:#edf2fa;border-color:transparent;color:var(--ink)}
+.btn.line:hover{background:#dfe8f6}
+.flowbar{margin-top:22px;gap:8px}
+.flowbar span{background:var(--soft);border:0;color:#394b66;font-size:15px;font-weight:650;padding:6px 14px}
+
+.jump{padding:14px 0;margin-top:26px;border-bottom:1px solid var(--line)}
+.jump a{background:var(--soft);border-color:transparent;color:#394b66;font-weight:700;min-width:42px;height:42px;border-radius:12px}
+.jump a.on{background:var(--deep);border-color:var(--deep)}
+
+section,section.key,section.challenge{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:44px 0 42px;margin:0}
+section:last-of-type{border-bottom:0}
+.head{gap:12px}
+.num,.num.y,.num.ch{background:var(--navy-soft);color:var(--navy);font-size:17px;font-weight:800;min-width:38px;height:38px;border-radius:12px}
+h2{font-size:clamp(23px,2.9vw,30px);font-weight:750;letter-spacing:-.04em;line-height:1.3;color:var(--ink)}
+h2 small{font-size:.62em;font-weight:600;letter-spacing:-.025em;color:var(--sub)}
+h3{font-size:21px;font-weight:750;letter-spacing:-.04em;margin-top:38px}
+.time{font-size:15px;font-weight:650}
+.goal{font-size:17.5px;color:var(--sub);margin-top:14px;max-width:46em}
+.goal b,.sub b{color:var(--ink)}
+
+.box{border:0;border-radius:20px;background:var(--soft);margin-top:20px}
+.bar{background:none;padding:16px 16px 0 24px}
+.bar span{font-size:16px;font-weight:750;letter-spacing:-.03em;color:var(--navy)}
+.txt{padding:10px 24px 22px;font-size:17px;font-weight:500;line-height:1.85;color:var(--ink)}
+button.cp{border-radius:11px;padding:10px 18px;font-size:15px}
+.ph{font-weight:750}
+.say{border:0;border-radius:8px;padding:2px 10px;font-weight:650}
+.check,.note{font-size:16px;font-weight:600}
+.check{color:#096953}
+.note{color:#9a4a12}
+
+details.more{border:0;background:none;padding:0;margin-top:20px}
+details.more summary{font-size:16px;font-weight:700;color:var(--navy);padding:6px 0}
+details.more > *:not(summary){font-size:16px}
+.ops{gap:14px}
+.ops div{border-radius:20px;padding:20px 22px;font-size:16px;line-height:1.65;color:#40536b;background:#edf0ff}
+.ops div:nth-child(2){background:#e2f7ef}
+.ops div:nth-child(3){background:#fff1e7}
+.ops b{font-size:17.5px;letter-spacing:-.035em;margin-bottom:4px}
+table{font-size:16.5px}
+th,td{padding:14px 10px 14px 0;border-color:var(--line)}
+th{color:var(--ink);font-weight:750;letter-spacing:-.03em}
+.quiz details{border:0;background:var(--soft);border-radius:14px;padding:15px 20px}
+.quiz summary{font-size:16.5px;font-weight:650;color:var(--ink)}
+.quiz details p{font-size:16px}
+.badge,.badge.hot{font-size:14px;font-weight:700;border-radius:8px;padding:3px 10px}
+.hook{border:0;background:var(--soft);border-radius:24px;padding:24px 28px}
+footer{font-size:14.5px;font-weight:500}
+:focus-visible{outline:3px solid #7fb0ff;outline-offset:3px}
+
+/* 선생님 요청 표시 */
+.req,.req-more{font-size:14px;font-weight:750;letter-spacing:-.02em;border-radius:8px;padding:4px 10px;white-space:nowrap;text-decoration:none;display:inline-block;line-height:1.45}
+.req{background:#e2f7ef;color:#096953}
+.req-more{background:#ffe9db;color:#9a3f14}
+.nexts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 0;padding:0;list-style:none}
+.nexts a{display:block;height:100%;background:#fff1e7;border-radius:20px;padding:20px 22px;text-decoration:none;color:#5d4638;font-size:16px;line-height:1.6}
+.nexts a:hover{background:#ffe6d4}
+.nexts b{display:block;font-size:18.5px;letter-spacing:-.04em;margin:8px 0 2px}
+
+@media(max-width:640px){
+  body{font-size:16.5px}
+  .home{margin-bottom:20px}
+  section,section.key,section.challenge{padding:34px 0 32px}
+  .bar{padding:14px 12px 0 18px}
+  .txt{padding:10px 18px 18px;font-size:16.5px}
+  .btn,.dl{padding:12px 18px}
+  .nexts{grid-template-columns:1fr}
+  .time{margin-left:0;width:auto}
+}
+@media print{section{border:0}}
+
+/* 내 주제 고르기 단추 */
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+.picks button{font:inherit;font-size:17px;font-weight:700;letter-spacing:-.03em;min-height:46px;padding:8px 17px;border:0;border-radius:13px;background:#e8f2ff;color:#1559a7;cursor:pointer}
+.picks button:hover{background:#d8e8fd}
+.picks button[aria-pressed=true]{background:#14315f;color:#fff}
+.picks button:focus-visible{outline:3px solid #1858d3;outline-offset:2px}

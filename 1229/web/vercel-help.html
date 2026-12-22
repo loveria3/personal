@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>버셀로 내 주소 받기 — 2차시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--ink:#1f2328;--sub:#5f6873;--line:#e3e6ea;--bg:#f6f5f1;--navy:#1f3864;--soft:#eef1f7;--warn:#b42318;--or:#e8590c}
 *{box-sizing:border-box}
@@ -67,15 +68,29 @@ footer{margin-top:26px;font-size:12px;color:var(--sub);text-align:center}
 .intro{background:#fff;border:1px solid var(--line);border-left:5px solid var(--or);border-radius:8px;padding:12px 16px;margin:0 0 12px;font-size:15.5px}
 .intro[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.cursor,.chip{transition:none}.ring.go{animation:none;opacity:1}}
+
+/* typo-1222: 자료실과 같은 글자 · 색 */
+:root{--ink:#112445;--sub:#52627a;--line:#dfe7f1;--bg:#fff;--navy:#1858d3;--soft:#eaf2ff}
+body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;font-size:17px;font-weight:500;letter-spacing:-.02em;line-height:1.7;word-break:keep-all}
+.wrap{max-width:1080px;padding:36px 32px 80px}
+header{border:0;margin:24px 0 20px}
+.home{font-size:15px}.kicker{font-size:16px}
+h1{font-size:clamp(31px,4.6vw,46px);font-weight:850;letter-spacing:-.05em;line-height:1.18}
+.sub{font-size:17.5px;margin-top:16px}
+h2{font-size:clamp(22px,2.8vw,28px);font-weight:750;letter-spacing:-.04em}
+section{border:0;padding:30px 0}p{font-size:16.5px}
+.player{border-radius:24px}.tipc{border:0!important;border-radius:20px;padding:20px 22px;font-size:16px}
+.tabs button,.back,.ctrl button{border-radius:12px}
+@media(max-width:640px){.wrap{padding:24px 18px 56px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<a class="home" href="2.html#s3">← 3차시 교안으로 돌아가기</a>
+<a class="home" href="2.html#s4">← 2차시 교안으로</a>
 <header>
-  <p class="kicker">3차시 · 도움말</p>
+  <p class="kicker">2차시 · 도움말</p>
   <h1>버셀(Vercel)로 내 주소 받기</h1>
-  <p class="sub">① 처음엔 구글로 가입하고 폴더를 끌어다 놓아 <b>○○○.vercel.app</b> 주소를 받습니다. ② 고친 뒤에는 <b>같은 프로젝트</b>에 다시 끌어다 놓아 <b>주소와 QR을 그대로</b> 씁니다. 화면이 저절로 넘어가요. 수업에서는 <b>웹교안 폴더째</b>(4차시는 <b>보관함 폴더째</b>) 올립니다.</p>
+  <p class="sub">① 처음엔 구글로 가입하고 폴더를 끌어다 놓아 <b>○○○.vercel.app</b> 주소를 받습니다. ② 고친 뒤에는 <b>같은 프로젝트</b>에 다시 끌어다 놓아 <b>주소와 QR을 그대로</b> 씁니다. 화면이 저절로 넘어가요. 수업에서는 <b>웹교안 폴더째</b> 올립니다.</p>
 </header>
 
 <div class="tabs" role="tablist">
@@ -138,7 +153,7 @@ footer{margin-top:26px;font-size:12px;color:var(--sub);text-align:center}
   <p style="color:var(--warn);font-weight:700">⚠ 올린 자료는 주소를 아는 누구나 볼 수 있어요. 전화번호·집 주소 같은 개인정보는 넣지 마세요.</p>
 </section>
 
-<a class="back" href="2.html#s3">← 3차시 교안으로 돌아가기</a>
+<a class="back" href="2.html#s4">← 2차시 교안으로</a>
 <footer>화면은 Vercel 2026년 10월 기준입니다. 창 크기에 따라 배치가 조금 다르게 보일 수 있어요.</footer>
 </div>
 
