@@ -6,7 +6,7 @@
 <title>1차시 — 프롬프트 · 수업안 · PPT</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="lesson.css?v=1229">
-<link rel="stylesheet" href="clean.css?v=6">
+<link rel="stylesheet" href="clean.css?v=8">
 </head>
 <body>
 <div class="wrap">
@@ -14,11 +14,9 @@
 <header>
   <p class="kicker">1차시 · 16:00~16:55 · 클로드</p>
   <h1>설계도를 그리다 <em class="ln">프롬프트 · 수업안 · PPT · 재료</em></h1>
-  <p class="sub">대상 카드 한 장으로 커리큘럼, 수업안, PPT 파일, 웹교안 재료까지 만듭니다.<br>오늘 예시는 <b>카페 손님 맞이</b>예요.</p>
-  <div class="flowbar"><span>0 준비</span><span>1 프롬프트 다섯 칸</span><span>2 커리큘럼·수업안</span><span>3 PPT</span><span>4 웹교안 재료</span><span>정리</span></div>
+  <p class="sub">앞 단계에서 만든 것을 다음 단계에 넣습니다. 위에서 아래로 따라가면 끊기지 않아요.<br>오늘 예시는 <b>카페 손님 맞이</b>예요.</p>
+  <ol class="chain"><li><b>대상카드.txt</b>1번</li><li><b>수업안</b>2번</li><li><b>PPT 파일</b>3번</li><li><b>웹교안재료.txt</b>4번</li><li><b>웹교안</b>2차시</li></ol>
   <div class="toprow">
-    <a class="btn line" href="files/target-card.txt" download="대상카드.txt">대상 카드 ↓</a>
-    <a class="btn line" href="files/easy-guide.txt" download="쉬운교안지침.txt">쉬운 교안 지침 ↓</a>
     <a class="btn line" href="files/cafe-lesson1.pptx" download="카페_1회기_비상용.pptx">비상용 PPT ↓</a>
   </div>
 </header>
@@ -27,51 +25,81 @@
 
 <section id="s0" data-n="준비" data-t="준비">
   <div class="head"><span class="num">0</span><h2>준비</h2><span class="time">5분</span></div>
-  <p class="goal">짝을 정하고, 클로드를 켜고, 자료 두 개를 올립니다.</p>
-  <div class="ops">
-    <div><b>👥 짝</b>AI를 자주 쓰는 분 + 처음인 분</div>
-    <div><b>⚙️ 설정</b>설정 → 기능 → 코드 실행 및 파일 생성 켜기</div>
-    <div><b>📎 올리기</b>대상 카드 · 지침을 ＋ → 파일 업로드</div>
-  </div>
+  <p class="goal">클로드를 켜고, 파일을 모아 둘 폴더를 만들고, 지침 파일 하나를 받아 둡니다.</p>
+  <div class="do"><h3>할 일</h3><ol class="todo">
+    <li><i class="at a">다 같이</i><span>AI를 자주 쓰는 분과 처음인 분이 짝으로 앉아요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>바탕화면에 <b>AI교안</b> 폴더를 만들어요. 오늘 받는 파일은 모두 여기에 넣어요.</span></li>
+    <li><i class="at p">이 페이지</i><span><a href="files/easy-guide.txt" download="쉬운교안지침.txt">쉬운교안지침.txt 받기</a>를 누르고, 받은 파일을 AI교안 폴더로 옮겨요.</span></li>
+    <li><i class="at c">클로드</i><span>크롬에서 claude.ai를 열고 로그인해요.</span></li>
+    <li><i class="at c">클로드</i><span>왼쪽 아래 내 이름 → <b>설정 → 기능</b>에서 <b>코드 실행 및 파일 생성</b>을 켜요.</span></li>
+  </ol></div>
+  <p class="check">AI교안 폴더에 쉬운교안지침.txt가 있는지, 클로드 입력창이 보이는지</p>
   <details class="more"><summary>아직 가입 전이라면</summary>
     <p><a href="ready.html" target="_blank" rel="noopener">수업 전 준비</a>대로 claude.ai → Google로 계속하기. 무료는 사용 한도가 있으니, 한 번에 제대로 요청하세요.</p>
   </details>
 </section>
 
-<section id="s1" data-n="1" class="key" data-t="프롬프트 다섯 칸">
-  <div class="head"><span class="num">1</span><h2>프롬프트는 다섯 칸</h2><span class="req">선생님 요청</span><span class="time">10분</span></div>
-  <p class="goal">대상 → 목표 → 활동 → 모양 → 조건. 이 순서로 채우면 원하는 결과가 나옵니다.</p>
-  <table>
-    <tr><th>❌</th><td>카페 교육 자료 만들어줘</td></tr>
-    <tr><th>⭕</th><td><b>성인 발달장애인 6명</b>이 <b>주문을 다시 말해 확인할 수 있게</b>, <b>역할극으로</b> 연습하는 <b>40분 수업안을 표로</b>. <b>쉬운 말로, 실명 없이</b>.</td></tr>
-  </table>
-  <div class="box"><div class="bar"><span>막막할 때 — 클로드가 먼저 묻게 하기</span></div>
-<div class="txt"><span class="ph">[카페 손님 맞이]</span> 수업안을 만들고 싶어. 필요한 것을 나에게 한 번에 하나씩 질문해줘.</div></div>
-  <details class="more"><summary>자료는 어디서부터 모으나요?</summary>
+<section id="s1" data-n="1" class="key" data-t="대상 카드 만들기">
+  <div class="head"><span class="num">1</span><h2>다섯 칸으로 대상 카드 만들기</h2><span class="req">선생님 요청</span><span class="time">10분</span></div>
+  <p class="goal">클로드에게 잘 부탁하려면 <b>대상, 목표, 활동, 모양, 조건</b> 다섯 가지를 알려 줍니다. 매번 쓰지 않게 파일 하나에 적어 두는 것이 <b>대상 카드</b>예요.</p>
+  <div class="io"><div><span>넣는 것</span>내 머릿속에 있는 수업</div><div><span>나오는 것</span><b class="file">대상카드.txt</b></div></div>
+  <div class="do"><h3>할 일</h3><ol class="todo">
+    <li><i class="at a">다 같이</i><span>아래 두 문장을 비교하며 다섯 칸이 무엇인지 봐요.</span></li>
+    <li><i class="at p">이 페이지</i><span>카드의 <b>대상</b>과 <b>조건</b>을 우리 반에 맞게 고쳐요. 나머지는 그대로 둬요.</span></li>
+    <li><i class="at p">이 페이지</i><span><b>대상카드.txt 내려받기</b>를 눌러요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>받은 파일을 다운로드 폴더에서 <b>AI교안</b> 폴더로 옮겨요.</span></li>
+  </ol></div>
+  <div class="cmp">
+    <div><span>이렇게 말하면 부족해요</span>카페 교육 자료 만들어줘</div>
+    <div><span>다섯 칸을 채우면</span><b>성인 발달장애인 6명</b>이 <b>주문을 다시 말해 확인할 수 있게</b>, <b>역할극으로</b> 연습하는 <b>40분 수업안을 표로</b>. <b>쉬운 말로, 실명 없이</b>.</div>
+  </div>
+  <h3>카드 채우기</h3>
+  <p class="goal">카페 예시가 미리 적혀 있어요. 주제는 카페 그대로 두고, 내 주제로는 2차시 3번에서 바꿉니다.</p>
+  <div class="cardform" id="cardform">
+    <label class="fld"><span><b>대상</b>누구와 하나요?</span><textarea data-k="대상" rows="2">카페 직무 활동에 참여하는 성인 발달장애인 6명. 짧은 문장은 이해하고, 글보다 그림을 잘 이해함.</textarea></label>
+    <label class="fld"><span><b>목표</b>끝나면 무엇을 할 수 있나요?</span><textarea data-k="목표" rows="2">손님에게 인사하고, 주문을 끝까지 듣고, 주문을 다시 말해 확인할 수 있다.</textarea></label>
+    <label class="fld"><span><b>활동</b>무엇을 해 보며 배우나요?</span><textarea data-k="활동" rows="2">역할극으로 카페 손님 맞이 연습하기. 인사하기 → 주문 듣기 → 다시 말하기.</textarea></label>
+    <label class="fld"><span><b>모양</b>몇 번, 몇 분, 어디서 하나요?</span><textarea data-k="모양" rows="2">총 4회, 회당 40분. 카페 실습 공간에서 TV와 메뉴판을 씀.</textarea></label>
+    <label class="fld"><span><b>조건</b>지킬 것, 조심할 것은요?</span><textarea data-k="조건" rows="2">쉬운 말로, 실명 없이. 한 번에 하나씩 안내하기. 큰 소리에 놀라는 분이 있음. 실수해도 괜찮다고 말해 주기.</textarea></label>
+    <div class="cf-end"><button type="button" class="btn" id="cardDl">대상카드.txt 내려받기</button><p id="cardMsg" aria-live="polite">누르면 다운로드 폴더에 파일이 생겨요.</p></div>
+  </div>
+  <p class="check">AI교안 폴더에 대상카드.txt가 있는지. 바로 다음 2번에서 클로드에 올립니다</p>
+  <details class="more"><summary>쓸 말이 안 떠오르면: 클로드에게 물어봐 달라고 하기</summary>
+    <div class="box"><div class="bar"><span>클로드가 질문하고 카드까지 만들기</span></div>
+<div class="txt"><span class="ph">[카페 손님 맞이]</span> 수업의 대상 카드를 만들고 싶어.
+대상, 목표, 활동, 모양(횟수 · 시간 · 장소), 조건을 나에게 한 번에 하나씩 질문해줘.
+내가 다 답하면 다섯 줄로 정리해서 "대상카드.txt" 파일로 줘.</div></div>
     <ul>
-      <li><b>내 머리</b>: 대상 카드 7줄이면 충분해요.</li>
-      <li><b>지금 쓰는 자료</b>: 활동지나 순서표를 사진으로 찍어 올려요. 이용인 이름과 얼굴은 빼고요.</li>
-      <li><b>클로드에게 묻기</b>: <span class="say">카페 직무 교육에서 보통 무엇을 가르쳐? 5가지만</span></li>
+      <li>지금 쓰는 활동지나 순서표를 사진으로 찍어 함께 올려도 좋아요. 이용인 이름과 얼굴은 빼고요.</li>
+      <li>빈칸 채우기를 더 연습하려면 <a href="extra-prompt.html">추가 실습 1</a></li>
+      <li>파일이 안 만들어지면 <a href="files/target-card.txt" download="대상카드.txt">미리 만든 대상카드.txt</a>를 받아 쓰세요.</li>
     </ul>
-    <p>빈칸 채우기 연습 → <a href="extra-prompt.html">추가 실습 1</a></p>
   </details>
 </section>
 
 <section id="s2" data-n="2" class="key" data-t="커리큘럼과 수업안">
-  <div class="head"><span class="num">2</span><h2>커리큘럼 → 1회기 수업안</h2><span class="req">선생님 요청</span><span class="time">15분</span></div>
-  <p class="goal">대상 카드는 다섯 칸이 이미 채워진 프롬프트예요. 두 파일을 올리고 붙여 넣습니다.</p>
+  <div class="head"><span class="num">2</span><h2>카드를 올려 커리큘럼과 수업안 만들기</h2><span class="req">선생님 요청</span><span class="time">15분</span></div>
+  <p class="goal">카드에 다섯 칸이 적혀 있으니, 프롬프트는 짧아도 됩니다.</p>
+  <div class="io"><div><span>넣는 것</span>1번에서 만든 <b class="file">대상카드.txt</b> 준비 때 받은 <b class="file">쉬운교안지침.txt</b></div><div><span>나오는 것</span>커리큘럼 표, 1회기 수업안 (대화 안에)</div></div>
+  <div class="do"><h3>할 일</h3><ol class="todo">
+    <li><i class="at c">클로드</i><span>왼쪽 위 <b>새 대화</b>를 눌러요.</span></li>
+    <li><i class="at c">클로드</i><span>입력창의 <b>＋ → 파일 업로드</b>를 눌러 AI교안 폴더의 두 파일을 올려요.</span></li>
+    <li><i class="at p">이 페이지</i><span><b>2-1</b>의 복사를 눌러요.</span></li>
+    <li><i class="at c">클로드</i><span>입력창에 붙여 넣고(Ctrl+V) 보내요. 표가 끝까지 나올 때까지 기다려요.</span></li>
+    <li><i class="at c">클로드</i><span><b>같은 대화</b>에 <b>2-2</b>를 복사해 보내요. 1회기 수업안이 나와요.</span></li>
+  </ol></div>
   <div class="box"><div class="bar"><span>2-1 커리큘럼</span></div>
-<div class="txt">올린 대상카드.txt에 맞는 4회기 커리큘럼을 표로 만들어줘.
+<div class="txt">올린 대상카드.txt의 대상 · 목표 · 활동 · 모양 · 조건에 맞게 4회기 커리큘럼을 표로 만들어줘.
 열: 회기 / 제목 / 목표 / 활동 / 준비물. 쉬운교안지침.txt를 따르고, 회기마다 역할극 1개 이상.</div></div>
   <div class="box"><div class="bar"><span>2-2 1회기 수업안</span></div>
-<div class="txt">1회기 수업안을 도입-전개-정리로. 단계마다 시간 · 강사가 할 말 · 참여자 활동 · 준비물.
+<div class="txt">위 커리큘럼의 1회기 수업안을 표로 만들어줘. 도입-전개-정리로, 단계마다 시간 · 강사가 할 말 · 참여자 활동 · 준비물.
 강사가 할 말은 쉬운 존댓말로. 마지막에 긴장하거나 실수했을 때 도와주는 말 3가지.</div></div>
-  <p class="check">시간 합이 40분인지, 어려운 낱말이 없는지</p>
-  <details class="more"><summary>고칠 때 · 내 주제로 바꾸기 · 챗GPT</summary>
+  <p class="check">시간 합이 40분인지, 카드에 적은 조건이 들어갔는지. 이 대화는 닫지 않아요</p>
+  <details class="more"><summary>고칠 때 · 챗GPT</summary>
     <ul>
       <li>한 곳만: <span class="say">[낱말]을 더 쉬운 말로. 나머지는 그대로 둬.</span></li>
       <li>지어낸 값: <span class="say">원본에 없는 값은 [확인 필요]로</span></li>
-      <li>내 주제: 대상 카드 3번만 <span class="ph">[손 씻기 · 요리 · 음악 …]</span>으로 바꿔 다시 → <a href="extra-topics.html">주제별 틀</a></li>
+      <li>카드를 고쳤다면 새 대화에서 고친 파일을 올리고 2-1부터 다시 하세요.</li>
       <li>챗GPT도 같은 프롬프트 그대로 → <a href="gpt.html#g1">따라 하기 1</a></li>
     </ul>
   </details>
@@ -79,7 +107,14 @@
 
 <section id="s3" data-n="3" class="key" data-t="PPT 만들기">
   <div class="head"><span class="num">3</span><h2>수업안으로 PPT 파일</h2><span class="time">15분</span></div>
-  <p class="goal">같은 대화에서 이어서 합니다. PPT는 강사가 TV에 띄우는 자료예요.</p>
+  <p class="goal">2번과 <b>같은 대화</b>에서 이어서 합니다. PPT는 강사가 TV에 띄우는 자료예요.</p>
+  <div class="io"><div><span>넣는 것</span>같은 대화의 1회기 수업안</div><div><span>나오는 것</span><b class="file">카페_1회기.pptx</b></div></div>
+  <div class="do"><h3>할 일</h3><ol class="todo">
+    <li><i class="at c">클로드</i><span>2번과 <b>같은 대화</b>에 <b>3-1</b>을 복사해 보내요. 파일이 만들어질 때까지 기다려요.</span></li>
+    <li><i class="at c">클로드</i><span>답변에 나온 PPT 파일의 <b>다운로드</b>를 눌러요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>받은 파일을 AI교안 폴더로 옮기고 파워포인트로 열어요.</span></li>
+    <li><i class="at c">클로드</i><span>고칠 장이 있으면 <b>3-2</b>의 번호와 내용을 바꿔 보내고, 다시 내려받아요. 없으면 건너뛰어요.</span></li>
+  </ol></div>
   <div class="box"><div class="bar"><span>3-1 PPT 만들기</span></div>
 <div class="txt">위 1회기 수업안으로 TV에 띄울 PPT 파일(.pptx)을 <span class="ph">[8]</span>장 만들어줘.
 순서: 표지 → 오늘은 이렇게 해요(단계 카드) → 단계마다 한 장 → 역할극 → O, X 퀴즈 → 마무리(QR 넣을 자리).
@@ -88,7 +123,7 @@
 할 말은 옅은 색 말풍선으로, 슬라이드 노트에 강사가 할 말. 파일 이름은 <span class="ph">[카페_1회기]</span>.pptx</div></div>
   <div class="box"><div class="bar"><span>3-2 한 장만 고치기</span></div>
 <div class="txt"><span class="ph">[3]</span>번 슬라이드만 <span class="ph">[글은 반으로, 그림은 크게]</span>. 나머지는 그대로 두고 다시 저장해줘.</div></div>
-  <p class="check">다운로드해서 파워포인트로 열고 글자 크기와 순서 보기</p>
+  <p class="check">AI교안 폴더에 PPT가 있는지, 멀리서도 글자가 보이는지. 이 대화는 닫지 않아요</p>
   <details class="more"><summary>안 될 때 · 애니메이션 질문 · 챗GPT</summary>
     <ul>
       <li>한도에 걸리거나 파일이 안 나오면 → <a href="files/cafe-lesson1.pptx" download="카페_1회기_비상용.pptx">비상용 PPT</a></li>
@@ -100,9 +135,16 @@
 
 <section id="s4" data-n="4" class="key" data-t="웹교안 재료">
   <div class="head"><span class="num">4</span><h2>웹교안 재료 만들기</h2><span class="req">선생님 요청</span><span class="time">10분</span></div>
-  <p class="goal">PPT 내용을 2차시 웹교안에 쓸 재료로 정리해 둡니다. <a href="cafe-sample.html" target="_blank" rel="noopener">완성 예시</a>의 칸마다 들어갈 글이에요.</p>
-  <div class="box"><div class="bar"><span>4-1 재료 한 번에</span></div>
-<div class="txt">위 PPT 내용으로 웹교안 재료를 만들어 "웹교안재료.txt" 파일로 줘.
+  <p class="goal">수업안과 PPT 내용을 2차시에 쓸 글과 그림 주문으로 정리합니다. <a href="cafe-sample.html" target="_blank" rel="noopener">완성 예시</a>의 칸마다 들어갈 내용이에요.</p>
+  <div class="io"><div><span>넣는 것</span>같은 대화의 수업안과 PPT</div><div><span>나오는 것</span><b class="file">웹교안재료.txt</b> <b class="file">그림주문서.txt</b></div></div>
+  <div class="do"><h3>할 일</h3><ol class="todo">
+    <li><i class="at c">클로드</i><span>3번과 <b>같은 대화</b>에 <b>4-1</b>을 복사해 보내요.</span></li>
+    <li><i class="at c">클로드</i><span><b>웹교안재료.txt</b>를 다운로드해요.</span></li>
+    <li><i class="at c">클로드</i><span>같은 대화에 <b>4-2</b>를 복사해 보내고 <b>그림주문서.txt</b>를 다운로드해요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>두 파일을 AI교안 폴더로 옮겨요.</span></li>
+  </ol></div>
+  <div class="box"><div class="bar"><span>4-1 웹교안 재료</span></div>
+<div class="txt">위 1회기 수업안과 PPT 내용으로 웹교안 재료를 만들어 "웹교안재료.txt" 파일로 줘.
 1. 읽어 주는 영상 자막 <span class="ph">[5]</span>개 — 장면마다 한 문장, 소리 내어 읽기 좋게
 2. 순서 카드 — 번호 · 한 문장 · 말풍선 · 어울리는 장면 그림 설명
 3. 역할극 대사 6줄 — 직원 · 손님 번갈아
@@ -111,25 +153,28 @@
 6. 마무리 칭찬 한 줄
 쉬운교안지침.txt를 따르고, 실명 없이.</div></div>
   <div class="box"><div class="bar"><span>4-2 그림 주문서 (챗GPT용)</span></div>
-<div class="txt">이 수업의 캐릭터 1명 외모를 두 줄로 정해 주고, 장면 그림 <span class="ph">[5]</span>장을 챗GPT에 부탁할 문장으로 써줘.
+<div class="txt">위 순서 카드에 넣을 그림을 챗GPT에 부탁할 문장으로 써서 "그림주문서.txt" 파일로 줘.
+1번: 캐릭터 1명의 앞모습 (외모를 두 줄로 정해줘)
+2번부터: 순서 카드 <span class="ph">[3]</span>장의 장면. "방금 캐릭터와 똑같은 얼굴 · 옷으로"로 시작하게.
 모든 문장은 "어른용 안내 책자 같은 단순하고 평평한 그림, 어른 몸 비율, 차분한 색, 글자 없이"로 끝나게.</div></div>
-  <p class="check">재료 파일을 내려받아 두기 — 2차시에서 그대로 씁니다</p>
+  <p class="check">AI교안 폴더에 두 파일이 있는지. 재료는 2차시 1번, 그림 주문서는 2차시 2번에서 써요</p>
   <details class="more"><summary>왜 재료를 따로 만드나요?</summary>
     <ul>
       <li>웹교안 프롬프트가 짧아지고, 결과가 예시와 비슷하게 나와요.</li>
-      <li>대화가 길어져 새 대화로 넘어가도 재료 파일만 올리면 이어서 할 수 있어요.</li>
-      <li>그림 주문서는 2차시 2번에서 챗GPT에 그대로 붙여 넣어요 → <a href="2.html#s2">2차시 그림</a></li>
+      <li>대화가 끊겨 새 대화로 넘어가도 재료 파일만 올리면 이어서 할 수 있어요.</li>
+      <li>파일이 안 나오면 답변 글을 복사해 메모장에 저장해도 돼요.</li>
     </ul>
   </details>
 </section>
 
 <section id="q" data-n="정리" data-t="정리">
   <div class="head"><span class="num y">✓</span><h2>정리</h2><span class="time">5분</span></div>
-  <div class="ops">
-    <div><b>🖥 보여 주기</b>짝끼리 PPT 1장씩 보여 주기</div>
-    <div><b>💬 한 줄</b>"이 프롬프트, 센터에서 ○○에 쓰겠다"</div>
-    <div><b>☕ 쉬기</b>재료 파일을 들고 같은 대화로 2차시</div>
-  </div>
+  <div class="do"><h3>할 일</h3><ol class="todo">
+    <li><i class="at m">내 컴퓨터</i><span>AI교안 폴더에 파일 5개가 있는지 봐요: 쉬운교안지침, 대상카드, PPT, 웹교안재료, 그림주문서.</span></li>
+    <li><i class="at a">다 같이</i><span>짝에게 PPT 한 장을 보여 줘요.</span></li>
+    <li><i class="at a">다 같이</i><span>아래 문제 2개를 함께 풀어요.</span></li>
+    <li><i class="at c">클로드</i><span>대화를 닫지 않고 쉬어요. 다음은 <a href="2.html">2차시 →</a></span></li>
+  </ol></div>
   <div class="quiz">
     <details><summary>프롬프트는 짧을수록 좋다.</summary><p><span class="x">X</span> 다섯 칸이 채워진 게 좋아요.</p></details>
     <details><summary>PPT 한 장만 고치려면 처음부터 다시 만든다.</summary><p><span class="x">X</span> "3번만 고쳐줘. 나머지는 그대로 둬."</p></details>
@@ -138,6 +183,14 @@
 
 <footer>AI 교안 제작 · 1차시 · 한국재활데이케어센터 종사자 워크숍 · 강사 강지애</footer>
 </div>
+<script>
+/* 다섯 칸 → 대상카드.txt */
+document.getElementById('cardDl').onclick=function(){
+  var t='[대상 카드]\r\n'+[].map.call(document.querySelectorAll('#cardform textarea'),function(x,i){return (i+1)+'. '+x.dataset.k+': '+(x.value.trim().replace(/\s*\n\s*/g,' ')||'[확인 필요]')}).join('\r\n')+'\r\n';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'}));a.download='대상카드.txt';
+  document.body.appendChild(a);a.click();a.remove();
+  document.getElementById('cardMsg').innerHTML='대상카드.txt를 만들었어요. <b class="in">AI교안</b> 폴더로 옮기고 <a href="#s2">2번으로 가요 →</a>'};
+</script>
 <script src="lesson.js?v=2"></script>
 </body>
 </html>
