@@ -238,3 +238,23 @@ body .wrap b.h{font-size:16px!important}
   .map a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:12px 14px;border-radius:14px}
   .map i{grid-row:1/3}.map b{margin:0;font-size:20px}.map span{margin:0;font-size:16.5px}
 }
+.do .todo.from3{counter-reset:d 2}
+/* 고칠 때 / 챗GPT 접이 */
+details.more .hint{font-size:17px;color:var(--sub);margin:8px 0 4px}
+.fix{margin:0 0 10px}.fix div{display:grid;grid-template-columns:230px 1fr;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.fix dt{font-weight:700;color:var(--ink)}.fix dd{margin:0}
+details.more.alt[open]{background:#f0faf6;border-radius:18px;padding:16px 22px 20px}
+details.more.alt summary{color:#096953}
+details.more.alt .do{margin-top:4px}details.more.alt .box{background:#fff}
+@media(max-width:640px){.fix div{grid-template-columns:1fr}details.more.alt[open]{padding:14px 16px 16px}}
+/* 스타일 고르기 */
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 6px}
+.styles button{font-family:inherit;text-align:left;border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px 10px 16px;cursor:pointer;color:var(--sub);display:flex;flex-direction:column}
+.styles button:hover{border-color:#a9c4f2}.styles button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.styles button[aria-pressed=true]{border-color:var(--navy);background:#f3f7fd}
+.styles svg{display:block;width:100%;height:auto;border-radius:11px}
+.styles b{margin:12px 6px 0;font-size:19px;letter-spacing:-.035em;color:var(--ink)}
+.styles b em{font-style:normal;font-size:16px;font-weight:700;color:#096953;margin-left:6px}
+.styles span{margin:3px 6px 0;font-size:16.5px;line-height:1.5}
+@media(max-width:999px){.styles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.styles{gap:8px}.styles button{padding:7px 7px 12px;border-radius:14px}.styles b{margin:9px 4px 0;font-size:17.5px}.styles b em{display:block;margin:0}.styles span{margin:2px 4px 0;font-size:16px}}

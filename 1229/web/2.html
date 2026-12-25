@@ -6,20 +6,20 @@
 <title>2차시 — 웹교안 · 그림 · 고치기 · QR</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="lesson.css?v=1229">
-<link rel="stylesheet" href="clean.css?v=14">
+<link rel="stylesheet" href="clean.css?v=17">
 </head>
 <body>
 <div class="wrap">
 <a class="home" href="index.html">← 자료실</a>
 <header class="top">
-  <p class="meta"><b>2차시</b><span>17:05~18:00 · 클로드, 그림은 챗GPT</span></p>
+  <p class="meta"><b>2차시</b><span>17:05~18:00 · 클로드</span></p>
   <h1>손에 쥐는 교안</h1>
   <p class="sub">눌러 보는 웹교안을 만들고, 코드 없이 고쳐서 <b>휴대폰으로 나눕니다.</b></p>
   <div class="lead"><h2>이 순서로 만들어요</h2><a class="spare main" href="cafe-sample.html" target="_blank" rel="noopener">완성 예시 보기 ↗</a><a class="spare" href="cafe-sample.html" download="index.html">비상용 웹교안 받기 ↓</a></div>
   <ol class="map n5">
-    <li class="prev"><a href="1.html#s4"><i>1차시</i><b>웹교안 재료</b><span>앞에서 받은 파일이에요</span></a></li>
+    <li class="prev"><a href="1.html#s5"><i>1차시</i><b>재료와 그림</b><span>앞에서 만든 파일이에요</span></a></li>
     <li><a href="#s1"><i>1</i><b>카페 웹교안</b><span>재료를 넣어 만들어요</span></a></li>
-    <li><a href="#s2"><i>2</i><b>그림과 영상</b><span>챗GPT 그림을 넣어요</span></a></li>
+    <li><a href="#s2"><i>2</i><b>영상과 그림</b><span>만든 그림을 넣어요</span></a></li>
     <li><a href="#s3"><i>3</i><b>내 주제</b><span>우리 수업으로 바꿔요</span></a></li>
     <li><a href="#s4"><i>4</i><b>링크와 QR</b><span>휴대폰으로 열어요</span></a></li>
   </ol>
@@ -34,13 +34,18 @@
   <div class="do"><h3>할 일</h3><ol class="todo">
     <li><i class="at c">클로드</i><span>1차시에서 쓰던 <b>같은 대화</b>를 열어요. 끊겼으면 새 대화에 위의 두 파일을 올려요.</span></li>
     <li><i class="at p">이 페이지</i><span><b>완성 예시</b>를 새 창에 띄워 어떤 모양인지 먼저 봐요.</span></li>
+    <li><i class="at p">이 페이지</i><span>아래에서 <b>디자인 스타일</b>을 하나 눌러요. 1-1 프롬프트가 그 디자인으로 바뀌어요.</span></li>
     <li><i class="at c">클로드</i><span><b>1-1</b>을 복사해 보내요. 오른쪽 창에 웹교안이 열릴 때까지 기다려요.</span></li>
     <li><i class="at c">클로드</i><span><b>1-2, 1-3, 1-4, 1-5</b>를 한 번에 하나씩 차례로 보내요. 하나가 끝난 뒤 다음을 보내요.</span></li>
     <li><i class="at c">클로드</i><span>오른쪽 창에서 단추를 하나씩 눌러 봐요: 듣기, 다 했어요, 역할 바꾸기, 게임, O와 X, 고치기.</span></li>
   </ol></div>
+  <h3>웹교안 디자인 고르기</h3>
+  <p class="goal">고르기 어려우면 첫 번째로 하세요. 완성 예시와 같은 디자인이에요.</p>
+  <div class="styles web" id="webStyles" role="group" aria-label="웹교안 디자인 고르기"></div>
   <div class="box"><div class="bar"><span>1-1 기본 틀 + 디자인</span></div>
 <div class="txt">웹교안재료.txt의 내용으로 휴대폰용 웹교안을 HTML 파일 하나로 만들어줘.
-- 디자인: 어른이 쓰는 안내 앱처럼 차분하고 깔끔하게. 흰 바탕, 진한 <span class="ph">[초록(#24483A)]</span> 한 가지 색과 그 옅은 색만
+- 디자인: 어른이 쓰는 안내 앱처럼 세련되게. <span class="ph" data-s="web">[흰 바탕에 여백을 넉넉히, 선과 상자는 최소로]</span>
+- 색(CSS): <span class="ph" data-s="css">[바탕 #FFFFFF, 주색 #24483A, 옅은 색 #EDF3F0, 글자 #1F2A26]</span>
 - 글꼴은 Pretendard, 제목은 크고 굵게, 본문 21px 이상. 이모지 · 그림자 · 반짝이는 효과는 쓰지 않기
 - 표지: 큰 제목 · 오늘 배울 것 <span class="ph">[3]</span>가지 · 장면 그림 · 진행 막대 "<span class="ph">[3]</span>개 중 0개 했어요"
 - 순서 카드: 큰 그림 칸 · 번호 · 한 문장 · 말풍선 · 듣기 · 다 했어요(누르면 체크 표시)
@@ -65,25 +70,35 @@
 - "새 파일로 저장"을 누르면 고친 내용 그대로 index.html로 내려받기 (체크 · 정답 표시는 처음 상태로)</div></div>
   <p class="note">무료 한도가 걱정되면 1-1~1-5를 <b>한 번에 이어 붙여</b> 보내도 됩니다. 순서대로 나눠 보내면 어디가 잘못됐는지 찾기 쉬워요.</p>
   <p class="check">단추가 모두 움직이는지. 아직 내려받지 않고 2번으로 가요</p>
-  <details class="more"><summary>안 될 때 · 챗GPT</summary>
-    <ul>
-      <li>한 가지만: <span class="say">2번 말풍선을 "천천히 말씀해 주세요"로. 나머지는 그대로 둬.</span></li>
-      <li>고치기가 안 되면: <span class="say">고치기 단추를 눌러도 글자가 안 바뀌어. 고쳐줘.</span></li>
-      <li>한도에 걸리면 위의 <b>비상용 index.html</b>을 카페웹교안 폴더에 넣고 2-2부터 하세요.</li>
-      <li>챗GPT는 첫 줄에 "캔버스로" → <a href="gpt.html#g5">따라 하기 5</a></li>
-    </ul>
+  <details class="more"><summary>안 될 때, 고치고 싶을 때</summary>
+    <p class="hint">파란 글을 누르면 복사돼요. 클로드의 같은 대화에 붙여 넣으세요.</p>
+    <dl class="fix">
+      <div><dt>글자 하나만 바꿀 때</dt><dd><span class="say">2번 말풍선을 "천천히 말씀해 주세요"로 바꿔줘. 나머지는 그대로 둬.</span></dd></div>
+      <div><dt>고치기가 안 될 때</dt><dd><span class="say">고치기 단추를 눌러도 글자가 안 바뀌어. 고쳐줘.</span></dd></div>
+    </dl>
+    <p>한도에 걸리면 맨 위의 <b>비상용 웹교안</b>을 받아 카페웹교안 폴더에 넣고, 2번의 <b>둘째, 그림 넣고 저장하기</b>부터 하세요.</p>
+  </details>
+  <details class="more alt"><summary>챗GPT로 만들고 싶다면</summary>
+    <div class="do"><ol class="todo">
+      <li><i class="at g">챗GPT</i><span>1차시에서 쓰던 <b>같은 채팅</b>을 열어요. 새 채팅이면 ＋로 <b>웹교안재료.txt</b>와 <b>쉬운교안지침.txt</b>를 올려요.</span></li>
+      <li><i class="at g">챗GPT</i><span>입력창에 먼저 <span class="say">캔버스로 만들어줘.</span>라고 쓰고, 그 아래에 <b>1-1</b>을 복사해 붙여 보내요.</span></li>
+      <li><i class="at g">챗GPT</i><span>오른쪽에 열린 캔버스에서 <b>미리보기(▶)</b>를 눌러 봐요.</span></li>
+      <li><i class="at g">챗GPT</i><span><b>1-2, 1-3, 1-4, 1-5</b>를 같은 채팅에 하나씩 보내요.</span></li>
+      <li><i class="at g">챗GPT</i><span>다 되면 <span class="say">이 HTML을 index.html 파일로 내려받게 해줘</span>를 보내 파일을 받아요.</span></li>
+    </ol></div>
+    <p>파일이 안 나오면 <a href="gpt.html#g6">코드를 복사해 저장하는 방법</a>을 따라 하세요.</p>
   </details>
 </section>
 
 <section id="s2" data-n="2" class="key" data-t="그림과 영상">
-  <div class="head"><span class="num">2</span><h2>영상 칸을 넣고, 챗GPT 그림으로 채우기</h2><span class="req">선생님 요청</span><span class="time">15분</span></div>
-  <p class="goal">클로드에서 할 일을 먼저 끝내고 내려받습니다. 그다음 챗GPT 그림을 넣어요.</p>
-  <div class="io"><div><span>넣는 것</span>1번의 카페 웹교안, 1차시 4번의 <b class="file">그림주문서.txt</b></div><div><span>나오는 것</span>그림이 들어간 <b class="file">카페웹교안 / index.html</b></div></div>
+  <div class="head"><span class="num">2</span><h2>영상 칸을 넣고, 만든 그림으로 채우기</h2><span class="req">선생님 요청</span><span class="time">10분</span></div>
+  <p class="goal">클로드에서 영상 칸을 넣어 내려받고, <b>1차시에 그린 그림</b>을 그대로 넣습니다. 새로 그리지 않아요.</p>
+  <div class="io"><div><span>넣는 것</span>1번의 카페 웹교안, 1차시 4번의 <b class="file">그림2~4</b></div><div><span>나오는 것</span>그림이 들어간 <b class="file">카페웹교안 / index.html</b></div></div>
   <h3>첫째, 영상 칸 넣고 내려받기</h3>
   <div class="do"><ol class="todo">
     <li><i class="at c">클로드</i><span>1번과 <b>같은 대화</b>에 <b>2-1</b>을 복사해 보내요.</span></li>
     <li><i class="at c">클로드</i><span>▶를 눌러 장면이 넘어가며 자막을 읽어 주는지 봐요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>AI교안 폴더 안에 <b>카페웹교안</b> 폴더를 만들어요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span><b>C 드라이브의 AI교안</b> 폴더 안에 <b>카페웹교안</b> 폴더를 만들어요.</span></li>
     <li><i class="at c">클로드</i><span>웹교안을 <b>다운로드</b>해요.</span></li>
     <li><i class="at m">내 컴퓨터</i><span>받은 파일을 카페웹교안 폴더로 옮기고 이름을 <b>index.html</b>로 바꿔요.</span></li>
   </ol></div>
@@ -94,38 +109,15 @@
 - 목소리는 Natural · Online · Google 한국어 목소리를 먼저 고르게
 - 이전 · 다음 단추, 점으로 몇 번째 장면인지 표시
 - 선생님용 고치기에서 자막과 장면 그림도 바꿀 수 있게. 나머지는 그대로 둬.</div></div>
-  <h3>둘째, 그림 4장 그리기</h3>
-  <div class="do"><ol class="todo">
-    <li><i class="at m">내 컴퓨터</i><span>AI교안 폴더의 <b>그림주문서.txt</b>를 열어요. 없으면 아래 2-2와 2-3을 써요.</span></li>
-    <li><i class="at g">챗GPT</i><span>새 대화에 <b>1번 캐릭터</b> 문장을 보내요. 마음에 들 때까지 여기서 고쳐요.</span></li>
-    <li><i class="at g">챗GPT</i><span><b>같은 대화</b>에 장면 문장을 하나씩 세 번 보내요.</span></li>
-    <li><i class="at g">챗GPT</i><span>장면 그림 3장을 다운로드해 AI교안 폴더로 옮겨요.</span></li>
-  </ol></div>
-  <div class="box"><div class="bar"><span>2-2 캐릭터 먼저 1장</span></div>
-<div class="txt">카페 직원 캐릭터 "슬로우"를 그려줘.
-20대 어른, 짧은 검은 머리, 흰 셔츠, 진한 초록 앞치마, 편안하게 웃는 얼굴.
-어른용 안내 책자 같은 단순하고 평평한 그림, 어른 몸 비율, 차분한 색, 흰 바탕, 앞모습, 글자 없이.</div></div>
-  <div class="box"><div class="bar"><span>2-3 장면 3장 (괄호만 바꿔 세 번)</span></div>
-<div class="txt">방금 슬로우와 똑같은 얼굴 · 옷 · 그림 스타일로 <span class="ph">[손님에게 손을 흔들며 인사하는]</span> 장면. 가로 4:3, 글자 없이.</div></div>
-  <h3>셋째, 그림 넣고 저장하기</h3>
+  <h3>둘째, 그림 넣고 저장하기</h3>
   <div class="do"><ol class="todo">
     <li><i class="at m">내 컴퓨터</i><span>카페웹교안 폴더의 <b>index.html</b>을 엣지(Edge)로 열어요.</span></li>
     <li><i class="at m">내 컴퓨터</i><span>맨 아래 <b>선생님용 고치기</b>를 눌러요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>순서 카드의 그림 칸을 눌러 그림을 하나씩 넣어요. 시간이 되면 영상 칸에도 넣어요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>순서 카드 1, 2, 3의 그림 칸을 눌러 <b>AI교안 폴더의 그림2, 그림3, 그림4</b>를 차례로 넣어요. 시간이 되면 영상 칸에도 넣어요.</span></li>
     <li><i class="at m">내 컴퓨터</i><span><b>새 파일로 저장</b>을 눌러요.</span></li>
     <li><i class="at m">내 컴퓨터</i><span>받은 index.html을 카페웹교안 폴더에 넣고 <b>바꾸기(덮어쓰기)</b>를 눌러요.</span></li>
   </ol></div>
   <p class="check">세 장면에서 얼굴이 같은지, 다시 열어도 그림이 그대로 있는지</p>
-  <p class="note">이용인이나 동료의 실제 사진을 그림으로 바꾸지 않아요. 캐릭터는 가상 인물로 만듭니다.</p>
-  <details class="more"><summary>얼굴이 달라질 때 · 저작권 · 챗GPT가 없을 때</summary>
-    <ul>
-      <li>캐릭터 그림을 다시 첨부하고 <span class="say">이 그림과 똑같은 캐릭터로 다시</span>라고 하세요.</li>
-      <li>외모 설명 두 줄은 메모장에 저장해 두세요. 다음 수업에도 그대로 붙여 넣으면 같은 캐릭터가 나와요.</li>
-      <li>유명 캐릭터나 실제 브랜드를 따라 그리게 하지 마세요. 새 캐릭터를 쓰는 게 안전합니다.</li>
-      <li>무료는 하루 그림 수가 제한될 수 있어요. 챗GPT가 없으면 클로드에게 <span class="say">단순한 SVG 캐릭터를 그려서 넣어줘</span></li>
-      <li>그림책 · 영상까지 → <a href="extra-media.html">추가 실습 3</a></li>
-    </ul>
-  </details>
   <details class="more"><summary>진짜 영상 파일 넣기 · 챗GPT로 말하는 영상</summary>
     <ul>
       <li><b>내가 찍은 영상</b>: 고치기 → 그림 칸 → 영상 파일 → 저장 뒤 카페웹교안 폴더 안 <b>video</b> 폴더에 영상 넣기. 버셀에는 폴더째 올려요. 손과 물건만 나오게 30초, 720p면 충분해요.</li>
@@ -138,7 +130,7 @@
 </section>
 
 <section id="s3" data-n="3" class="key" data-t="내 주제로 바꾸기">
-  <div class="head"><span class="num">3</span><h2>내 주제로 바꾸기</h2><span class="req">선생님 요청</span><span class="time">13분</span></div>
+  <div class="head"><span class="num">3</span><h2>내 주제로 바꾸기</h2><span class="req">선생님 요청</span><span class="time">15분</span></div>
   <p class="goal">틀은 그대로 두고 <b>내 수업 주제</b>로 바꿉니다. 주제를 누르면 아래 프롬프트가 채워져요.</p>
   <div class="io"><div><span>넣는 것</span>1번에서 웹교안을 만든 <b>클로드 대화</b>, 내 수업 주제</div><div><span>나오는 것</span><b class="file">내웹교안 / index.html</b></div></div>
   <div class="do"><h3>할 일</h3><ol class="todo">
@@ -162,13 +154,13 @@
   <div class="box"><div class="bar"><span>3-2 우리 센터에 맞게 다듬기</span></div>
 <div class="txt"><span class="ph">[2]</span>번 카드를 <span class="ph">[우리 센터에서 실제로 하는 순서]</span>로 바꾸고, 말풍선은 <span class="ph">[우리가 평소 쓰는 말]</span>로. 나머지는 그대로 둬.</div></div>
   <p class="check">내웹교안 폴더의 index.html을 열어 카드 순서가 맞는지, 고치기 단추가 되는지</p>
-  <details class="more"><summary>안 될 때, 같은 주제로 다음 회기 만들기</summary>
+  <details class="more"><summary>안 될 때, 같은 주제로 다음 회차 만들기</summary>
     <ul>
       <li>한도에 걸리면 비상용 index.html을 열어 <b>선생님용 고치기</b>로 글을 직접 바꾸세요. 클로드 없이도 됩니다.</li>
       <li>그림을 넣어 저장한 파일은 용량이 커요. 클로드에 다시 올리지 말고, 1번 대화에서 이어서 하세요.</li>
-      <li>카페를 이어서 할 분: <span class="say">지금 웹교안을 2회기 "계산하기"로 바꿔줘. 카드는 금액 말하기 → 카드 받기 → 영수증 드리기. 디자인과 고치기는 그대로 둬.</span></li>
+      <li>카페를 이어서 할 분: <span class="say">지금 웹교안을 2회차 "계산하기"로 바꿔줘. 카드는 금액 말하기 → 카드 받기 → 영수증 드리기. 디자인과 고치기는 그대로 둬.</span></li>
       <li>활동지나 수업안까지 필요하면 <a href="extra-topics.html">주제별 교안 틀</a>에서 골라 쓰세요.</li>
-      <li>내 주제 그림은 2-3 장면 프롬프트에서 괄호만 바꿔 챗GPT로 그려요.</li>
+      <li>내 주제 그림은 <a href="1.html#s4">1차시 4-3</a>에서 괄호만 바꿔 챗GPT로 그려요.</li>
     </ul>
   </details>
   <details class="more"><summary>먼저 끝났다면: 활동 순서 미리 보기 (시각 일정표)</summary>
@@ -247,6 +239,7 @@ T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b
   b.onclick=function(){[].forEach.call(box.children,function(c){c.setAttribute('aria-pressed',c===b)});
     K.forEach(function(k,j){document.querySelector('#topic [data-k='+k+']').textContent='['+t[j+1]+']'})};box.appendChild(b)})})();
 </script>
+<script src="styles.js?v=2"></script>
 <script src="lesson.js?v=2"></script>
 </body>
 </html>

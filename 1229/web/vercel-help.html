@@ -82,20 +82,26 @@ section{border:0;padding:30px 0}p{font-size:18.5px}
 .player{border-radius:24px}.tipc{border:0!important;border-radius:20px;padding:20px 22px;font-size:18px}
 .tabs button,.back,.ctrl button{border-radius:12px}
 @media(max-width:640px){.wrap{padding:24px 18px 56px}}
+.top{background:#eaf2ff;border:0;border-radius:28px;padding:34px 36px 36px;margin:22px 0 20px}
+.top .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-size:18px;font-weight:600;color:#40536b}
+.top .meta b{background:#14315f;color:#fff;font-size:17px;font-weight:750;border-radius:10px;padding:4px 14px}
+.top h1{margin:16px 0 0;font-size:clamp(34px,4.7vw,50px)}
+.top .sub{margin-top:10px;font-size:20px;line-height:1.65;color:#40536b}
+@media(max-width:640px){.top{border-radius:22px;padding:22px 18px 20px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <a class="home" href="2.html#s4">← 2차시 교안으로</a>
-<header>
-  <p class="kicker">2차시 · 도움말</p>
-  <h1>버셀(Vercel)로 내 주소 받기</h1>
-  <p class="sub">① 처음엔 구글로 가입하고 폴더를 끌어다 놓아 <b>○○○.vercel.app</b> 주소를 받습니다. ② 고친 뒤에는 <b>같은 프로젝트</b>에 다시 끌어다 놓아 <b>주소와 QR을 그대로</b> 씁니다. 화면이 저절로 넘어가요. 수업에서는 <b>웹교안 폴더째</b> 올립니다.</p>
+<header class="top">
+  <p class="meta"><b>2차시 도움말</b><span>버셀 · 웹교안 폴더째 올려요</span></p>
+  <h1>버셀로 내 주소 받기</h1>
+  <p class="sub">아래에서 하나를 고르면 화면이 저절로 넘어가며 보여 줍니다.</p>
 </header>
 
 <div class="tabs" role="tablist">
-  <button type="button" id="tabA" class="on" role="tab">① 처음 올리기 (주소 받기)</button>
-  <button type="button" id="tabB" role="tab">② 고쳐서 다시 올리기 (주소 그대로)</button>
+  <button type="button" id="tabA" class="on" role="tab">처음 올리기</button>
+  <button type="button" id="tabB" role="tab">고쳐서 다시 올리기</button>
 </div>
 <p class="intro" id="introB" hidden>페이지를 고쳤다면 <b>vercel.com/drop이 아니라 내 프로젝트 화면</b>에 다시 놓습니다. 그래야 <b>주소가 그대로</b>라서 이미 인쇄한 <b>QR도 그대로</b> 쓸 수 있어요. QR만 새로 만들어 홍보물에 넣은 경우에는 다시 올릴 필요가 없습니다.</p>
 
@@ -135,7 +141,7 @@ section{border:0;padding:30px 0}p{font-size:18.5px}
     <div class="tipc green"><b class="h">📋 내 주소 복사하는 법</b>
       ① <b>Domains</b> 아래 주소 옆 <b>↗</b>를 눌러 내 사이트 열기 → ② 새로 열린 창의 <b>주소창</b>을 한 번 누르기 → ③ <b>Ctrl + C</b> (복사) → ④ 카톡·패들렛에 <b>Ctrl + V</b> (붙여넣기)<br>주소는 <code>https://○○○.vercel.app</code> 모양이면 맞아요.</div>
     <div class="tipc green"><b class="h">✏ 고친 파일을 다시 올리려면</b>
-      위의 <b>② 고쳐서 다시 올리기</b> 탭을 보세요. vercel.com 로그인 → <b>내 프로젝트</b> 화면에 고친 폴더를 끌어다 놓으면 같은 주소로 바뀝니다.</div>
+      위의 <b>고쳐서 다시 올리기</b> 탭을 보세요. vercel.com 로그인 → <b>내 프로젝트</b> 화면에 고친 폴더를 끌어다 놓으면 같은 주소로 바뀝니다.</div>
     <div class="tipc red"><b class="h">⚠ 다시 올렸는데 Project Name · Deploy 화면이 나와요</b>
       프로젝트 화면이 아니라 <b>새로 올리는 곳</b>에 놓은 거예요. <b>Deploy를 누르지 말고</b> 창을 닫은 뒤, 대시보드에서 <b>내 프로젝트 카드</b>를 먼저 눌러 들어가서 다시 놓으세요. 누르면 <b>새 주소</b>가 생겨 QR이 안 맞습니다.</div>
     <div class="tipc red"><b class="h">⚠ vercel.com/drop 에 다시 올리면 안 돼요</b>
