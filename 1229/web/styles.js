@@ -36,12 +36,31 @@
    ['또렷한 고대비','잘 보이게','글자와 단추가 분명해요','흰 바탕에 검은 글자, 단추와 카드에 굵은 테두리, 옅은 회색 글자는 쓰지 않는 고대비 디자인. 명암비 7:1 이상',['#FFFFFF','#0B2A5B','#FFE680','#111111','contrast']],
    ['따뜻한 크림','','종이 책자 같은 느낌','크림색 바탕에 갈색 글자, 둥근 그림, 가는 선으로 칸을 나눈 책자 같은 편집 디자인',['#FBF6EE','#9A4A2B','#F1E2D0','#3A2A20','warm']]
   ];
+  // PPT 디자인 견본: 단계 장 한 장을 배치만 달리 그린 것
+  function ppt(b,c){return '<svg viewBox="0 0 240 135" aria-hidden="true"><rect width="240" height="135" fill="'+b+'"/>'+c+'</svg>';}
+  function man(x,y,k,a){return '<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M-44 90c0-34 18-50 44-50s44 16 44 50z" fill="#fff"/><path d="M-24 54h48v36h-48z" fill="'+a+'"/><path d="M-8 22h16v22q-8 6-16 0z" fill="#e3b08a"/><ellipse cy="6" rx="21" ry="25" fill="#f3c7a3"/><path d="M-23 2c-2-26 10-36 24-36s25 11 22 36c-3-12-9-17-22-17s-20 5-24 17z" fill="#2b2623"/></g>';}
+  function B(x,y,w,h,f,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r==null?3:r)+'" fill="'+f+'"/>';}
+  var PP=[
+   ['사진 크게','오늘 예시','그림이 화면 끝까지 차요','그림을 화면 끝까지 크게, 진한 초록(#24483A) 면과 흰 면을 나눠 쓰는 잡지 같은 배치. 강조색은 벽돌색(#B4512F) 하나',
+    ppt('#fff',B(0,0,124,135,'#cfe0d8',0)+man(62,45,1,'#24483A')+B(140,22,18,18,'#24483A',9)+B(164,25,54,12,'#24483A')+B(140,52,66,7,'#8b9a94')+B(140,70,84,36,'#fbede6',9)+B(156,84,52,8,'#1f2a26'))],
+   ['진한 배경','TV에서 또렷하게','어두운 바탕에 큰 글자','모든 장을 진한 남색(#14233F) 바탕에 흰 글자로, 강조는 밝은 노랑(#FFD166) 하나. 그림은 둥근 모서리로 크게',
+    ppt('#14233f',B(14,14,110,107,'#31466e',12)+man(69,48,.8,'#24483A')+B(140,24,18,18,'#ffd166',9)+B(164,27,56,12,'#fff')+B(140,54,70,7,'#a9b7d3')+B(140,74,86,34,'#ffd166',9)+B(156,87,54,8,'#14233f'))],
+   ['단계마다 다른 색','순서 익히기','몇 번째인지 색으로 알아요','단계 세 장의 바탕을 옅은 파랑(#E4EFFF), 옅은 주황(#FDEEDD), 옅은 초록(#E3F5EA)으로 다르게 하고 번호와 말풍선은 같은 계열의 진한 색. 순서 카드에도 같은 색을 써줘',
+    ppt('#fff',B(0,0,80,135,'#e4efff',0)+B(80,0,80,135,'#fdeedd',0)+B(160,0,80,135,'#e3f5ea',0)+man(40,42,.6,'#2f6bd8')+man(120,42,.6,'#c86a1b')+man(200,42,.6,'#24804f')+B(16,104,48,16,'#2f6bd8',8)+B(96,104,48,16,'#c86a1b',8)+B(176,104,48,16,'#24804f',8))],
+   ['카드로 나누기','','내용이 가지런히 모여요','옅은 회색(#F1F2F6) 바탕 위에 크기가 다른 흰 둥근 카드를 가지런히 놓는 벤토 배치. 그림 카드를 가장 크게, 주색은 파랑(#1858D3)',
+    ppt('#f1f2f6',B(12,12,118,111,'#d6e3fa',12)+man(71,50,.8,'#1858d3')+B(138,12,90,46,'#fff',12)+B(148,24,18,18,'#1858d3',9)+B(172,28,44,10,'#1e2030')+B(138,66,90,57,'#1858d3',12)+B(152,84,62,8,'#fff')+B(152,98,42,8,'#fff'))],
+   ['또렷한 고대비','잘 보이게','글자와 그림만 남겨요','흰 바탕에 검은 글자, 굵은 검은 테두리, 노랑(#FFE680) 강조. 옅은 회색 글자는 쓰지 않고 명암비 7:1 이상, 글자는 한 단계 더 크게',
+    ppt('#fff','<rect x="12" y="12" width="108" height="111" rx="6" fill="#eef2f7" stroke="#111" stroke-width="4"/>'+man(66,50,.8,'#111')+B(136,18,24,24,'#111',4)+B(168,22,58,16,'#111')+'<rect x="136" y="62" width="92" height="56" rx="6" fill="#ffe680" stroke="#111" stroke-width="4"/>'+B(150,84,64,12,'#111'))],
+   ['따뜻한 책자','','종이 책자처럼 편안해요','크림색(#FBF6EE) 바탕에 갈색(#3A2A20) 글자, 그림은 위가 둥근 아치 모양으로 크게, 가는 선으로 칸을 나눈 책자 같은 배치. 주색은 적갈색(#9A4A2B)',
+    ppt('#fbf6ee','<path d="M18 135V66a50 50 0 0 1 100 0v69z" fill="#ecd9c4"/>'+man(68,50,.85,'#9a4a2b')+B(140,24,58,13,'#3a2a20')+B(140,48,86,1.6,'#c9b49c',0)+B(140,60,70,7,'#a18d7d')+B(140,80,84,32,'#9a4a2b',16)+B(156,92,52,8,'#fbf6ee'))]
+  ];
   function make(id,list,pick){var w=document.getElementById(id);if(!w)return;
     list.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i?'false':'true');
       b.innerHTML=(typeof d[4]=='string'?d[4]:page(d[4]))+'<b>'+d[0]+(d[1]?'<em>'+d[1]+'</em>':'')+'</b><span>'+d[2]+'</span>';
       b.onclick=function(){[].forEach.call(w.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});pick(d)};
       w.appendChild(b);});pick(list[0]);}
-  function put(k,v){[].forEach.call(document.querySelectorAll('[data-s="'+k+'"]'),function(e){e.textContent='['+v+']'});}
+  function put(k,v){[].forEach.call(document.querySelectorAll('[data-s="'+k+'"]'),function(e){e.textContent=k=='img'?v:'['+v+']'});}
   make('imgStyles',I,function(d){put('img',d[3])});
+  make('pptStyles',PP,function(d){put('ppt',d[3])});
   make('webStyles',W,function(d){put('web',d[3]);put('css',css(d[4]))});
 })();
