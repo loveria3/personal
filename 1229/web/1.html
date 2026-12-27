@@ -8,15 +8,19 @@
 <link rel="stylesheet" href="lesson.css?v=1229">
 <link rel="stylesheet" href="clean.css?v=17">
 <style>.half{margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap;font-size:18px;color:var(--sub)}.half b{color:var(--ink)}.go{margin:20px 0 0}.go .btn{display:inline-block;text-decoration:none}.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.plans>div{margin:0;border-radius:20px;padding:26px 26px 28px;background:var(--soft);color:var(--sub)}.plans .nm{font-size:20px;color:var(--ink)}.plans p{margin:14px 0 0;font-size:18px;line-height:1.6}.plans .big{margin-top:4px;font-size:22px;font-weight:700;color:var(--ink)}.plans .big strong{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1.15;color:var(--navy);margin-left:4px}.plans img{display:block;width:100%;max-width:400px;height:auto;border-radius:14px;margin-top:14px}.plans .pro{background:var(--deep);color:#d5e0f2}.plans .pro .nm,.plans .pro .big,.plans .pro strong,.plans .pro p b{color:#fff}.plans ul{margin:16px 0 0;padding-left:20px;font-size:18px;line-height:1.6}.plans li{margin:4px 0}.plans .btn{margin-top:20px}.plans.tts{grid-template-columns:repeat(3,1fr)}.tts>div{display:flex;flex-direction:column;align-items:flex-start}.tts .btn{margin-top:auto!important}.tts ul{margin-bottom:22px}.tts .big strong{font-size:44px}.tts>div:not(.pro) .plus{color:var(--ink)}.tts .pro li b{color:#fff}@media(max-width:980px){.plans.tts{grid-template-columns:1fr}}.plans .plus{font-size:20px;font-weight:700;color:#fff}@media(max-width:700px){.plans{grid-template-columns:1fr}}.evid{max-width:760px;margin-top:16px}.evid video{display:block;width:100%;height:auto;border-radius:14px;background:#14315f}.spics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.spics a{display:block;text-decoration:none;color:var(--sub)}.spics img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.spics b{display:block;margin-top:8px;font-size:18px;color:var(--navy)}.spics span{font-size:16.5px}@media(max-width:760px){.spics{grid-template-columns:1fr 1fr}}.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 0}.ba figure{margin:0}.ba img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}.ba figcaption{margin-top:8px;font-size:17px;font-weight:600;color:var(--sub)}@media(max-width:640px){.ba{grid-template-columns:1fr}}</style>
+<link rel="stylesheet" href="book.css?v=2">
 </head>
-<body>
+<body class="bk">
 <div class="wrap">
 <a class="home" href="index.html">← 자료실</a>
 <header class="top">
   <p class="meta"><b>1차시</b><span>16:00~16:55 · 클로드, 그림은 챗GPT, 영상은 구글 플로우</span></p>
-  <h1>설계도를 그리다</h1>
+  <h1>설계도를 <em>그리다</em></h1>
   <p class="sub">주제는 <b>파일 하나</b>에 담고, 발표자료를 먼저 만든 뒤 <b>기능을 하나씩 더합니다.</b> 오늘 예시는 카페 손님 맞이예요.</p>
-  <div class="lead"><h2>이 순서로 만들어요</h2><a class="spare" href="files/cafe-lesson1.pptx" download="카페_1회차_비상용.pptx">비상용 PPT 받기 ↓</a></div>
+  <div class="toprow"><a class="btn y" href="#s0">준비부터 시작하기 ↓</a><a class="btn line" href="files/cafe-lesson1.pptx" download="카페_1회차_비상용.pptx">비상용 PPT 받기 ↓</a></div>
+</header>
+<div class="way">
+  <h2>이 순서로 만들어요</h2>
   <ol class="map">
     <li><a href="#s1"><i>1</i><b>주제카드</b><span>주제를 파일에 담아요</span></a></li>
     <li><a href="#s2"><i>2</i><b>발표자료</b><span>프롬프트 하나로 만들어요</span></a></li>
@@ -28,12 +32,12 @@
     <li class="next"><a href="2.html"><i>2차시</i><b>웹교안</b><span>쉬고 나서 만들어요</span></a></li>
   </ol>
   <p class="half"><span><b>1번 주제 담기</b></span><span>→</span><span><b>2번 발표자료 만들기</b></span><span>→</span><span><b>3~6번 기능 하나씩 더하기</b></span></p>
-</header>
+</div>
 
 <nav class="jump"><a href="#s0">준비</a><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#s7">7</a><a href="#q">정리</a></nav>
 
 <section id="s0" data-n="준비" data-t="준비">
-  <div class="head"><span class="num">0</span><h2>준비</h2><span class="time">4분</span></div>
+  <div class="head"><span class="num y">0</span><h2>준비</h2><span class="time">4분</span></div>
   <p class="goal">파일을 모아 둘 폴더를 만들고, 클로드를 켭니다. 파일은 쓰는 단계에서 그때그때 받아요.</p>
   <div class="do"><h3>할 일</h3><ol class="todo">
     <li><i class="at a">다 같이</i><span>AI를 자주 쓰는 분과 처음인 분이 짝으로 앉아요.</span></li>
@@ -84,8 +88,8 @@
   </details>
 </section>
 
-<section id="s2" data-n="2" class="key" data-t="발표자료 만들기">
-  <div class="head"><span class="num">2</span><h2>프롬프트 하나로 발표자료 만들기</h2><span class="req">선생님 요청</span><span class="time">8분</span></div>
+<section id="s2" data-n="2" class="key core" data-t="발표자료 만들기">
+  <div class="head"><span class="num">2</span><h2>프롬프트 하나로 발표자료 만들기</h2><span class="badge hot">오늘의 핵심</span><span class="req">선생님 요청</span><span class="time">8분</span></div>
   <p class="goal">주제는 파일에 다 있으니 프롬프트는 <b>그대로</b> 보내면 됩니다. 디자인만 고르세요.</p>
   <div class="io"><div><span>넣는 것</span><b class="file">주제카드.txt</b> <b class="file">쉬운교안지침.txt</b></div><div><span>나오는 것</span><b class="file">발표자료.pptx</b> 6장</div></div>
   <div class="do"><ol class="todo">
@@ -440,6 +444,7 @@ document.getElementById('cardDl').onclick=function(){
   document.getElementById('cardMsg').innerHTML='주제카드.txt를 만들었어요. <b class="in">AI교안</b> 폴더로 옮기고 <a href="#s2">2번으로 가요 →</a>'};
 </script>
 <script src="styles.js?v=4"></script>
+<script src="book.js?v=1"></script>
 <script src="lesson.js?v=2"></script>
 </body>
 </html>

@@ -27,15 +27,19 @@
 .lab .msg{margin:0;padding:18px 26px;border-top:1px solid var(--line);font-size:19px;color:var(--ink)}
 @media(max-width:760px){.trio,.lab .two{grid-template-columns:1fr}.lab .tabs button{font-size:16.5px;padding:15px 4px}.lab .see{min-height:230px}}
 </style>
+<link rel="stylesheet" href="book.css?v=2">
 </head>
-<body>
+<body class="bk">
 <div class="wrap">
 <a class="home" href="index.html">← 자료실</a>
 <header class="top">
   <p class="meta"><b>2차시</b><span>17:05~18:00 · 클로드</span></p>
-  <h1>손에 쥐는 교안</h1>
+  <h1>손에 쥐는 <em>교안</em></h1>
   <p class="sub">앞의 절반은 <b>배우고</b>, 뒤의 절반은 <b>내 수업에 씁니다.</b> 파란 글씨만 바꾸면 돼요.</p>
-  <div class="lead"><h2>이 순서로 만들어요</h2><a class="spare main" href="cafe-sample.html" target="_blank" rel="noopener">완성 예시 보기 ↗</a><a class="spare" href="cafe-sample.html" download="index.html">비상용 웹교안 받기 ↓</a></div>
+  <div class="toprow"><a class="btn y" href="cafe-sample.html" target="_blank" rel="noopener">완성 예시 보기 ↗</a><a class="btn line" href="cafe-sample.html" download="index.html">비상용 웹교안 받기 ↓</a></div>
+</header>
+<div class="way">
+  <h2>이 순서로 만들어요</h2>
   <ol class="map">
     <li class="prev"><a href="1.html#s7"><i>1차시</i><b>재료와 그림</b><span>앞에서 만든 파일이에요</span></a></li>
     <li><a href="#s1"><i>1</i><b>맛보기</b><span>말하면 화면이 나와요</span></a></li>
@@ -47,7 +51,7 @@
     <li><a href="#s6"><i>6</i><b>링크와 QR</b><span>휴대폰으로 열어요</span></a></li>
   </ol>
   <p class="half"><span><b>1~3번 배우기</b> 26분</span><span>→</span><span><b>4~6번 활용하기</b> 25분</span><span>→</span><span><b>정리</b> 4분</span></p>
-</header>
+</div>
 
 <nav class="jump"><a href="#s1">1</a><a href="#web">이론</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#q">정리</a><a href="#more">남으면</a></nav>
 
@@ -78,7 +82,7 @@
 </section>
 
 <section id="web" data-n="이론" class="key" data-t="웹의 세 가지">
-  <div class="head"><span class="num">웹</span><h2>웹은 세 가지로 만들어져요</h2><span class="time">4분</span></div>
+  <div class="head"><span class="num y">웹</span><h2>웹은 세 가지로 만들어져요</h2><span class="time">4분</span></div>
   <p class="goal">방금 본 순서판도, 매일 보는 네이버도 <b>HTML, CSS, 자바스크립트</b>로 되어 있어요. 외우지 않아도 됩니다. 셋이 <b>무슨 일을 하는지</b>만 알면 클로드에게 정확하게 말할 수 있어요.</p>
   <div class="trio">
     <div><b>HTML</b><em>뼈대 · 무엇이 있나</em><p>제목, 글, 그림, 단추를 순서대로 놓아요. 집의 <b>기둥과 방</b>이에요.</p></div>
@@ -119,8 +123,8 @@ button { background: 초록; }</span><span>듣기를 누르면 → "어서 오�
   </details>
 </section>
 
-<section id="s2" data-n="2" class="key" data-t="웹교안 만들기">
-  <div class="head"><span class="num">2</span><h2>프롬프트 하나로 웹교안 만들기</h2><span class="req">선생님 요청</span><span class="time">10분</span></div>
+<section id="s2" data-n="2" class="key core" data-t="웹교안 만들기">
+  <div class="head"><span class="num">2</span><h2>프롬프트 하나로 웹교안 만들기</h2><span class="badge hot">오늘의 핵심</span><span class="req">선생님 요청</span><span class="time">10분</span></div>
   <p class="goal"><b>파란 글씨만</b> 고쳐서 한 번에 보내세요. <a href="cafe-sample.html" target="_blank" rel="noopener">완성 예시</a>를 옆에 띄워 두고 비교해요.</p>
   <div class="io"><div><span>넣는 것</span><b class="file">웹교안재료.txt</b> <b class="file">쉬운교안지침.txt</b></div><div><span>나오는 것</span>오른쪽 창에 열리는 카페 웹교안</div></div>
   <div class="do"><ol class="todo">
@@ -357,6 +361,7 @@ T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b
     K.forEach(function(k,j){document.querySelector('#topic [data-k='+k+']').textContent='['+t[j+1]+']'})};box.appendChild(b)})})();
 </script>
 <script src="styles.js?v=4"></script>
+<script src="book.js?v=1"></script>
 <script src="lesson.js?v=2"></script>
 <script>
 /* 이론: HTML → CSS → 자바스크립트 비교 */
