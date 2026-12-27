@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta data-keep charset="utf-8">
+<title data-keep>오늘 활동 순서</title>
+<meta data-keep name="claude:search" content="오늘 활동 다섯 가지를 순서대로 보여 주는 화면. 지금 하는 활동이 가운데에 크게 나오고, 다음 버튼을 누르면 다음 활동으로 넘어간다. 맨 아래 선생님용 고치기에서 글자, 그림, 영상, 카드를 고쳐 새 파일로 내려받는다. 큰 글씨와 차분한 청록색의 일과표, 시각적 일정표, visual schedule.">
+<meta data-keep name="viewport" content="width=device-width,initial-scale=1">
+<link data-keep rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&display=swap">
+<style data-keep>
+/* 색은 세 가지만: 밝은 화면은 짙은 청록·흰색·옅은 청록, 어두운 화면은 짙은 청록·흰색·중간 청록 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#102c33);--ink:light-dark(#1b4a54,#ffffff);
+--main:light-dark(#1b4a54,#2a616d);--on:#ffffff;--sub:light-dark(#dfecee,#ffffff);--tint:light-dark(#dfecee,#2a616d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.4 "Gothic A1","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+body{display:flex;flex-direction:column;gap:clamp(24px,4.5vh,48px);padding:clamp(28px,5vh,56px) clamp(20px,5vw,72px)}
+h1,main,ol,nav{width:100%;max-width:1200px;margin:0 auto}
+h1{font-size:28px;font-weight:700;line-height:1.2;text-align:center}
+main{flex:1 0 auto;background:var(--main);color:var(--on);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(12px,2.6vh,28px);padding:clamp(32px,6vh,72px) 20px}
+main p{margin:0;font-size:clamp(22px,2.8vw,30px);color:var(--sub)}
+#current{font-size:clamp(54px,12.5vw,144px);font-weight:800;line-height:1.15;letter-spacing:-.03em}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}
+li{position:relative;padding-top:40px;text-align:center;font-size:clamp(20px,2.4vw,27px);font-weight:500;line-height:1.3}
+li small{display:block;min-height:1.4em;margin-top:4px;font-size:18px;font-weight:500}
+/* 순서를 잇는 선과 점: 끝난 곳까지 짙게 */
+li::before{content:"";position:absolute;top:10px;left:-50%;width:100%;height:4px;background:var(--tint)}
+li:first-child::before{display:none}
+li::after{content:"";position:absolute;z-index:1;top:0;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--bg);border:4px solid var(--tint)}
+li.done::before,li.now::before{background:var(--ink)}
+li.done::after{background:var(--ink);border-color:var(--ink)}
+li.now::after{border:7px solid var(--ink)}
+li.now,li.now small{font-weight:800}
+nav{display:flex;gap:16px}
+button{font:inherit;font-weight:700;min-height:80px;border-radius:20px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;touch-action:manipulation}
+#prev{flex:1;font-size:24px}
+#next{flex:3;font-size:34px;background:var(--main);border-color:var(--main);color:var(--on)}
+#prev[aria-disabled=true],#next[aria-disabled=true]{background:transparent;border-color:var(--tint);color:var(--ink);font-weight:500;cursor:default}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+/* 그림·영상 (넣은 활동에만 보임) */
+#media{position:relative;max-width:100%}
+#media:empty{display:none}
+#media img,#media video{display:block;max-width:100%;max-height:36vh;border-radius:16px}
+#media iframe{display:block;width:min(720px,76vw);aspect-ratio:16/9;max-height:42vh;border:0;border-radius:16px}
+#media a{display:inline-flex;flex-direction:column;align-items:center;gap:12px;color:var(--on);font-size:24px;font-weight:700;padding:8px;text-underline-offset:6px}
+#media a:focus-visible{outline:4px solid var(--on)}
+#media .miss{padding:20px;border:2px solid var(--on);border-radius:16px;color:var(--on);font-size:20px;overflow-wrap:anywhere}
+main.pic #current{font-size:clamp(48px,9vw,104px)}
+#current,.name{overflow-wrap:anywhere}
+/* 선생님용 고치기 */
+footer{width:100%;max-width:1200px;margin:0 auto;text-align:center}
+footer button,dialog button{min-height:44px;font-size:17px;border-radius:12px;padding:6px 16px}
+/* 평소에는 아래 여백 안에 작게 들어가 원래 배치를 밀지 않게 */
+body:not(.editing){padding-bottom:4px}
+body:not(.editing) footer{margin-top:calc(-1*clamp(24px,4.5vh,48px))}
+#edit{border-color:transparent;font-weight:500;font-size:16px}
+#tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#save,#file+label,#useLink{background:var(--main);border-color:var(--main);color:var(--on)}
+#msg{margin:12px 0 0;font-size:17px}#msg:empty{display:none}
+[hidden]{display:none!important}
+[contenteditable]{outline:2px dashed currentColor;outline-offset:4px;border-radius:6px;cursor:text;min-width:1em}
+[contenteditable]:focus{outline-style:solid;outline-width:3px}
+.editing li .name{outline-offset:2px}
+#pick{color:var(--on);border:2px dashed var(--on);min-height:64px;padding:10px 24px;font-size:20px;border-radius:16px}
+#pick:focus-visible{outline-color:var(--on)}
+#pick.over{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:10px}
+#pick.over span{background:var(--main);padding:6px 14px;border-radius:10px}
+dialog{width:min(480px,calc(100% - 32px));border:2px solid var(--ink);border-radius:24px;padding:28px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:transparent}
+dialog h2{margin:0 0 18px;font-size:24px}
+dialog p{margin:10px 0 0;font-size:17px}
+dialog form{margin:22px 0;display:grid;gap:10px}
+dialog input[type=url],dialog input[type=text]{width:100%;min-height:48px;padding:8px 12px;font:inherit;font-size:18px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+#file+label{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;font-weight:700;cursor:pointer}
+#file:focus-visible+label{outline:4px solid var(--ink);outline-offset:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+@media(max-width:600px){
+body{gap:22px;padding:24px 20px}
+body:not(.editing) footer{margin-top:-20px}
+main.pic{padding:18px 12px;gap:8px}
+main.pic #current{font-size:42px}
+#media img,#media video{max-height:20vh}
+h1{font-size:24px}
+main{border-radius:24px;padding:28px 12px}
+ol{grid-template-columns:minmax(0,1fr);padding:0 8px}
+li{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 0 0 44px;font-size:22px;text-align:left}
+li small{margin:0;min-height:0}
+li::before{top:-23px;left:10px;width:4px;height:46px}
+li::after{top:11px;left:0;margin:0;z-index:1}
+nav{gap:12px}
+button{min-height:72px}
+#next[aria-disabled=true]{font-size:26px}
+}
+</style>
+</head>
+<body>
+<h1 data-keep>오늘 활동 순서</h1>
+<main data-keep aria-live="polite" aria-atomic="true">
+<p>지금</p>
+<div id="media"></div>
+<div id="current">도착</div>
+<p id="after">다음 활동: 손 씻기</p>
+</main>
+<ol data-keep id="steps"></ol>
+<nav data-keep aria-label="활동 넘기기">
+<button id="prev" type="button">이전</button>
+<button id="next" type="button">다음</button>
+</nav>
+<footer data-keep>
+<button id="edit" type="button">선생님용 고치기</button>
+<div id="tools" hidden>
+<button id="add" type="button">카드 더하기</button>
+<button id="del" type="button">지금 카드 지우기</button>
+<button id="undo" type="button">되돌리기</button>
+<button id="save" type="button">새 파일로 저장</button>
+<button id="done" type="button">고치기 끝내기</button>
+</div>
+<p id="msg" role="status"></p>
+</footer>
+<dialog data-keep id="box" aria-labelledby="boxTitle">
+<h2 id="boxTitle">그림·영상 바꾸기</h2>
+<input id="file" type="file" accept="image/*,video/*"><label for="file">내 컴퓨터에서 고르기</label>
+<form id="linkForm" novalidate>
+<label for="link">유튜브 주소</label>
+<input id="link" type="text" inputmode="url" autocomplete="off">
+<button id="useLink" type="submit">이 주소로 바꾸기</button>
+</form>
+<div class="row"><button id="clear" type="button">그림 없애기</button><button id="close" type="button">닫기</button></div>
+<p id="boxMsg" role="alert"></p>
+</dialog>
+<script data-keep type="application/json" id="activities">[{"name":"도착"},{"name":"손 씻기"},{"name":"카페 연습"},{"name":"쉬는 시간"},{"name":"점심"}]</script>
+<script data-keep>
+{
+  const $ = id => document.getElementById(id);
+  const h1 = document.querySelector('h1'), main = document.querySelector('main');
+
+  // 저장할 때 쓸 원본. 화면을 그리기 전에 이 문서의 것만 모아 둡니다.
+  const keep = root => [...root.querySelectorAll('[data-keep]')].map(e => e.outerHTML).join('\n');
+  const source = { head: keep(document.head), body: keep(document.body) };
+
+  // 활동 목록: name은 이름, media는 { type: 'image' | 'video' | 'youtube', ... }
+  let steps = JSON.parse($('activities').textContent);
+  const key = 'today-activities';
+  const today = () => new Date().toDateString();
+  let i = 0, moved = -1000;
+  let editing = false, dirty = false, history = [];
+  const picked = new Map(); // 방금 고른 영상: 이름 → 미리보기 주소
+
+  // 같은 날 다시 열면 보던 활동에서 이어지고, 날이 바뀌면 처음부터 시작합니다.
+  try {
+    const s = JSON.parse(localStorage.getItem(key));
+    if (s && s.day === today() && Number.isInteger(s.i) && s.i >= 0 && s.i < steps.length) i = s.i;
+  } catch (e) {}
+
+  const make = (tag, props = {}, ...kids) => {
+    const e = Object.assign(document.createElement(tag), props);
+    e.append(...kids);
+    return e;
+  };
+  const say = t => { $('msg').textContent = t; };
+
+  const mediaNode = s => {
+    const m = s.media;
+    if (m.type === 'image') return make('img', { src: m.src, alt: s.name + ' 그림' });
+    if (m.type === 'video') {
+      const v = make('video', { controls: true, playsInline: true, preload: 'metadata' });
+      v.setAttribute('aria-label', s.name + ' 영상');
+      v.onerror = () => v.replaceWith(make('div', { className: 'miss', textContent: (picked.has(m.file) ? '이 영상은 재생할 수 없는 형식입니다. MP4 영상으로 바꿔 주세요: ' : '영상을 열 수 없습니다. video 폴더에 이 파일이 있는지 확인해 주세요: ') + m.file }));
+      v.src = picked.get(m.file) || 'video/' + encodeURIComponent(m.file);
+      return v;
+    }
+    const start = m.start ? m.start : 0;
+    // 유튜브는 웹 주소로 연 화면에서만 안에서 재생됩니다. 그 밖에는 유튜브로 가는 링크를 보여 줍니다.
+    if (/^https?:$/.test(location.protocol) && !window.claude && window.top === window) {
+      const f = make('iframe', { title: s.name + ' 영상', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin' });
+      f.src = `https://www.youtube-nocookie.com/embed/${m.id}?rel=0&start=${start}`;
+      return f;
+    }
+    const pic = make('img', { alt: '' });
+    pic.onerror = () => pic.remove();
+    const a = make('a', { href: `https://www.youtube.com/watch?v=${m.id}${start ? '&t=' + start + 's' : ''}`, target: '_blank', rel: 'noopener' }, pic, '유튜브에서 영상 보기');
+    pic.src = `https://i.ytimg.com/vi/${m.id}/hqdefault.jpg`;
+    return a;
+  };
+
+  const labels = () => {
+    const last = steps.length - 1;
+    $('after').textContent = i < last ? '다음 활동: ' + steps[i + 1].name : '오늘의 마지막 활동';
+  };
+
+  const draw = () => {
+    const last = steps.length - 1, s = steps[i];
+    $('current').textContent = s.name;
+    labels();
+    main.classList.toggle('pic', !!s.media);
+    $('media').replaceChildren(...(s.media ? [mediaNode(s)] : []));
+    if (editing) {
+      const b = make('button', { id: 'pick', type: 'button', className: s.media ? 'over' : '' }, make('span', { textContent: s.media ? '눌러서 바꾸기' : '그림·영상 넣기' }));
+      b.onclick = openBox;
+      $('media').append(b);
+    }
+    $('steps').style.setProperty('--n', steps.length);
+    $('steps').replaceChildren(...steps.map((x, n) => {
+      const name = make('span', { className: 'name', textContent: x.name });
+      const li = make('li', { className: n < i ? 'done' : n === i ? 'now' : '' }, name,
+        make('small', { textContent: n < i ? '끝남' : n === i ? '지금' : '' }));
+      if (n === i) li.setAttribute('aria-current', 'step');
+      if (editing) editable(name, `${n + 1}번째 활동 이름`, t => {
+        steps[n].name = t;
+        if (n === i) $('current').textContent = t;
+        labels();
+      });
+      return li;
+    }));
+    $('prev').setAttribute('aria-disabled', i === 0);
+    $('next').setAttribute('aria-disabled', i === last);
+    $('next').textContent = i === last ? '마지막 활동' : '다음';
+    $('undo').setAttribute('aria-disabled', !history.length);
+    $('del').setAttribute('aria-disabled', steps.length < 2);
+  };
+
+  const remember = () => { try { localStorage.setItem(key, JSON.stringify({ day: today(), i })); } catch (e) {} };
+
+  const go = d => {
+    // 버튼을 연달아 눌러도 활동을 건너뛰지 않게 합니다.
+    const t = performance.now();
+    if (t - moved < 600 || i + d < 0 || i + d >= steps.length) return;
+    moved = t;
+    i += d;
+    remember();
+    draw();
+  };
+
+  /* ---------- 선생님용 고치기 ---------- */
+
+  const mark = () => {
+    history.push({ steps: steps.map(s => ({ ...s })), title: h1.textContent, i });
+    if (history.length > 50) history.shift();
+    dirty = true;
+    $('undo').setAttribute('aria-disabled', false);
+  };
+
+  // 글자를 그 자리에서 고치게 합니다. 서식은 빼고 글자만 받습니다.
+  const editable = (e, label, set) => {
+    let before = e.textContent, snap = null;
+    e.contentEditable = 'true';
+    e.setAttribute('role', 'textbox');
+    e.setAttribute('aria-label', label);
+    e.spellcheck = false;
+    e.onfocus = () => {
+      before = e.textContent;
+      snap = { steps: steps.map(s => ({ ...s })), title: h1.textContent, i };
+    };
+    e.oninput = () => {
+      if (snap) { history.push(snap); snap = null; dirty = true; $('undo').setAttribute('aria-disabled', false); }
+      set(e.textContent.replace(/\s+/g, ' ').trim() || before);
+    };
+    e.onkeydown = k => { if (k.key === 'Enter' && !k.isComposing) { k.preventDefault(); e.blur(); } };
+    e.onpaste = p => {
+      p.preventDefault();
+      document.execCommand('insertText', false, p.clipboardData.getData('text/plain').replace(/\s+/g, ' '));
+    };
+    e.ondrop = d => d.preventDefault();
+    // 비워 두면 고치기 전 글자로 돌아갑니다.
+    e.onblur = () => {
+      const t = e.textContent.replace(/\s+/g, ' ').trim() || before;
+      if (e.textContent !== t) e.textContent = t;
+      set(t);
+    };
+  };
+  const plain = e => {
+    for (const a of ['contenteditable', 'role', 'aria-label', 'spellcheck']) e.removeAttribute(a);
+    e.onfocus = e.oninput = e.onkeydown = e.onpaste = e.ondrop = e.onblur = null;
+  };
+
+  const setEditing = on => {
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    main.setAttribute('aria-live', on ? 'off' : 'polite');
+    $('edit').hidden = on;
+    $('tools').hidden = !on;
+    if (on) {
+      editable(h1, '제목', () => {});
+      editable($('current'), '지금 활동 이름', t => {
+        steps[i].name = t;
+        $('steps').children[i].querySelector('.name').textContent = t;
+      });
+      say('점선 안의 글자를 누르면 고칠 수 있습니다. 다 고치면 "새 파일로 저장"을 눌러 주세요.');
+    } else {
+      plain(h1); plain($('current'));
+      say(dirty ? '고친 내용이 아직 파일로 저장되지 않았습니다.' : '');
+    }
+    draw();
+  };
+  $('edit').onclick = () => { setEditing(true); $('add').focus(); };
+  $('done').onclick = () => { setEditing(false); $('edit').focus(); };
+
+  $('add').onclick = () => {
+    mark();
+    steps.splice(++i, 0, { name: '새 활동' });
+    remember(); draw();
+    $('current').focus();
+    getSelection().selectAllChildren($('current'));
+    say('지금 활동 바로 뒤에 새 카드를 넣었습니다. 이름을 적어 주세요.');
+  };
+  $('del').onclick = () => {
+    if (steps.length < 2) return say('카드는 하나 이상 있어야 합니다.');
+    mark();
+    const [x] = steps.splice(i, 1);
+    i = Math.min(i, steps.length - 1);
+    remember(); draw();
+    say(`"${x.name}" 카드를 지웠습니다. "되돌리기"를 누르면 다시 나옵니다.`);
+  };
+  $('undo').onclick = () => {
+    const p = history.pop();
+    if (!p) return;
+    steps = p.steps; i = p.i; h1.textContent = p.title;
+    dirty = true;
+    remember(); draw();
+    say('바로 전으로 되돌렸습니다.');
+  };
+
+  /* 그림·영상 바꾸기 */
+  const openBox = () => {
+    $('boxMsg').textContent = '';
+    $('link').value = '';
+    $('clear').hidden = !steps[i].media;
+    $('box').showModal();
+  };
+  const setMedia = (m, note) => {
+    mark();
+    if (m) steps[i].media = m; else delete steps[i].media;
+    $('box').close();
+    draw();
+    $('pick').focus();
+    say(note);
+  };
+  // 그림은 긴 쪽을 1280픽셀까지 줄여 파일 안에 넣습니다.
+  const shrink = async file => {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const w = img.naturalWidth || 1280, h = img.naturalHeight || 960, k = Math.min(1, 1280 / Math.max(w, h));
+      const c = make('canvas', { width: Math.max(1, Math.round(w * k)), height: Math.max(1, Math.round(h * k)) });
+      const g = c.getContext('2d');
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', .82);
+    } finally { URL.revokeObjectURL(url); }
+  };
+  $('file').onchange = async () => {
+    const f = $('file').files[0];
+    $('file').value = '';
+    if (!f) return;
+    if (f.type.startsWith('video/') || /\.(mp4|webm|mov|m4v)$/i.test(f.name)) {
+      if (picked.has(f.name)) URL.revokeObjectURL(picked.get(f.name));
+      picked.set(f.name, URL.createObjectURL(f));
+      return setMedia({ type: 'video', file: f.name }, `영상을 연결했습니다. "${f.name}" 파일을 index.html 옆의 video 폴더에 넣어 주세요.`);
+    }
+    $('boxMsg').textContent = '그림을 줄이는 중입니다.';
+    try {
+      const src = await shrink(f);
+      if ($('box').open) setMedia({ type: 'image', src }, '그림을 넣었습니다.');
+    } catch (e) {
+      $('boxMsg').textContent = '이 파일은 열 수 없습니다. JPG나 PNG 그림, MP4 영상을 골라 주세요.';
+    }
+  };
+  $('linkForm').onsubmit = e => {
+    e.preventDefault();
+    const v = $('link').value.trim();
+    const m = v.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})(?![\w-])/);
+    if (!m) { $('boxMsg').textContent = '유튜브 영상 주소가 아닙니다. 주소를 다시 확인해 주세요.'; return; }
+    const t = v.match(/[?&](?:t|start)=(\d+)s?(?:&|$)/);
+    setMedia({ type: 'youtube', id: m[1], ...(t ? { start: +t[1] } : {}) }, '유튜브 영상을 연결했습니다.');
+  };
+  $('clear').onclick = () => setMedia(null, '그림을 없앴습니다.');
+  $('close').onclick = () => $('box').close();
+
+  /* 새 파일로 저장 */
+  const build = () => {
+    const doc = new DOMParser().parseFromString(`<!DOCTYPE html><html lang="ko"><head>\n${source.head}\n</head><body>\n${source.body}\n</body></html>`, 'text/html');
+    const title = h1.textContent.trim();
+    doc.title = title;
+    doc.querySelector('h1').textContent = title;
+    doc.getElementById('current').textContent = steps[0].name;
+    doc.getElementById('after').textContent = steps[1] ? '다음 활동: ' + steps[1].name : '오늘의 마지막 활동';
+    doc.getElementById('activities').textContent = JSON.stringify(steps).replace(/</g, '\\u003c');
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML + '\n';
+  };
+  // 아티팩트 안에서는 내려받기 기능을 빌려 쓰고, 내려받은 파일에서는 브라우저가 바로 내려받습니다.
+  const downloads = window.claude?.use ? window.claude.use('downloads').catch(() => null) : null;
+  $('save').onclick = async () => {
+    const data = build();
+    const videos = [...new Set(steps.filter(s => s.media?.type === 'video').map(s => s.media.file))];
+    try {
+      if (downloads) {
+        say('저장을 준비하고 있습니다.');
+        const d = await downloads;
+        if (!d) return say('이 화면에서는 내려받을 수 없습니다. 아티팩트를 만든 계정으로 claude.ai에서 열어 주세요.');
+        await d.save({ filename: 'index.html', data });
+      } else {
+        const url = URL.createObjectURL(new Blob([data], { type: 'text/html' }));
+        const a = make('a', { href: url, download: 'index.html' });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }
+      dirty = false;
+      say('index.html로 내려받았습니다.' + (videos.length ? ` 같은 자리에 video 폴더를 두고 이 영상을 넣어 주세요: ${videos.join(', ')}` : ''));
+    } catch (e) {
+      if (e?.code === 'declined') return say('저장을 취소했습니다. 고친 내용은 화면에 그대로 있습니다.');
+      say('저장하지 못했습니다. "새 파일로 저장"을 다시 눌러 주세요.');
+    }
+  };
+  addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+
+  $('next').addEventListener('click', () => go(1));
+  $('prev').addEventListener('click', () => go(-1));
+  draw();
+
+  // 아티팩트가 새 판으로 바뀌어도 고치던 내용을 잃지 않게 합니다.
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => dirty ? { steps, title: h1.textContent, i, editing } : {});
+  hot?.ready?.(d => {
+    if (!d?.steps?.length) return;
+    steps = d.steps; i = Math.min(d.i, steps.length - 1); h1.textContent = d.title; dirty = true;
+    setEditing(!!d.editing);
+  });
+}
+</script>
+</body>
+</html>
