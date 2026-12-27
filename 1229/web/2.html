@@ -15,6 +15,17 @@
 .seqc{margin:8px 0 0;font-size:16.5px;color:var(--sub)}
 .say4{margin:16px 0 0;padding:22px 24px;border-radius:18px;background:var(--deep);color:#fff;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.45}
 @media(max-width:560px){.seq{padding:14px;gap:8px}.seq div{font-size:17px}.seq .now{font-size:21px}.say4{font-size:20px}}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.trio>div{margin:0;padding:26px;border-radius:20px;background:var(--soft)}
+.map a[href="#web"] i{width:auto;padding:0 10px}.trio p b{color:var(--ink)}.trio>div>b{display:block;font-size:26px;letter-spacing:-.03em;color:var(--navy)}.trio em{display:block;font-style:normal;font-size:20px;font-weight:700;color:var(--ink);margin-top:2px}.trio p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--sub)}
+.lab{margin-top:18px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.lab .tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.lab .tabs button{font:inherit;font-size:19px;font-weight:700;padding:18px 8px;border:0;background:var(--soft);color:var(--sub);cursor:pointer}.lab .tabs button+button{border-left:1px solid var(--line)}.lab .tabs button[aria-pressed=true]{background:var(--deep);color:#fff}.lab .tabs button:focus-visible{outline:3px solid #1a5bd7;outline-offset:-3px}
+.lab .two{display:grid;grid-template-columns:1fr 1fr}.lab .see{padding:28px;min-height:270px;background:#fff;display:flex;align-items:center;justify-content:center}.lab .see>div{width:100%;max-width:320px}
+.lab .see.raw>div,.lab .see.raw>div *{all:revert}.lab .see.raw>div{width:100%}
+.lab .see:not(.raw)>div{background:#edf3f0;border-radius:20px;padding:26px;text-align:center}.lab .see:not(.raw) h4{margin:0;font-size:30px;font-weight:800;letter-spacing:-.03em;color:#24483a}.lab .see:not(.raw) p{margin:8px 0 18px;font-size:20px;color:#1f2a26}.lab .see:not(.raw) button{font:inherit;font-size:20px;font-weight:700;color:#fff;background:#24483a;border:0;border-radius:14px;padding:14px 30px;cursor:pointer}
+.lab .code{margin:0;padding:26px;background:#10233f;color:#d5e0f2;font:17px/1.75 Consolas,"Pretendard Variable",Pretendard,"Malgun Gothic",monospace;white-space:pre-wrap;overflow-wrap:anywhere}.lab .code span{display:none}.lab .code .on{display:block}.lab .code .new{color:#fff}.lab .code .old{opacity:.6}
+.lab .msg{margin:0;padding:18px 26px;border-top:1px solid var(--line);font-size:19px;color:var(--ink)}
+@media(max-width:760px){.trio,.lab .two{grid-template-columns:1fr}.lab .tabs button{font-size:16.5px;padding:15px 4px}.lab .see{min-height:230px}}
 </style>
 </head>
 <body>
@@ -28,20 +39,20 @@
   <ol class="map">
     <li class="prev"><a href="1.html#s7"><i>1차시</i><b>재료와 그림</b><span>앞에서 만든 파일이에요</span></a></li>
     <li><a href="#s1"><i>1</i><b>맛보기</b><span>말하면 화면이 나와요</span></a></li>
+    <li><a href="#web"><i>이론</i><b>웹의 세 가지</b><span>HTML, CSS, 자바스크립트</span></a></li>
     <li><a href="#s2"><i>2</i><b>웹교안 만들기</b><span>프롬프트 하나로 만들어요</span></a></li>
     <li><a href="#s3"><i>3</i><b>고치기</b><span>고칠 곳만 말해요</span></a></li>
     <li><a href="#s4"><i>4</i><b>그림 넣기</b><span>만든 그림을 넣어요</span></a></li>
     <li><a href="#s5"><i>5</i><b>내 수업</b><span>우리 주제로 바꿔요</span></a></li>
     <li><a href="#s6"><i>6</i><b>링크와 QR</b><span>휴대폰으로 열어요</span></a></li>
-    <li class="next"><a href="#more"><i>남으면</i><b>더 해 보기</b><span>영상, 그림책까지</span></a></li>
   </ol>
   <p class="half"><span><b>1~3번 배우기</b> 26분</span><span>→</span><span><b>4~6번 활용하기</b> 25분</span><span>→</span><span><b>정리</b> 4분</span></p>
 </header>
 
-<nav class="jump"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#q">정리</a><a href="#more">남으면</a></nav>
+<nav class="jump"><a href="#s1">1</a><a href="#web">이론</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#q">정리</a><a href="#more">남으면</a></nav>
 
 <section id="s1" data-n="1" class="key" data-t="맛보기">
-  <div class="head"><span class="num">1</span><h2>말하면 화면이 나와요</h2><span class="time">5분</span></div>
+  <div class="head"><span class="num">1</span><h2>말하면 화면이 나와요</h2><span class="time">4분</span></div>
   <p class="goal">클로드에게 "만들어줘" 하면 대화창 <b>오른쪽</b>에 결과가 바로 뜹니다. 이것을 <b>아티팩트</b>라고 해요. 오늘 활동 순서판으로 먼저 해 봅니다.</p>
   <div class="do"><ol class="todo">
     <li><i class="at c">클로드</i><span><b>새 대화</b>를 열고 <b>1-1</b>을 복사해 보내요. 파란 글씨는 우리 센터의 오늘 순서로 바꿔도 돼요.</span></li>
@@ -66,8 +77,50 @@
   </details>
 </section>
 
+<section id="web" data-n="이론" class="key" data-t="웹의 세 가지">
+  <div class="head"><span class="num">웹</span><h2>웹은 세 가지로 만들어져요</h2><span class="time">4분</span></div>
+  <p class="goal">방금 본 순서판도, 매일 보는 네이버도 <b>HTML, CSS, 자바스크립트</b>로 되어 있어요. 외우지 않아도 됩니다. 셋이 <b>무슨 일을 하는지</b>만 알면 클로드에게 정확하게 말할 수 있어요.</p>
+  <div class="trio">
+    <div><b>HTML</b><em>뼈대 · 무엇이 있나</em><p>제목, 글, 그림, 단추를 순서대로 놓아요. 집의 <b>기둥과 방</b>이에요.</p></div>
+    <div><b>CSS</b><em>꾸미기 · 어떻게 보이나</em><p>색, 글자 크기, 여백, 배치를 정해요. 집의 <b>벽지와 커튼</b>이에요.</p></div>
+    <div><b>자바스크립트</b><em>움직임 · 누르면 어떻게 되나</em><p>소리, 다음 화면, 정답 확인을 맡아요. 집의 <b>전기 스위치</b>예요.</p></div>
+  </div>
+  <h3>눌러서 비교해 보기</h3>
+  <p class="goal">세 단추를 차례로 누르고, 그때마다 카드 안의 <b>듣기</b>도 눌러 봐요.</p>
+  <div class="lab" id="lab">
+    <div class="tabs" role="group" aria-label="하나씩 더해 보기"><button type="button" aria-pressed="true">HTML만</button><button type="button" aria-pressed="false">＋ CSS</button><button type="button" aria-pressed="false">＋ 자바스크립트</button></div>
+    <div class="two"><div class="see raw"><div><h4>인사하기</h4><p>어서 오세요.</p><button type="button">듣기</button></div></div>
+<pre class="code"><span>&lt;h1&gt;인사하기&lt;/h1&gt;
+&lt;p&gt;어서 오세요.&lt;/p&gt;
+&lt;button&gt;듣기&lt;/button&gt;</span><span>h1 { color: 초록; font-size: 크게; }
+button { background: 초록; }</span><span>듣기를 누르면 → "어서 오세요." 읽기</span></pre></div>
+    <p class="msg" aria-live="polite"></p>
+  </div>
+  <p class="hint">남색 칸의 코드는 알아보기 쉽게 줄여서 한글로 적었어요. 진짜 코드는 클로드가 써 줍니다.</p>
+  <h3>그래서 이렇게 말해요</h3>
+  <p class="goal">지금은 읽기만 해요. 3번에서 내 웹교안을 고칠 때 씁니다.</p>
+  <table>
+    <tr><th>글이나 순서를 바꿀 때</th><td><b>HTML</b> <span class="say">역할극을 퀴즈보다 앞으로 옮겨줘. 나머지는 그대로 둬.</span></td></tr>
+    <tr><th>색이나 크기를 바꿀 때</th><td><b>CSS</b> <span class="say">글씨를 더 크게, 단추를 진한 파란색으로 바꿔줘. 나머지는 그대로 둬.</span></td></tr>
+    <tr><th>눌러도 안 될 때</th><td><b>자바스크립트</b> <span class="say">듣기 단추를 눌러도 소리가 안 나. 고쳐줘.</span></td></tr>
+  </table>
+  <div class="quiz">
+    <details><summary>단추 색이 마음에 안 들어요. 셋 중 무엇을 고치나요?</summary><p><b>CSS</b>예요. 보이는 모양을 맡아요.</p></details>
+    <details><summary>O를 눌렀는데 "잘했어요"가 안 나와요. 무엇을 고치나요?</summary><p><b>자바스크립트</b>예요. 누른 뒤에 일어나는 일을 맡아요.</p></details>
+  </div>
+  <p class="check">HTML은 뼈대, CSS는 꾸미기, 자바스크립트는 움직임. 다음 2번의 프롬프트도 이 셋으로 나뉘어 있어요</p>
+  <details class="more"><summary>더 궁금하다면: 파일 하나에 셋이 같이 들어가요</summary>
+    <ul>
+      <li>웹교안은 <b>index.html</b> 파일 하나예요. 그 안에 HTML, CSS, 자바스크립트가 함께 들어 있어요.</li>
+      <li>크롬 같은 <b>브라우저</b>가 이 파일을 읽어 화면으로 보여 줘요. 그래서 휴대폰에서도 앱을 깔지 않고 열려요.</li>
+      <li>인터넷에 올리면 <b>주소(링크)</b>가 생겨요. 6번에서 해요.</li>
+      <li>내가 만든 화면으로 배우려면 <span class="say">방금 만든 화면에서 HTML, CSS, 자바스크립트가 각각 무엇을 하는지 쉬운 말로 한 줄씩 알려줘.</span></li>
+    </ul>
+  </details>
+</section>
+
 <section id="s2" data-n="2" class="key" data-t="웹교안 만들기">
-  <div class="head"><span class="num">2</span><h2>프롬프트 하나로 웹교안 만들기</h2><span class="req">선생님 요청</span><span class="time">13분</span></div>
+  <div class="head"><span class="num">2</span><h2>프롬프트 하나로 웹교안 만들기</h2><span class="req">선생님 요청</span><span class="time">10분</span></div>
   <p class="goal"><b>파란 글씨만</b> 고쳐서 한 번에 보내세요. <a href="cafe-sample.html" target="_blank" rel="noopener">완성 예시</a>를 옆에 띄워 두고 비교해요.</p>
   <div class="io"><div><span>넣는 것</span><b class="file">웹교안재료.txt</b> <b class="file">쉬운교안지침.txt</b></div><div><span>나오는 것</span>오른쪽 창에 열리는 카페 웹교안</div></div>
   <div class="do"><ol class="todo">
@@ -305,5 +358,15 @@ T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b
 </script>
 <script src="styles.js?v=4"></script>
 <script src="lesson.js?v=2"></script>
+<script>
+/* 이론: HTML → CSS → 자바스크립트 비교 */
+(function(){var L=document.getElementById('lab'),B=L.querySelectorAll('.tabs button'),S=L.querySelector('.see'),C=L.querySelectorAll('.code span'),M=L.querySelector('.msg'),b=S.querySelector('button'),n=0;
+var T=['글과 단추는 있지만 꾸밈이 없어요. 듣기를 눌러도 아무 일이 없어요.','보기 좋아졌어요. 하지만 듣기를 눌러도 아직 아무 일이 없어요.','이제 듣기를 누르면 소리가 나고 단추 글자가 바뀌어요.'];
+function go(i){n=i;B.forEach(function(x,k){x.setAttribute('aria-pressed',k==i)});S.classList.toggle('raw',i==0);C.forEach(function(x,k){x.className=k<i?'on old':k==i?'on new':''});M.textContent=T[i];b.textContent='듣기'}
+B.forEach(function(x,i){x.onclick=function(){go(i)}});
+b.onclick=function(){if(n<2){M.textContent='아무 일도 일어나지 않았어요. 누르면 움직이는 일은 자바스크립트가 맡아요.';return}
+b.textContent='잘 들었어요';M.textContent='자바스크립트가 소리를 내고 단추 글자를 바꿨어요.';
+if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('어서 오세요.');u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}};go(0)})();
+</script>
 </body>
 </html>
