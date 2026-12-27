@@ -121,6 +121,7 @@ footer a{color:var(--blue);font-weight:700;text-decoration:none}
   .ask{padding:24px 20px 14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+main>h2+.cards,main>h2+.files{margin-top:22px}.ask h3+ul,.ask h3+ol{margin-top:14px}
 </style>
 </head>
 <body>
@@ -144,7 +145,6 @@ footer a{color:var(--blue);font-weight:700;text-decoration:none}
   </header>
 
   <h2>수업</h2>
-  <p class="h2s">준비부터 차례대로 들어가세요.</p>
   <div class="cards lessons">
     <a class="card org" href="ready.html">
       <span class="label">수업 전날까지<i>/</i>10분</span>
@@ -167,11 +167,10 @@ footer a{color:var(--blue);font-weight:700;text-decoration:none}
   </div>
 
   <h2 id="asks">선생님들이 요청한 것</h2>
-  <p class="h2s">사전질의서에 적어 주신 내용을 모아, 수업 어디에서 다루는지 표시했어요.</p>
+  <p class="h2s">사전질의서 내용을 수업 어디에서 다루는지 표시했어요.</p>
   <div class="asks">
     <div class="ask grn">
       <h3>수업에서 다뤄요</h3>
-      <p>1·2차시 안에 들어 있어요.</p>
       <ul>
         <li><a href="1.html#s2">질문(프롬프트)을 잘 쓰는 법<span>1차시 2</span></a></li>
         <li><a href="1.html#s1">자료를 어디서부터 모으나<span>1차시 1</span></a></li>
@@ -187,7 +186,6 @@ footer a{color:var(--blue);font-weight:700;text-decoration:none}
     </div>
     <div class="ask org">
       <h3>시간이 남으면 해요</h3>
-      <p>1번부터 되는 데까지. 못 한 것은 집에서 따라 할 수 있어요.</p>
       <ol>
         <li><a href="extra-media.html#m4"><em>PPT를 영상으로, 움직이는 그림, 말하는 캐릭터</em><span>추가 3-4</span></a></li>
         <li><a href="extra-media.html#m2"><em>인쇄용 쉬운 글 그림책</em><span>추가 3-2</span></a></li>
@@ -238,7 +236,6 @@ footer a{color:var(--blue);font-weight:700;text-decoration:none}
   </div>
 
   <h2>자료</h2>
-  <p class="h2s">완성 예시를 열어 보거나, 파일을 내려받으세요.</p>
   <div class="files">
     <a href="cafe-sample.html"><i aria-hidden="true">☕</i><span><b>카페 손님 맞이 웹교안</b><small>2차시 완성 예시</small></span><span>열기 →</span></a>
     <a href="files/cafe-lesson1.pptx" download="카페_1회차_비상용.pptx"><i aria-hidden="true">📊</i><span><b>카페 1회차 PPT</b><small>1차시 비상용, 8장</small></span><span>PPTX ↓</span></a>
