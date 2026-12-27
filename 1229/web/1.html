@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="lesson.css?v=1229">
 <link rel="stylesheet" href="clean.css?v=17">
 <style>.half{margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap;font-size:18px;color:var(--sub)}.half b{color:var(--ink)}.go{margin:20px 0 0}.go .btn{display:inline-block;text-decoration:none}.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.plans>div{margin:0;border-radius:20px;padding:26px 26px 28px;background:var(--soft);color:var(--sub)}.plans .nm{font-size:20px;color:var(--ink)}.plans p{margin:14px 0 0;font-size:18px;line-height:1.6}.plans .big{margin-top:4px;font-size:22px;font-weight:700;color:var(--ink)}.plans .big strong{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1.15;color:var(--navy);margin-left:4px}.plans img{display:block;width:100%;max-width:400px;height:auto;border-radius:14px;margin-top:14px}.plans .pro{background:var(--deep);color:#d5e0f2}.plans .pro .nm,.plans .pro .big,.plans .pro strong,.plans .pro p b{color:#fff}.plans ul{margin:16px 0 0;padding-left:20px;font-size:18px;line-height:1.6}.plans li{margin:4px 0}.plans .btn{margin-top:20px}.plans.tts{grid-template-columns:repeat(3,1fr)}.tts>div{display:flex;flex-direction:column;align-items:flex-start}.tts .btn{margin-top:auto!important}.tts ul{margin-bottom:22px}.tts .big strong{font-size:44px}.tts>div:not(.pro) .plus{color:var(--ink)}.tts .pro li b{color:#fff}@media(max-width:980px){.plans.tts{grid-template-columns:1fr}}.plans .plus{font-size:20px;font-weight:700;color:#fff}@media(max-width:700px){.plans{grid-template-columns:1fr}}.evid{max-width:760px;margin-top:16px}.evid video{display:block;width:100%;height:auto;border-radius:14px;background:#14315f}.spics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}.spics a{display:block;text-decoration:none;color:var(--sub)}.spics img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.spics b{display:block;margin-top:8px;font-size:18px;color:var(--navy)}.spics span{font-size:16.5px}@media(max-width:760px){.spics{grid-template-columns:1fr 1fr}}.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 0}.ba figure{margin:0}.ba img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}.ba figcaption{margin-top:8px;font-size:17px;font-weight:600;color:var(--sub)}@media(max-width:640px){.ba{grid-template-columns:1fr}}</style>
-<link rel="stylesheet" href="book.css?v=2">
+<link rel="stylesheet" href="book.css?v=3">
 </head>
 <body class="bk">
 <div class="wrap">
@@ -17,7 +17,7 @@
   <p class="meta"><b>1차시</b><span>16:00~16:55 · 클로드, 그림은 챗GPT, 영상은 구글 플로우</span></p>
   <h1>설계도를 <em>그리다</em></h1>
   <p class="sub">주제는 <b>파일 하나</b>에 담고, 발표자료를 먼저 만든 뒤 <b>기능을 하나씩 더합니다.</b> 오늘 예시는 카페 손님 맞이예요.</p>
-  <div class="toprow"><a class="btn y" href="#s0">준비부터 시작하기 ↓</a><a class="btn line" href="files/cafe-lesson1.pptx" download="카페_1회차_비상용.pptx">비상용 PPT 받기 ↓</a></div>
+  <div class="toprow"><a class="btn y" href="#s0">준비부터 시작하기 ↓</a><a class="btn line" href="cafe-ppt.html" target="_blank" rel="noopener">완성 PPT 보기 ↗</a><a class="btn line" href="files/lesson1-files.zip" download="1차시_실습파일.zip">1차시 실습 파일 받기 ↓</a></div>
 </header>
 <div class="way">
   <h2>이 순서로 만들어요</h2>
@@ -38,14 +38,15 @@
 
 <section id="s0" data-n="준비" data-t="준비">
   <div class="head"><span class="num y">0</span><h2>준비</h2><span class="time">4분</span></div>
-  <p class="goal">파일을 모아 둘 폴더를 만들고, 클로드를 켭니다. 파일은 쓰는 단계에서 그때그때 받아요.</p>
+  <p class="goal">폴더를 만들고, 실습 파일을 한 번에 받고, 클로드를 켭니다.</p>
   <div class="do"><h3>할 일</h3><ol class="todo">
-    <li><i class="at a">다 같이</i><span>AI를 자주 쓰는 분과 처음인 분이 짝으로 앉아요.</span></li>
+    <li><i class="at a">다 같이</i><span>AI를 자주 쓰는 분과 처음인 분이 짝으로 앉아요. <b>1차시는 한 분의 노트북과 계정</b>으로, <b>2차시는 짝의 노트북과 계정</b>으로 해요. 무료 사용량을 나눠 쓰는 방법이에요.</span></li>
     <li><i class="at m">내 컴퓨터</i><span>파일 탐색기에서 <b>내 PC → C 드라이브</b>를 열고, 빈 곳을 마우스 오른쪽으로 눌러 <b>새로 만들기 → 폴더</b>. 이름은 <b>AI교안</b>. 오늘 받는 파일은 모두 여기에 넣어요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span><a href="files/lesson1-files.zip" download="1차시_실습파일.zip"><b>1차시_실습파일 받기 ↓</b></a> 받은 파일을 마우스 오른쪽으로 눌러 <b>압축 풀기</b>. 나온 폴더를 <b>AI교안</b>으로 옮겨요.</span></li>
     <li><i class="at c">클로드</i><span>크롬에서 claude.ai를 열고 로그인해요.</span></li>
     <li><i class="at c">클로드</i><span>왼쪽 아래 내 이름 → <b>설정 → 기능</b>에서 <b>파일 생성 및 편집</b>이 파란색(켜짐)인지 봐요. 회색이면 눌러 켜요.</span></li>
   </ol></div>
-  <p class="check">C 드라이브에 AI교안 폴더가 있는지, 클로드 입력창이 보이는지</p>
+  <p class="check">AI교안 안에 1차시_실습파일 폴더가 있는지, 클로드 입력창이 보이는지</p>
   <details class="more"><summary>아직 가입 전이라면</summary>
     <p><a href="ready.html" target="_blank" rel="noopener">수업 전 준비</a>대로 claude.ai → Google로 계속하기. 무료는 사용 한도가 있으니, 한 번에 제대로 요청하세요.</p>
   </details>
@@ -60,21 +61,21 @@
   </div>
   <div class="do"><ol class="todo">
     <li><i class="at p">이 페이지</i><span>아래 칸을 읽어 보고 <b>누구와</b>와 <b>지킬 것</b>만 우리 반에 맞게 고쳐요. 나머지는 오늘 그대로 둬요.</span></li>
-    <li><i class="at p">이 페이지</i><span><b>주제카드.txt 내려받기</b>를 누르고, 바로 옆 파일도 받아요: <a href="files/easy-guide.txt" download="쉬운교안지침.txt">쉬운교안지침.txt 받기 ↓</a> 쉬운 말, 큰 글씨 같은 규칙이 적힌 파일이에요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>두 파일을 <b>AI교안</b> 폴더로 옮겨요.</span></li>
+    <li><i class="at p">이 페이지</i><span><b>주제카드.txt 내려받기</b>를 눌러요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>AI교안 안의 <b>1차시_실습파일</b> 폴더로 옮겨 <b>덮어써요</b>. 함께 있는 <b>쉬운교안지침</b>은 쉬운 말, 큰 글씨 같은 규칙이 적힌 파일이에요.</span></li>
   </ol></div>
   <div class="cardform" id="cardform">
     <label class="fld"><span><b>주제</b>무엇을 연습하나요?</span><textarea data-k="주제" rows="1">카페 손님 맞이</textarea></label>
     <label class="fld"><span><b>누구와</b>누구와, 어디서, 몇 분 하나요?</span><textarea data-k="누구와" rows="2">카페 직무 활동에 참여하는 성인 발달장애인 6명. 글보다 그림을 잘 이해함. 카페 실습 공간에서 40분, TV와 메뉴판을 씀.</textarea></label>
     <label class="fld"><span><b>목표</b>끝나면 무엇을 할 수 있나요?</span><textarea data-k="목표" rows="2">손님에게 인사하고, 주문을 끝까지 듣고, 주문을 다시 말해 확인할 수 있다.</textarea></label>
     <label class="fld"><span><b>순서</b>단계마다 이름, 장면, 할 말을 적어요</span><textarea data-k="순서" rows="6">1단계 인사하기. 장면: 손님이 카페 문으로 들어오고, 직원이 계산대 뒤에서 손을 들어 인사함. 말: 직원 "어서 오세요."
-2단계 주문 듣기. 장면: 손님이 메뉴판을 가리키며 말하고, 직원이 조용히 끝까지 들음. 말: 손님 "라테 한 잔 주세요."
-3단계 다시 말하기. 장면: 직원이 메뉴판을 가리키며 말하고, 손님이 고개를 끄덕임. 말: 직원 "라테 한 잔 맞으세요?"</textarea></label>
+2단계 주문 듣기. 장면: 손님이 메뉴판을 가리키며 말하고, 직원이 조용히 끝까지 들음. 말: 손님 "라떼 한 잔 주세요."
+3단계 다시 말하기. 장면: 직원이 메뉴판을 가리키며 말하고, 손님이 고개를 끄덕임. 말: 직원 "라떼 한 잔 맞으세요?"</textarea></label>
     <label class="fld"><span><b>나오는 사람</b>그림에 계속 나올 가상 인물이에요</span><textarea data-k="나오는 사람" rows="2">카페 직원 슬로우. 20대 어른, 짧은 검은 머리, 흰 셔츠, 진한 초록 앞치마. 상대방은 손님 한 명.</textarea></label>
     <label class="fld"><span><b>지킬 것</b>조심할 것은요?</span><textarea data-k="지킬 것" rows="2">쉬운 말로, 실명 없이. 한 번에 하나씩 안내하기. 큰 소리에 놀라는 분이 있음. 실수해도 괜찮다고 말해 주기.</textarea></label>
     <div class="cf-end"><button type="button" class="btn" id="cardDl">주제카드.txt 내려받기</button><p id="cardMsg" aria-live="polite">누르면 다운로드 폴더에 파일이 생겨요.</p></div>
   </div>
-  <p class="check">AI교안 폴더에 주제카드.txt와 쉬운교안지침.txt, 두 개가 있는지</p>
+  <p class="check">1차시_실습파일 폴더에 주제카드.txt와 쉬운교안지침.txt가 있는지</p>
   <details class="more"><summary>다음 수업 때: 새 주제로 주제카드 만들기</summary>
   <div class="box"><div class="bar"><span>클로드가 질문하고 주제카드까지 만들기</span></div>
 <div class="txt"><span class="ph">[손 씻기]</span> 수업의 주제카드를 만들고 싶어.
@@ -92,7 +93,7 @@
   <div class="io"><div><span>넣는 것</span><b class="file">주제카드.txt</b> <b class="file">쉬운교안지침.txt</b></div><div><span>나오는 것</span><b class="file">발표자료.pptx</b> 6장</div></div>
   <div class="do"><ol class="todo">
     <li><i class="at p">이 페이지</i><span>아래에서 <b>디자인</b>을 하나 눌러요. 2-1의 파란 글씨가 바뀌어요.</span></li>
-    <li><i class="at c">클로드</i><span><b>새 대화</b>를 열고 <b>＋ → 파일 업로드</b>로 두 파일을 올려요. <b>내 PC → C 드라이브 → AI교안</b>에 있어요.</span></li>
+    <li><i class="at c">클로드</i><span><b>새 대화</b>를 열고 <b>＋ → 파일 업로드</b>로 두 파일을 올려요. <b>AI교안 → 1차시_실습파일</b>에 있어요. 글 쓰는 칸 위에 <b>주제카드와 쉬운교안지침이 보이면</b> 다음으로 가요.</span></li>
     <li><i class="at c">클로드</i><span><b>2-1</b>을 복사해 붙여 넣고(Ctrl+V) 보내요.</span></li>
     <li><i class="at m">내 컴퓨터</i><span>PPT가 나오면 <b>다운로드</b>해 AI교안 폴더로 옮기고 열어 봐요.</span></li>
   </ol></div>
@@ -103,11 +104,13 @@
 
 [내용]
 - 모두 6장: 표지 → 오늘은 이렇게 해요 → 1단계 → 2단계 → 3단계 → 마무리 인사
-- 글은 주제카드에 있는 내용으로, 한 장에 한 문장만. 할 말은 큰 말풍선으로
+- 글은 주제카드에 있는 내용으로, 한 장에 한 문장만. 할 말은 주제카드의 말을 글자 그대로 큰 말풍선으로
 - 슬라이드 노트에 강사가 할 말을 쉬운 존댓말로
 
 [그림 자리]
-- 표지에 "그림1", 1 · 2 · 3단계 장에 "그림2", "그림3", "그림4"라고 적은 자리를 화면 절반 크기로 비워 둬. 그림은 나중에 더할 거야
+- 표지는 화면 절반에 "그림1"이라고 적은 자리를 비워 둬
+- 1 · 2 · 3단계 장은 화면 위쪽 3분의 2에 가로로 넓게 "그림2", "그림3", "그림4" 자리를 비워 둬. 제목, 문장, 말풍선은 그 아래에
+- 그림은 가로로 긴 사진이고, 나중에 더할 거야
 
 [디자인]
 - <span class="ph" data-s="ppt">[그림을 화면 끝까지 크게, 진한 초록(#24483A) 면과 흰 면을 나눠 쓰는 잡지 같은 배치]</span>
@@ -146,7 +149,7 @@
   </ol></div>
   <div class="box"><div class="bar"><span>3-1 역할극 · 퀴즈 더하기</span></div>
 <div class="txt">이 PPT의 마무리 앞에 장을 더해줘.
-- 역할극 1장: 주제카드의 두 사람을 서로 다른 색의 큰 말풍선으로, 대사 <span class="ph">[4]</span>줄
+- 역할극 1장: 주제카드의 두 사람을 서로 다른 색의 큰 말풍선으로, 대사 <span class="ph">[4]</span>줄. 주제카드의 말은 글자 그대로 넣어줘
 - O, X 퀴즈 <span class="ph">[3]</span>장: 한 장에 한 문제. 아래는 O와 X를 화면 반씩 큰 색 판으로, 정답은 슬라이드 노트에
 디자인은 똑같이 맞추고, 나머지 장은 그대로 둬.</div></div>
   <details class="more"><summary>더하고 싶은 기능 골라 쓰기: 수업안, 커리큘럼, 활동지</summary>
@@ -178,23 +181,28 @@
   <div class="styles" id="imgStyles" role="group" aria-label="그림 스타일 고르기"></div>
   <div class="box"><div class="bar"><span>4-1 그림1 · 나오는 사람</span></div>
 <div class="txt">첨부한 주제카드.txt의 "나오는 사람"을 한 명 그려줘. 상대방은 빼고, 앞모습, 편안하게 웃는 얼굴.
-<span class="ph" data-s="img">어른용 안내 책자 같은 단순하고 평평한 그림, 차분한 색, 깨끗한 배경</span>, 어른 몸 비율, 가로 16:9, 글자 없이.</div></div>
+<span class="ph" data-s="img">실제 사진 같은 사실적인 이미지(가상 인물), 자연광, 배경은 흐리게, 물건은 또렷하게</span>, 어른 몸 비율, 가로 16:9, 글자 없이.</div></div>
   <div class="box"><div class="bar"><span>4-2 그림2 · 1단계 장면</span></div>
 <div class="txt">첨부한 그림1과 똑같은 얼굴 · 옷으로, 주제카드.txt의 1단계 장면을 그려줘.
 그 단계의 행동이 한눈에 보이게.
-<span class="ph" data-s="img">어른용 안내 책자 같은 단순하고 평평한 그림, 차분한 색, 깨끗한 배경</span>, 어른 몸 비율, 가로 16:9, 글자 없이.</div></div>
+<span class="ph" data-s="img">실제 사진 같은 사실적인 이미지(가상 인물), 자연광, 배경은 흐리게, 물건은 또렷하게</span>, 어른 몸 비율, 가로 16:9, 글자 없이.</div></div>
   <div class="box"><div class="bar"><span>4-3 그림3 · 2단계 장면</span></div>
 <div class="txt">첨부한 그림1과 똑같은 얼굴 · 옷으로, 주제카드.txt의 2단계 장면을 그려줘.
 장소와 상대방은 앞 그림과 똑같이. 그 단계의 행동이 한눈에 보이게.
-<span class="ph" data-s="img">어른용 안내 책자 같은 단순하고 평평한 그림, 차분한 색, 깨끗한 배경</span>, 어른 몸 비율, 가로 16:9, 글자 없이.</div></div>
+<span class="ph" data-s="img">실제 사진 같은 사실적인 이미지(가상 인물), 자연광, 배경은 흐리게, 물건은 또렷하게</span>, 어른 몸 비율, 가로 16:9, 글자 없이.</div></div>
   <div class="box"><div class="bar"><span>4-4 그림4 · 3단계 장면</span></div>
 <div class="txt">첨부한 그림1과 똑같은 얼굴 · 옷으로, 주제카드.txt의 3단계 장면을 그려줘.
 장소와 상대방은 앞 그림과 똑같이. 그 단계의 행동이 한눈에 보이게.
-<span class="ph" data-s="img">어른용 안내 책자 같은 단순하고 평평한 그림, 차분한 색, 깨끗한 배경</span>, 어른 몸 비율, 가로 16:9, 글자 없이.</div></div>
-  <h3>그림이 막히면: 비상용 그림 4장</h3>
-  <p class="goal">한도에 걸리면 아래 그림을 받아 다음으로 넘어가요. 얼굴이 섞이지 않게 <b>네 장을 모두</b> 받아 쓰세요.</p>
+<span class="ph" data-s="img">실제 사진 같은 사실적인 이미지(가상 인물), 자연광, 배경은 흐리게, 물건은 또렷하게</span>, 어른 몸 비율, 가로 16:9, 글자 없이.</div></div>
+  <h3>챗GPT가 막히면: 제미나이에서 이어 그리기</h3>
+  <p class="goal">무료 챗GPT는 <b>세 장</b>에서 막힐 수 있어요. 남은 그림은 제미나이에서 그려요.</p>
+  <div class="do"><ol class="todo">
+    <li><i class="at w">제미나이</i><span><a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com ↗</a>에 구글 계정으로 로그인해요. 플로우와 같은 계정이면 돼요. 왼쪽 메뉴에서 <b>이미지</b>를 눌러요.</span></li>
+    <li><i class="at w">제미나이</i><span><b>주제카드.txt</b>, <b>그림1</b>, <b>바로 앞 그림</b>을 올리고, 못 그린 번호(예: <b>4-4</b>)를 그대로 보내요.</span></li>
+  </ol></div>
+  <h3>둘 다 막히면: 비상용 그림 4장</h3>
+  <p class="goal"><b>1차시_실습파일</b>에 있는 그림으로 이어 가요. 얼굴이 섞이지 않게 <b>네 장을 모두</b> 이것으로 쓰세요.</p>
   <div class="spics"><a href="files/cafe-pic1.jpg" download="그림1.jpg"><img src="files/cafe-pic1.jpg" width="1600" height="1200" loading="lazy" alt="표지 캐릭터"><b>그림1 ↓</b><span>표지 캐릭터</span></a><a href="files/cafe-pic2.jpg" download="그림2.jpg"><img src="files/cafe-pic2.jpg" width="1600" height="1200" loading="lazy" alt="인사하기"><b>그림2 ↓</b><span>인사하기</span></a><a href="files/cafe-pic3.jpg" download="그림3.jpg"><img src="files/cafe-pic3.jpg" width="1600" height="1200" loading="lazy" alt="주문 듣기"><b>그림3 ↓</b><span>주문 듣기</span></a><a href="files/cafe-pic4.jpg" download="그림4.jpg"><img src="files/cafe-pic4.jpg" width="1600" height="1200" loading="lazy" alt="다시 말하기"><b>그림4 ↓</b><span>다시 말하기</span></a></div>
-  <p class="hint"><a href="files/cafe-pictures.zip" download="비상용_그림4장.zip">네 장 한 번에 받기 (압축 파일) ↓</a></p>
   <h3>둘째, PPT에 그림 더하기</h3>
   <div class="do"><ol class="todo">
     <li><i class="at c">클로드</i><span>발표자료를 만든 <b>클로드 대화</b>에 <b>그림1~그림4</b>를 올리고 <b>4-5</b>를 보내요.</span></li>
@@ -205,12 +213,12 @@
 - 찌그러지지 않게 잘라서 맞추고, 두 사람이 나오면 둘 다 보이게
 - "오늘은 이렇게 해요" 장에도 그림2 · 그림3 · 그림4를 단계 이름과 함께 작게
 나머지는 그대로 둬.</div></div>
-  <div class="ba"><figure><img src="files/ppt-before.jpg" width="1300" height="731" loading="lazy" alt="바꾸기 전 PPT 네 장: 흰 바탕에 작은 그림과 상자"><figcaption>그림을 작게 넣으면</figcaption></figure><figure><img src="files/ppt-after.jpg" width="1300" height="731" loading="lazy" alt="바꾼 뒤 PPT 네 장: 화면에 꽉 찬 그림과 초록색 면"><figcaption>화면 끝까지 꽉 채우면 · <a href="files/cafe-design.pptx" download="카페_1회차_디자인예시.pptx">예시 PPT 받기 ↓</a></figcaption></figure></div>
+  <div class="ba"><figure><img src="files/ppt-before.jpg" width="1300" height="731" loading="lazy" alt="바꾸기 전 PPT 네 장: 흰 바탕에 작은 그림과 상자"><figcaption>그림을 작게 넣으면</figcaption></figure><figure><img src="files/ppt-after.jpg" width="1300" height="731" loading="lazy" alt="바꾼 뒤 PPT 네 장: 화면에 꽉 찬 그림과 초록색 면"><figcaption>화면 끝까지 꽉 채우면 · <a href="cafe-ppt.html" target="_blank" rel="noopener">완성 PPT 보기 ↗</a></figcaption></figure></div>
   <p class="check">AI교안 폴더에 그림1~그림4가 있는지. 조금 이상해도 그대로 5번으로 가요. 고치기는 집에서 해요</p>
   <p class="note">이용인이나 동료의 실제 사진을 그림으로 바꾸지 않아요. 유명 캐릭터나 브랜드도 따라 그리지 않아요.</p>
   <details class="more"><summary>무료로 몇 개까지 되나요?</summary>
   <table class="free">
-    <tr><th>챗GPT 그림</th><td><b>개수 비공개.</b> 직접 써 본 후기는 하루 3장부터 20장 넘게까지 달라요. 다 쓰면 다시 되는 시간이 화면에 나와요.</td></tr>
+    <tr><th>챗GPT 그림</th><td><b>개수 비공개.</b> 직접 써 본 후기는 하루 3장부터 20장 넘게까지 달라요. 12월 27일에 직접 해 보니 <b>3장</b>에서 막혔어요. 다 쓰면 다시 되는 시간이 화면에 나와요.</td></tr>
     <tr><th>챗GPT 영상</th><td><b>무료도 유료도 안 돼요.</b> 영상 서비스 소라(Sora)가 2026년 4월 26일에 끝났어요.</td></tr>
     <tr><th>제미나이 앱 그림</th><td><b>개수 비공개.</b> 사용량이 5시간마다 다시 채워지고, 일주일 한도가 따로 있어요.</td></tr>
     <tr><th>구글 플로우 영상</th><td><b>매일 50크레딧.</b> 10초 영상 한 개가 30, 짧은 영상(4~8초) 한 개가 10이에요. 남은 크레딧은 다음 날로 넘어가지 않아요.</td></tr>
@@ -221,7 +229,7 @@
   <details class="more"><summary>집에서 해 보기: 이상한 그림 고치기 (4-6)</summary>
   <div class="do"><ol class="todo">
     <li><i class="at m">내 컴퓨터</i><span>그림 4장을 나란히 열어 <b>얼굴, 옷, 손가락, 글자</b>를 봐요.</span></li>
-    <li><i class="at g">챗GPT</i><span>이상한 그림이 있으면 그림을 그린 채팅을 다시 열고 <b>그림1과 고칠 그림</b>을 첨부해 <b>4-6</b>를 보내요. 괄호만 바꿔요.</span></li>
+    <li><i class="at g">챗GPT</i><span>이상한 그림이 있으면 그림을 그린 채팅을 다시 열고 <b>그림1과 고칠 그림</b>을 첨부해 <b>4-6</b>을 보내요. 괄호만 바꿔요.</span></li>
   </ol></div>
   <div class="box"><div class="bar"><span>4-6 그림 고치기</span></div>
 <div class="txt"><span class="ph">[그림3]</span>만 다시 그려줘. 얼굴 · 옷 · 장소는 그림1과 똑같이.
@@ -244,27 +252,26 @@
   <div class="do"><ol class="todo">
     <li><i class="at w">구글 플로우</i><span><a href="https://flow.google.com" target="_blank" rel="noopener">flow.google.com ↗</a>에 구글 계정으로 로그인하고 <b>새 프로젝트</b>를 시작해요.</span></li>
     <li><i class="at w">구글 플로우</i><span>글 쓰는 칸의 <b>모델 이름</b>을 누르고 <b>동영상 → 소재</b>를 골라요.</span></li>
-    <li><i class="at w">구글 플로우</i><span>모델 <b>Omni Flash</b>, <b>720p</b>, <b>10초</b>, 가로 <b>16:9</b>, 출력 수 <b>1개</b>로 맞춰요.</span></li>
-    <li><i class="at w">구글 플로우</i><span>추가 → <b>미디어 업로드</b>로 <b>그림1~그림4</b>를 차례로 올려요.</span></li>
+    <li><i class="at w">구글 플로우</i><span><b>16:9</b>, 모델 <b>Omni 1.2 Flash</b>, <b>720p</b>, 길이 <b>10초</b>, <b>x1</b>로 맞춰요. 맨 아래에 <b>30 크레딧</b>이 보이면 맞아요.</span></li>
+    <li><i class="at w">구글 플로우</i><span>글 쓰는 칸의 <b>＋</b> → 오른쪽 위 <b>업로드(↑)</b>로 <b>그림1~그림4</b>를 올려요. 다시 <b>＋</b>를 눌러 <b>그림1부터 하나씩</b> 골라요. 글 위에 작은 그림 네 장이 보여야 해요.</span></li>
     <li><i class="at w">구글 플로우</i><span><b>5-1</b>을 붙여 넣고 설정을 한 번 더 본 뒤 <b>생성</b>을 눌러요.</span></li>
     <li><i class="at p">이 페이지</i><span>만들어지는 동안 <a href="#s6"><b>6번 목소리</b></a>를 먼저 해요. 끝나면 여기로 돌아와요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span><b>더보기 → 다운로드</b>로 받아 AI교안 폴더에 <b>카페영상</b>으로 저장해요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>영상을 눌러 크게 연 뒤 위쪽 <b>점 세 개(⋮) → 미디어 다운로드 → 720p</b>로 받아 AI교안 폴더에 <b>카페영상</b>으로 저장해요. 말이 틀리게 나와도 다시 만들지 말고, 수업 때 <b>소리를 끄고 직접 말해 주세요</b>. 무료는 하루 한 번이에요.</span></li>
   </ol></div>
   <div class="box"><div class="bar"><span>5-1 이야기 영상</span></div>
 <div class="txt">올린 그림 4장(그림1~그림4 순서)의 인물 얼굴 · 옷 · 장소를 그대로 써서 10초 영상 하나를 만들어줘. 가로 16:9, 한 이야기로 이어지게.
 0~3초 (그림2): <span class="ph">[손님이 들어오고 직원이 손을 들어 인사해. 직원이 "어서 오세요."라고 말해.]</span>
-3~6초 (그림3): <span class="ph">[손님이 메뉴판을 가리키며 "라테 한 잔 주세요."라고 말해. 직원은 끝까지 들어.]</span>
-6~10초 (그림4): <span class="ph">[직원이 "라테 한 잔 맞으세요?"라고 말하고, 손님이 고개를 끄덕여.]</span>
+3~6초 (그림3): <span class="ph">[손님이 메뉴판을 가리키며 "라떼 한 잔 주세요."라고 말해. 직원은 끝까지 들어.]</span>
+6~10초 (그림4): <span class="ph">[직원이 "라떼 한 잔 맞으세요?"라고 말하고, 손님이 고개를 끄덕여.]</span>
 말은 한국어로 천천히 또렷하게, 한 번에 한 사람만. 움직임도 천천히.
 화면 속 글자, 자막, 배경 음악, 빠른 장면 전환은 넣지 마.</div></div>
   <h3>영상이 막히면: 비상용 영상</h3>
-  <p class="goal">크레딧이 떨어지거나 <b>다운로드가 안 될 때</b> 받아 쓰세요. <b>5-1</b>로 만든 영상이에요.</p>
-  <div class="evid"><video src="files/cafe-video.mp4?v=2" controls preload="metadata" playsinline width="1280" height="720" aria-label="카페 직원이 손님에게 인사하고, 라테 주문을 듣고, 다시 말해 확인하는 영상"></video></div>
-  <p class="hint"><a href="files/cafe-video.mp4?v=2" download="카페영상.mp4">비상용 카페영상.mp4 받기 ↓</a> 받아서 AI교안 폴더에 넣어요.</p>
+  <p class="goal">크레딧이 떨어지거나 <b>다운로드가 안 될 때</b> <b>1차시_실습파일</b>의 카페영상을 쓰세요. <b>5-1</b>로 만든 영상이에요.</p>
+  <div class="evid"><video src="files/cafe-video.mp4?v=2" controls preload="metadata" playsinline width="1280" height="720" aria-label="카페 직원이 손님에게 인사하고, 라떼 주문을 듣고, 다시 말해 확인하는 영상"></video></div>
   <h3>둘째, PPT에 영상 더하기</h3>
   <div class="do"><ol class="todo">
     <li><i class="at c">클로드</i><span>발표자료 <b>대화</b>에 <b>카페영상</b>을 올리고 <b>5-2</b>를 보내요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>완성된 PPT를 <b>다운로드</b>해 AI교안 폴더로 옮겨요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>답이 끝나면 맨 아래 <b>발표자료_완성</b>을 <b>다운로드</b>해 AI교안 폴더로 옮겨요.</span></li>
   </ol></div>
   <div class="box"><div class="bar"><span>5-2 영상 더하기</span></div>
 <div class="txt">이 PPT의 "오늘은 이렇게 해요" 다음에 "영상을 봐요" 장을 더하고, 첨부한 영상을 넣어줘.
@@ -311,16 +318,30 @@
   <div class="do"><ol class="todo">
     <li><i class="at w">클로바더빙</i><span><b>네이버 계정</b>으로 로그인하고 <b>새 프로젝트</b>를 만들어요. 이름은 <b>카페 인사</b>로 적어요.</span></li>
     <li><i class="at w">클로바더빙</i><span>목소리를 하나 고르고 <b>미리 듣기</b>를 눌러요. 또박또박하고 차분한 목소리가 좋아요.</span></li>
-    <li><i class="at w">클로바더빙</i><span><b>6-1의 첫 문장</b>만 넣고 <b>더빙 추가</b>를 눌러요. 나머지도 한 문장씩 넣어요. 그래야 문장 사이에 쉬는 틈이 생겨요.</span></li>
+    <li><i class="at w">클로바더빙</i><span>6-1이 <b>내 PPT의 말풍선과 똑같은지</b> 보고, 다르면 말풍선대로 고쳐요. <b>첫 문장</b>만 넣고 <b>더빙 추가</b>를 눌러요. 나머지도 한 문장씩 넣어요. 그래야 문장 사이에 쉬는 틈이 생겨요.</span></li>
     <li><i class="at w">클로바더빙</i><span>말이 빠르면 <b>옵션</b>에서 속도를 낮춰요.</span></li>
     <li><i class="at w">클로바더빙</i><span>오른쪽 위 <b>다운로드</b>에서 <b>음원 파일</b>을 골라요. 출처 안내가 나오면 읽고 확인을 눌러요.</span></li>
     <li><i class="at m">내 컴퓨터</i><span>AI교안 폴더로 옮기고 이름을 <b>인사목소리</b>로 바꿔요.</span></li>
-    <li><i class="at m">파워포인트</i><span>영상까지 더한 <b>발표자료_완성.pptx</b>를 열고, 넣을 장에서 <b>삽입 → 오디오 → 내 PC의 오디오</b>로 넣어요. 마지막 장에 <b>목소리: 네이버 클로바더빙</b>이라고 적어요.</span></li>
+    <li><i class="at c">클로드</i><span>발표자료 대화에 <b>인사목소리</b>를 올리고 <b>6-2</b>를 보내요.</span></li>
+    <li><i class="at c">클로드</i><span>답이 끝나면 맨 아래 <b>발표자료_완성</b>을 <b>다시 다운로드</b>해요. 앞에서 받은 PPT에는 목소리가 없어요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>AI교안 폴더로 옮겨 열고, <b>F5</b>를 누른 뒤 <b>듣기</b> 단추를 눌러 <b>목소리와 말풍선이 같은지</b> 봐요. 영상이 남았으면 <a href="#s5"><b>5번</b></a>으로 돌아가요.</span></li>
   </ol></div>
   <div class="box"><div class="bar"><span>6-1 목소리로 만들 말</span></div>
 <div class="txt"><span class="ph">어서 오세요.
-주문을 끝까지 들어요.
-라테 한 잔 맞으세요?</span></div></div>
+라떼 한 잔 주세요.
+라떼 한 잔 맞으세요?</span></div></div>
+  <div class="box"><div class="bar"><span>6-2 목소리 더하기</span></div>
+<div class="txt">이 PPT의 <span class="ph">["오늘은 이렇게 해요"]</span> 장에 첨부한 음원 파일을 넣어줘.
+- 링크가 아니라 PPT 파일 안에 넣고, 누르면 재생되게
+- 음원에서 하는 말: <span class="ph">["어서 오세요." "라떼 한 잔 주세요." "라떼 한 잔 맞으세요?"]</span>. 말풍선과 역할극 대사가 이와 다르면 음원과 똑같이 고쳐줘
+- 빈 곳에 "듣기" 단추를 크게. 글자와 그림을 가리지 않게
+- 마지막 장 아래에 작게 "목소리: 네이버 클로바더빙"이라고 적어줘
+나머지는 그대로 둬. 음원을 못 넣었으면 알려줘.
+다 되면 발표자료_완성.pptx로 다시 내려받게 해줘</div></div>
+  <p class="check">6-1의 세 문장과 PPT 말풍선이 똑같은지. 음원을 못 만들었으면 1차시_실습파일의 <b>인사목소리</b>를 써요. 대사가 6-1과 같아요</p>
+  <details class="more"><summary>목소리가 안 들어갔을 때</summary>
+  <p>파워포인트에서 넣을 장을 열고 <b>삽입 → 오디오 → 내 PC의 오디오</b>로 <b>인사목소리</b>를 골라요. 마지막 장에 <b>목소리: 네이버 클로바더빙</b>이라고 적어요.</p>
+  </details>
   <p class="note">이용인의 이름이나 개인 이야기는 넣지 않아요. 실제 사람의 목소리는 허락 없이 따라 만들지 않아요.</p>
 </section>
 
@@ -340,8 +361,8 @@
 4. 듣기 게임 — 들려줄 말 틀 + 고를 것 3개
 5. O, X 퀴즈 3문제 — 정답 · 힌트 한 줄
 6. 마무리 칭찬 한 줄
-쉬운교안지침.txt를 따르고, 실명 없이.</div></div>
-  <p class="check">AI교안 폴더에 웹교안재료.txt가 있는지. 2차시 2번에서 바로 써요</p>
+말풍선과 대사는 PPT와 글자 그대로 똑같이. 쉬운교안지침.txt를 따르고, 실명 없이.</div></div>
+  <p class="check">AI교안 폴더에 웹교안재료.txt가 있는지. 한도에 걸리면 건너뛰어요. 2차시_실습파일에도 들어 있어요</p>
 </section>
 
 <section id="q" data-n="정리" data-t="정리">
@@ -351,7 +372,7 @@
     <li><i class="at a">다 같이</i><span>짝에게 PPT 한 장을 보여 줘요.</span></li>
     <li><i class="at a">다 같이</i><span>아래 문제 2개를 함께 풀어요.</span></li>
     <li><i class="at m">집에서</i><span>그림이 마음에 안 들면 <a href="#s4">4번 맨 아래</a>의 <b>집에서 해 보기</b>로 고쳐요.</span></li>
-    <li><i class="at c">클로드</i><span>다음 시간은 <b>새 대화</b>에서 시작해요. 웹교안재료.txt만 있으면 됩니다. <a href="2.html">2차시 →</a></span></li>
+    <li><i class="at c">클로드</i><span>다음 시간은 <b>짝의 노트북과 계정</b>으로 해요. 직접 만든 파일을 쓰고 싶으면 쉬는 시간에 짝에게 카카오톡으로 보내요. <a href="2.html">2차시 →</a></span></li>
   </ol></div>
   <div class="quiz">
     <details><summary>주제가 바뀌면 프롬프트를 모두 새로 써야 한다.</summary><p><span class="x">X</span> 주제카드.txt만 바꾸면 거의 그대로 다시 쓸 수 있어요.</p></details>
@@ -369,7 +390,7 @@ document.getElementById('cardDl').onclick=function(){
   document.body.appendChild(a);a.click();a.remove();
   document.getElementById('cardMsg').innerHTML='주제카드.txt를 만들었어요. <b class="in">AI교안</b> 폴더로 옮기고 <a href="#s2">2번으로 가요 →</a>'};
 </script>
-<script src="styles.js?v=5"></script>
+<script src="styles.js?v=6"></script>
 <script src="book.js?v=1"></script>
 <script src="lesson.js?v=2"></script>
 </body>
