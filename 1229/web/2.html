@@ -7,6 +7,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="lesson.css?v=1229">
 <link rel="stylesheet" href="clean.css?v=17">
+<style>
+.half{margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap;font-size:18px;color:var(--sub)}.half b{color:var(--ink)}
+.seq{margin:18px 0 0;display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;align-items:center;max-width:680px;background:var(--soft);border-radius:20px;padding:26px}
+.seq div{background:#fff;border-radius:14px;padding:22px 8px;text-align:center;font-size:20px;font-weight:700;color:var(--sub)}
+.seq .now{background:var(--deep);color:#fff;font-size:28px;padding:40px 8px}.seq small{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+.seqc{margin:8px 0 0;font-size:16.5px;color:var(--sub)}
+.say4{margin:16px 0 0;padding:22px 24px;border-radius:18px;background:var(--deep);color:#fff;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.45}
+@media(max-width:560px){.seq{padding:14px;gap:8px}.seq div{font-size:17px}.seq .now{font-size:21px}.say4{font-size:20px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -14,110 +23,170 @@
 <header class="top">
   <p class="meta"><b>2차시</b><span>17:05~18:00 · 클로드</span></p>
   <h1>손에 쥐는 교안</h1>
-  <p class="sub">눌러 보는 웹교안을 만들고, 코드 없이 고쳐서 <b>휴대폰으로 나눕니다.</b></p>
+  <p class="sub">앞의 절반은 <b>배우고</b>, 뒤의 절반은 <b>내 수업에 씁니다.</b> 파란 글씨만 바꾸면 돼요.</p>
   <div class="lead"><h2>이 순서로 만들어요</h2><a class="spare main" href="cafe-sample.html" target="_blank" rel="noopener">완성 예시 보기 ↗</a><a class="spare" href="cafe-sample.html" download="index.html">비상용 웹교안 받기 ↓</a></div>
-  <ol class="map n5">
+  <ol class="map">
     <li class="prev"><a href="1.html#s7"><i>1차시</i><b>재료와 그림</b><span>앞에서 만든 파일이에요</span></a></li>
-    <li><a href="#s1"><i>1</i><b>카페 웹교안</b><span>재료를 넣어 만들어요</span></a></li>
-    <li><a href="#s2"><i>2</i><b>영상과 그림</b><span>만든 그림을 넣어요</span></a></li>
-    <li><a href="#s3"><i>3</i><b>내 주제</b><span>우리 수업으로 바꿔요</span></a></li>
-    <li><a href="#s4"><i>4</i><b>링크와 QR</b><span>휴대폰으로 열어요</span></a></li>
+    <li><a href="#s1"><i>1</i><b>맛보기</b><span>말하면 화면이 나와요</span></a></li>
+    <li><a href="#s2"><i>2</i><b>웹교안 만들기</b><span>프롬프트 하나로 만들어요</span></a></li>
+    <li><a href="#s3"><i>3</i><b>고치기</b><span>고칠 곳만 말해요</span></a></li>
+    <li><a href="#s4"><i>4</i><b>그림 넣기</b><span>만든 그림을 넣어요</span></a></li>
+    <li><a href="#s5"><i>5</i><b>내 수업</b><span>우리 주제로 바꿔요</span></a></li>
+    <li><a href="#s6"><i>6</i><b>링크와 QR</b><span>휴대폰으로 열어요</span></a></li>
+    <li class="next"><a href="#more"><i>남으면</i><b>더 해 보기</b><span>영상, 그림책까지</span></a></li>
   </ol>
+  <p class="half"><span><b>1~3번 배우기</b> 26분</span><span>→</span><span><b>4~6번 활용하기</b> 25분</span><span>→</span><span><b>정리</b> 4분</span></p>
 </header>
 
-<nav class="jump"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#q">정리</a><a href="#more">남으면</a></nav>
+<nav class="jump"><a href="#s1">1</a><a href="#s2">2</a><a href="#s3">3</a><a href="#s4">4</a><a href="#s5">5</a><a href="#s6">6</a><a href="#q">정리</a><a href="#more">남으면</a></nav>
 
-<section id="s1" data-n="1" class="key" data-t="웹교안 만들기">
-  <div class="head"><span class="num">1</span><h2>고쳐 쓸 수 있는 웹교안</h2><span class="req">선생님 요청</span><span class="time">15분</span></div>
-  <p class="goal"><b>기본 틀</b>을 먼저 만들고, 기능을 <b>하나씩 더합니다</b>. <a href="cafe-sample.html" target="_blank" rel="noopener">완성 예시</a>를 옆에 띄워 두고 비교하세요.</p>
-  <div class="io"><div><span>넣는 것</span>1차시에서 쓰던 <b>같은 대화</b>. 끊겼으면 새 대화에 <b class="file">웹교안재료.txt</b> <b class="file">쉬운교안지침.txt</b> 올리기</div><div><span>나오는 것</span>클로드 오른쪽 창에 열리는 카페 웹교안</div></div>
-  <div class="do"><h3>할 일</h3><ol class="todo">
-    <li><i class="at c">클로드</i><span>1차시에서 쓰던 <b>같은 대화</b>를 열어요. 끊겼으면 새 대화에 위의 두 파일을 올려요.</span></li>
-    <li><i class="at p">이 페이지</i><span><b>완성 예시</b>를 새 창에 띄워 어떤 모양인지 먼저 봐요.</span></li>
-    <li><i class="at p">이 페이지</i><span>아래에서 <b>디자인 스타일</b>을 하나 눌러요. 1-1 프롬프트가 그 디자인으로 바뀌어요.</span></li>
-    <li><i class="at c">클로드</i><span><b>1-1</b>을 복사해 보내요. 오른쪽 창에 웹교안이 열릴 때까지 기다려요.</span></li>
-    <li><i class="at c">클로드</i><span><b>1-2, 1-3, 1-4, 1-5</b>를 한 번에 하나씩 차례로 보내요. 하나가 끝난 뒤 다음을 보내요.</span></li>
-    <li><i class="at c">클로드</i><span>오른쪽 창에서 단추를 하나씩 눌러 봐요: 듣기, 다 했어요, 역할 바꾸기, 게임, O와 X, 고치기.</span></li>
+<section id="s1" data-n="1" class="key" data-t="맛보기">
+  <div class="head"><span class="num">1</span><h2>말하면 화면이 나와요</h2><span class="time">5분</span></div>
+  <p class="goal">클로드에게 "만들어줘" 하면 대화창 <b>오른쪽</b>에 결과가 바로 뜹니다. 이것을 <b>아티팩트</b>라고 해요. 오늘 활동 순서판으로 먼저 해 봅니다.</p>
+  <div class="do"><ol class="todo">
+    <li><i class="at c">클로드</i><span><b>새 대화</b>를 열고 <b>1-1</b>을 복사해 보내요. 파란 글씨는 우리 센터의 오늘 순서로 바꿔도 돼요.</span></li>
+    <li><i class="at c">클로드</i><span>오른쪽에 화면이 뜨면 <b>다음</b>을 눌러 봐요.</span></li>
+    <li><i class="at c">클로드</i><span>이어서 <span class="say">색만 차분한 파란색으로 바꿔줘. 나머지는 그대로 둬.</span>를 보내 봐요.</span></li>
   </ol></div>
-  <h3>웹교안 디자인 고르기</h3>
-  <p class="goal">고르기 어려우면 첫 번째로 하세요. 완성 예시와 같은 디자인이에요.</p>
+  <div class="box"><div class="bar"><span>1-1 오늘 활동 순서판</span></div>
+<div class="txt">오늘 활동 순서를 한눈에 보여 주는 화면을 아티팩트로 만들어줘.
+순서는 <span class="ph">[도착 → 손 씻기 → 카페 연습 → 쉬는 시간 → 점심]</span> 이야.
+지금 하는 활동은 가운데에 크게, "다음"을 누르면 다음 활동으로 넘어가게 해줘.
+글씨는 크게, 이모지 없이, 어른에게 맞게 차분하게.</div></div>
+  <div class="seq" aria-hidden="true"><div><small>했어요</small>손 씻기</div><div class="now"><small>지금</small>카페 연습</div><div><small>다음</small>쉬는 시간</div></div>
+  <p class="seqc">이런 화면이 나와요. 모양은 조금씩 달라요.</p>
+  <p class="check">오른쪽에 화면이 떴는지, "다음"이 눌리는지. 다음 활동을 미리 보여 주면 이용인이 덜 불안해해서 내일 바로 쓸 수 있어요</p>
+  <details class="more"><summary>오른쪽 창의 단추 · 화면이 안 뜰 때</summary>
+    <ul>
+      <li><b>↓ 다운로드</b>: 파일로 내 컴퓨터에 받아요.</li>
+      <li><b>공개(Publish)</b>: 링크를 만들어요. 6번에서 써요.</li>
+      <li><b>✕</b>: 창을 닫아요. 대화 속 카드를 누르면 다시 열려요.</li>
+      <li>아무것도 안 뜨면 왼쪽 아래 내 이름 → <b>설정 → 기능</b>에서 아티팩트가 켜져 있는지 봐요.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="s2" data-n="2" class="key" data-t="웹교안 만들기">
+  <div class="head"><span class="num">2</span><h2>프롬프트 하나로 웹교안 만들기</h2><span class="req">선생님 요청</span><span class="time">13분</span></div>
+  <p class="goal"><b>파란 글씨만</b> 고쳐서 한 번에 보내세요. <a href="cafe-sample.html" target="_blank" rel="noopener">완성 예시</a>를 옆에 띄워 두고 비교해요.</p>
+  <div class="io"><div><span>넣는 것</span><b class="file">웹교안재료.txt</b> <b class="file">쉬운교안지침.txt</b></div><div><span>나오는 것</span>오른쪽 창에 열리는 카페 웹교안</div></div>
+  <div class="do"><ol class="todo">
+    <li><i class="at p">이 페이지</i><span>아래에서 <b>디자인</b>을 하나 눌러요. 2-1의 파란 글씨가 바뀌어요. 고르기 어려우면 첫 번째로 해요.</span></li>
+    <li><i class="at c">클로드</i><span><b>새 대화</b>를 열고 <b>＋ → 파일 업로드</b>로 위의 두 파일을 올려요.</span></li>
+    <li><i class="at c">클로드</i><span><b>2-1</b>을 복사해 보내요. 만드는 동안 아래 표를 같이 읽어요.</span></li>
+    <li><i class="at c">클로드</i><span>오른쪽 창에서 단추를 하나씩 눌러 봐요: 듣기, 다 했어요, 역할 바꾸기, 게임, O와 X.</span></li>
+  </ol></div>
   <div class="styles web" id="webStyles" role="group" aria-label="웹교안 디자인 고르기"></div>
-  <div class="box"><div class="bar"><span>1-1 기본 틀 + 디자인</span></div>
-<div class="txt">웹교안재료.txt의 내용으로 휴대폰용 웹교안을 HTML 파일 하나로 만들어줘.
-- 디자인: 어른이 쓰는 안내 앱처럼 세련되게. <span class="ph" data-s="web">[흰 바탕에 여백을 넉넉히, 선과 상자는 최소로]</span>
-- 색(CSS): <span class="ph" data-s="css">[바탕 #FFFFFF, 주색 #24483A, 옅은 색 #EDF3F0, 글자 #1F2A26]</span>
-- 글꼴은 Pretendard, 제목은 크고 굵게, 본문 21px 이상. 이모지 · 그림자 · 반짝이는 효과는 쓰지 않기
-- 표지: 큰 제목 · 오늘 배울 것 <span class="ph">[3]</span>가지 · 장면 그림 · 진행 막대 "<span class="ph">[3]</span>개 중 0개 했어요"
-- 순서 카드: 큰 그림 칸 · 번호 · 한 문장 · 말풍선 · 듣기 · 다 했어요(누르면 체크 표시)
-- 그림 칸에는 어른 몸 비율의 단순한 SVG 장면 그림을 그려 넣기 (나중에 다른 그림으로 바꿀 거예요)
-- 휴대폰은 한 줄, 노트북은 최대 1080px 폭으로. 맨 위에 글자 크게 · 소리 끄기 단추
-- 듣기는 브라우저 한국어 목소리로 천천히 (Natural · Google 목소리 먼저)
-- 쉬운 말, 실명 · 사진 없이</div></div>
-  <div class="box"><div class="bar"><span>1-2 역할극 더하기</span></div>
-<div class="txt">카드 아래에 "역할극" 칸을 더해줘. 재료의 대사를 직원 · 손님 말풍선으로(직원은 왼쪽, 손님은 오른쪽),
-줄마다 듣기 단추, "역할 바꾸기"를 누르면 내가 할 줄이 진한 색으로 표시되게. 나머지는 그대로 둬.</div></div>
-  <div class="box"><div class="bar"><span>1-3 듣기 게임 더하기</span></div>
-<div class="txt">"듣기 게임" 칸을 더해줘. 듣기 단추를 누르면 <span class="ph">["아메리카노 한 잔 주세요"]</span>처럼 무작위로 말하고,
-그림 <span class="ph">[3]</span>개(<span class="ph">[아메리카노 · 라테 · 유자차]</span>) 중 맞는 것을 누르면 "맞아요!", 틀리면 "다시 들어 볼까요?". 나머지는 그대로 둬.</div></div>
-  <div class="box"><div class="bar"><span>1-4 퀴즈 · 마무리 더하기</span></div>
-<div class="txt">"O, X 퀴즈" 3문제를 더해줘. 큰 O · X 단추, 문제마다 힌트 보기, 맞히면 "잘했어요!", 틀리면 "다시 한번 볼까요?".
-카드를 모두 "다 했어요" 하면 맨 아래 "오늘도 잘했어요" 칸이 진한 색으로 바뀌고 소리로 읽어 주게. 나머지는 그대로 둬.</div></div>
-  <div class="box"><div class="bar"><span>1-5 고치기 · 저장 더하기</span></div>
-<div class="txt">맨 아래에 작은 "선생님용 고치기" 단추를 더해줘.
-- 누르면 모든 글자를 바로 고칠 수 있게, 카드 추가 · 지우기, 퀴즈 정답 바꾸기
-- 그림 칸을 누르면 고르기 창: 사진 · 그림 / 영상 파일 / 유튜브 주소
-- 사진은 줄여서 파일 안에 넣고, 영상은 video 폴더 안 파일로 연결
-- "새 파일로 저장"을 누르면 고친 내용 그대로 index.html로 내려받기 (체크 · 정답 표시는 처음 상태로)</div></div>
-  <p class="note">무료 한도가 걱정되면 1-1~1-5를 <b>한 번에 이어 붙여</b> 보내도 됩니다. 순서대로 나눠 보내면 어디가 잘못됐는지 찾기 쉬워요.</p>
-  <p class="check">단추가 모두 움직이는지. 아직 내려받지 않고 2번으로 가요</p>
-  <details class="more"><summary>안 될 때, 고치고 싶을 때</summary>
-    <p class="hint">파란 글을 누르면 복사돼요. 클로드의 같은 대화에 붙여 넣으세요.</p>
-    <dl class="fix">
-      <div><dt>글자 하나만 바꿀 때</dt><dd><span class="say">2번 말풍선을 "천천히 말씀해 주세요"로 바꿔줘. 나머지는 그대로 둬.</span></dd></div>
-      <div><dt>고치기가 안 될 때</dt><dd><span class="say">고치기 단추를 눌러도 글자가 안 바뀌어. 고쳐줘.</span></dd></div>
-    </dl>
-    <p>한도에 걸리면 맨 위의 <b>비상용 웹교안</b>을 받아 카페웹교안 폴더에 넣고, 2번의 <b>둘째, 그림 넣고 저장하기</b>부터 하세요.</p>
+  <div class="box"><div class="bar"><span>2-1 웹교안 만들기 (통째로 복사)</span></div>
+<div class="txt">너는 성인 발달장애인이 쓰는 웹교안을 잘 만드는 디자이너야.
+첨부한 웹교안재료.txt로 <span class="ph">[카페 손님 맞이]</span> 웹교안을 웹페이지로 만들어줘.
+보는 사람은 <span class="ph">[카페에서 주문 듣기를 연습하는 성인 발달장애인]</span> 이야.
+
+[내용]
+- 순서: 표지 → 순서 카드 → 역할극 → 듣기 게임 → O, X 퀴즈 → 마무리
+- 글은 첨부한 재료를 그대로 쓰고, 한 칸에 한 문장만 큰 글씨로
+
+[누르면 되는 것]
+- 순서 카드: 그림 · 번호 · 한 문장 · 말풍선. "듣기"와 "다 했어요" 단추
+- 역할극: 두 사람의 말풍선을 왼쪽과 오른쪽에. 줄마다 "듣기", 위에 "역할 바꾸기"
+- 듣기 게임: 소리를 듣고 그림 3개 중 고르기. 틀리면 "다시 들어 볼까요?"
+- O, X 퀴즈: 큰 O · X 단추와 힌트. 맞히면 "잘했어요!"
+- 카드를 모두 마치면 "오늘도 잘했어요"
+
+[디자인]
+- <span class="ph" data-s="web">[흰 바탕에 여백을 넉넉히, 선과 상자는 최소로]</span>
+- 색: <span class="ph" data-s="css">[바탕 #FFFFFF, 주색 #24483A, 옅은 색 #EDF3F0, 글자 #1F2A26]</span>
+- 제목은 아주 크고 굵게, 본문은 21px 이상. 이모지, 그림자는 쓰지 말고
+- 사진 대신 단순한 그림을 그려줘. 사람은 어른 몸 비율로
+
+[꼭 지킬 것]
+- html 파일 하나로, 인터넷에서 따로 불러오는 것 없이
+- 휴대폰에서 한 줄로 잘 보이게
+- 듣기는 브라우저의 한국어 목소리로 천천히
+- 실명은 쓰지 말고, 재료에 없는 내용은 [확인 필요]로 적어줘</div></div>
+  <h3>이 프롬프트는 네 칸이에요</h3>
+  <table>
+    <tr><th>내용</th><td>무엇을 어떤 순서로 보여 줄까. 집의 <b>기둥과 방</b>이에요 (HTML)</td></tr>
+    <tr><th>누르면 되는 것</th><td>누르면 무엇이 움직일까. 집의 <b>전기 스위치</b>예요 (JavaScript)</td></tr>
+    <tr><th>디자인</th><td>색, 글씨, 여백. 집의 <b>벽지와 커튼</b>이에요 (CSS)</td></tr>
+    <tr><th>꼭 지킬 것</th><td>다시 쓰고 나누기 쉽게 하는 약속. <b>바꾸지 않아요</b></td></tr>
+  </table>
+  <p class="check">재료의 글이 다 들어갔는지, 단추가 눌리는지. 조금 달라도 괜찮아요. 3번에서 고쳐요</p>
+  <details class="more"><summary>안 될 때</summary>
+    <ul>
+      <li>만들다 멈추면 <span class="say">이어서 끝까지 만들어줘.</span></li>
+      <li>단추가 안 눌리면 <span class="say">듣기 단추를 눌러도 소리가 안 나. 고쳐줘.</span></li>
+      <li>한도에 걸리면 맨 위의 <b>비상용 웹교안</b>을 카페웹교안 폴더에 넣고, 4번의 <b>둘째</b>부터 해요.</li>
+    </ul>
   </details>
   <details class="more alt"><summary>챗GPT로 만들고 싶다면</summary>
     <div class="do"><ol class="todo">
       <li><i class="at g">챗GPT</i><span>1차시에서 쓰던 <b>같은 채팅</b>을 열어요. 새 채팅이면 ＋로 <b>웹교안재료.txt</b>와 <b>쉬운교안지침.txt</b>를 올려요.</span></li>
-      <li><i class="at g">챗GPT</i><span>입력창에 먼저 <span class="say">캔버스로 만들어줘.</span>라고 쓰고, 그 아래에 <b>1-1</b>을 복사해 붙여 보내요.</span></li>
+      <li><i class="at g">챗GPT</i><span>입력창에 먼저 <span class="say">캔버스로 만들어줘.</span>라고 쓰고, 그 아래에 <b>2-1</b>을 복사해 붙여 보내요.</span></li>
       <li><i class="at g">챗GPT</i><span>오른쪽에 열린 캔버스에서 <b>미리보기(▶)</b>를 눌러 봐요.</span></li>
-      <li><i class="at g">챗GPT</i><span><b>1-2, 1-3, 1-4, 1-5</b>를 같은 채팅에 하나씩 보내요.</span></li>
+      <li><i class="at g">챗GPT</i><span>고칠 곳은 3번의 프롬프트로, 고치기 단추는 <b>4-1</b>로 같은 채팅에 보내요.</span></li>
       <li><i class="at g">챗GPT</i><span>다 되면 <span class="say">이 HTML을 index.html 파일로 내려받게 해줘</span>를 보내 파일을 받아요.</span></li>
     </ol></div>
     <p>파일이 안 나오면 <a href="gpt.html#g6">코드를 복사해 저장하는 방법</a>을 따라 하세요.</p>
   </details>
 </section>
 
-<section id="s2" data-n="2" class="key" data-t="그림과 영상">
-  <div class="head"><span class="num">2</span><h2>영상 칸을 넣고, 만든 그림으로 채우기</h2><span class="req">선생님 요청</span><span class="time">10분</span></div>
-  <p class="goal">클로드에서 영상 칸을 넣어 내려받고, <b>1차시에 그린 그림</b>을 그대로 넣습니다. 새로 그리지 않아요.</p>
-  <div class="io"><div><span>넣는 것</span>1번의 카페 웹교안, 1차시의 <b class="file">그림2~4</b> <b class="file">카페영상.mp4</b></div><div><span>나오는 것</span>그림이 들어간 <b class="file">카페웹교안 / index.html</b></div></div>
-  <h3>첫째, 영상 칸 넣고 내려받기</h3>
+<section id="s3" data-n="3" class="key" data-t="고치기">
+  <div class="head"><span class="num">3</span><h2>고칠 곳만 말하기</h2><span class="req">선생님 요청</span><span class="time">8분</span></div>
+  <p class="goal">다시 만들어 달라고 하지 않아요. 이 한 문장만 외우면 됩니다.</p>
+  <p class="say4">"[어디]를 [어떻게] 바꿔줘. 나머지는 그대로 둬."</p>
   <div class="do"><ol class="todo">
-    <li><i class="at c">클로드</i><span>1번과 <b>같은 대화</b>에 <b>2-1</b>을 복사해 보내요.</span></li>
-    <li><i class="at c">클로드</i><span>▶를 눌러 장면이 넘어가며 자막을 읽어 주는지 봐요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span><b>C 드라이브의 AI교안</b> 폴더 안에 <b>카페웹교안</b> 폴더를 만들어요.</span></li>
-    <li><i class="at c">클로드</i><span>웹교안을 <b>다운로드</b>해요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>받은 파일을 카페웹교안 폴더로 옮기고 이름을 <b>index.html</b>로 바꿔요.</span></li>
+    <li><i class="at p">이 페이지</i><span>아래에서 <b>두 개만</b> 골라요. 3-3은 꼭 해 봐요.</span></li>
+    <li><i class="at c">클로드</i><span>2번과 <b>같은 대화</b>에 하나씩 보내고, 오른쪽 창에서 바뀐 곳을 봐요.</span></li>
+    <li><i class="at a">다 같이</i><span>짝에게 무엇이 바뀌었는지 보여 줘요.</span></li>
   </ol></div>
-  <div class="box"><div class="bar"><span>2-1 읽어 주는 영상 칸 넣기</span></div>
+  <div class="box"><div class="bar"><span>3-1 글씨</span></div>
+<div class="txt">모든 글씨를 지금보다 한 단계 크게 해줘. 나머지는 그대로 둬.</div></div>
+  <div class="box"><div class="bar"><span>3-2 색</span></div>
+<div class="txt">색만 <span class="ph">[차분한 남색]</span> 계열로 바꿔줘. 나머지는 그대로 둬.</div></div>
+  <div class="box"><div class="bar"><span>3-3 우리가 쓰는 말</span></div>
+<div class="txt"><span class="ph">[2]</span>번 카드의 말풍선을 <span class="ph">["천천히 말씀해 주세요"]</span>로 바꿔줘. 나머지는 그대로 둬.</div></div>
+  <div class="box"><div class="bar"><span>3-4 카드 한 장 더</span></div>
+<div class="txt"><span class="ph">[3]</span>번 카드 뒤에 <span class="ph">[음료를 두 손으로 건네기]</span> 카드를 하나 더 넣어줘. 번호도 맞춰줘. 나머지는 그대로 둬.</div></div>
+  <div class="box"><div class="bar"><span>3-5 더 세련되게</span></div>
+<div class="txt">전체를 더 세련되게 다듬어줘. 여백은 더 넉넉하게, 색은 세 가지만. 글과 단추는 그대로 둬.</div></div>
+  <p class="check">부탁한 곳만 바뀌고 나머지는 그대로인지</p>
+  <details class="more"><summary>더 넣고 싶을 때: 읽어 주는 영상 칸</summary>
+  <div class="box"><div class="bar"><span>읽어 주는 영상 칸 넣기</span></div>
 <div class="txt">이 웹교안 맨 위에 "읽어 주는 영상" 칸을 넣어줘.
 - 웹교안재료의 영상 자막 <span class="ph">[5]</span>개를 한 장면씩. 장면 그림은 순서 카드와 같은 SVG 그림을 크게, 아래에 큰 자막
 - ▶ 누르면 자막을 브라우저 한국어 목소리로 읽고, 다 읽으면 다음 장면으로
 - 목소리는 Natural · Online · Google 한국어 목소리를 먼저 고르게
 - 이전 · 다음 단추, 점으로 몇 번째 장면인지 표시
-- 선생님용 고치기에서 자막과 장면 그림도 바꿀 수 있게. 나머지는 그대로 둬.</div></div>
+나머지는 그대로 둬.</div></div>
+  </details>
+</section>
+
+<section id="s4" data-n="4" class="key" data-t="그림 넣기">
+  <div class="head"><span class="num">4</span><h2>1차시에 만든 그림 넣기</h2><span class="req">선생님 요청</span><span class="time">9분</span></div>
+  <p class="goal"><b>고치기 단추</b>를 달면 클로드 없이도 그림과 글을 바꿀 수 있어요. 코드는 몰라도 됩니다.</p>
+  <div class="io"><div><span>넣는 것</span>2번의 카페 웹교안, 1차시의 <b class="file">그림2~그림4</b></div><div><span>나오는 것</span>그림이 들어간 <b class="file">카페웹교안 / index.html</b></div></div>
+  <h3>첫째, 고치기 단추 달고 내려받기</h3>
+  <div class="do"><ol class="todo">
+    <li><i class="at c">클로드</i><span><b>같은 대화</b>에 <b>4-1</b>을 복사해 보내요.</span></li>
+    <li><i class="at c">클로드</i><span>오른쪽 창의 <b>다운로드(↓)</b>를 눌러요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>AI교안 폴더 안에 <b>카페웹교안</b> 폴더를 만들어 옮기고, 이름을 <b>index.html</b>로 바꿔요.</span></li>
+  </ol></div>
+  <div class="box"><div class="bar"><span>4-1 고치기 단추 달기</span></div>
+<div class="txt">맨 아래에 작은 "선생님용 고치기" 단추를 달아줘.
+- 누르면 글자를 바로 고칠 수 있게
+- 그림을 누르면 내 컴퓨터의 그림이나 영상 파일, 유튜브 주소로 바꿀 수 있게
+- 카드를 더하고 지울 수 있게, 퀴즈 정답도 바꿀 수 있게
+- "새 파일로 저장"을 누르면 고친 그대로 index.html로 내려받게
+- 그림은 크기를 줄여 파일 안에 넣고, 영상은 video 폴더의 파일로 연결해줘
+나머지는 그대로 둬.</div></div>
   <h3>둘째, 그림 넣고 저장하기</h3>
   <div class="do"><ol class="todo">
-    <li><i class="at m">내 컴퓨터</i><span>카페웹교안 폴더의 <b>index.html</b>을 엣지(Edge)로 열어요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>맨 아래 <b>선생님용 고치기</b>를 눌러요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>순서 카드 1, 2, 3의 그림 칸을 눌러 <b>AI교안 폴더의 그림2, 그림3, 그림4</b>를 차례로 넣어요. 읽어 주는 영상 칸의 장면 그림도 같은 방법으로 바꿀 수 있어요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span><b>새 파일로 저장</b>을 눌러요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>받은 index.html을 카페웹교안 폴더에 넣고 <b>바꾸기(덮어쓰기)</b>를 눌러요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span><b>index.html</b>을 엣지(Edge)로 열고 맨 아래 <b>선생님용 고치기</b>를 눌러요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>순서 카드 1, 2, 3의 그림을 눌러 <b>그림2, 그림3, 그림4</b>를 차례로 넣어요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span><b>새 파일로 저장</b>을 누르고, 받은 파일을 카페웹교안 폴더에 <b>덮어써요</b>.</span></li>
   </ol></div>
-  <p class="check">세 장면에서 얼굴이 같은지, 다시 열어도 그림이 그대로 있는지</p>
+  <p class="check">다시 열어도 그림이 그대로 있는지</p>
   <details class="more"><summary>1차시에 만든 카페영상.mp4도 웹교안에 넣기</summary>
     <ul>
       <li>고치기 → 그림 칸 → <b>영상 파일</b>에서 <b>카페영상</b>을 고르고 저장해요.</li>
@@ -129,75 +198,70 @@
   </details>
 </section>
 
-<section id="s3" data-n="3" class="key" data-t="내 주제로 바꾸기">
-  <div class="head"><span class="num">3</span><h2>내 주제로 바꾸기</h2><span class="req">선생님 요청</span><span class="time">15분</span></div>
-  <p class="goal">틀은 그대로 두고 <b>내 수업 주제</b>로 바꿉니다. 주제를 누르면 아래 프롬프트가 채워져요.</p>
-  <div class="io"><div><span>넣는 것</span>1번에서 웹교안을 만든 <b>클로드 대화</b>, 내 수업 주제</div><div><span>나오는 것</span><b class="file">내웹교안 / index.html</b></div></div>
-  <div class="do"><h3>할 일</h3><ol class="todo">
-    <li><i class="at p">이 페이지</i><span>아래에서 <b>내 주제</b>를 하나 눌러요. 없으면 직접 쓰기를 눌러요.</span></li>
-    <li><i class="at c">클로드</i><span>1번의 <b>클로드 대화</b>로 돌아가 <b>3-1</b>을 복사해 붙여 넣어요. 대괄호 안을 내 수업에 맞게 고치고 보내요.</span></li>
-    <li><i class="at c">클로드</i><span>우리 센터와 다른 카드가 있으면 <b>3-2</b>의 대괄호를 채워 보내요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>AI교안 폴더 안에 <b>내웹교안</b> 폴더를 만들어요.</span></li>
-    <li><i class="at c">클로드</i><span>새 웹교안을 <b>다운로드</b>해요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>받은 파일을 내웹교안 폴더로 옮기고 이름을 <b>index.html</b>로 바꿔요.</span></li>
+<section id="s5" data-n="5" class="key" data-t="내 수업으로">
+  <div class="head"><span class="num">5</span><h2>내 수업으로 바꾸기</h2><span class="req">선생님 요청</span><span class="time">9분</span></div>
+  <p class="goal">이제 배운 것을 씁니다. 주제를 누르면 파란 글씨가 채워져요. <b>내일 수업에 쓸 것</b>으로 고르세요.</p>
+  <div class="io"><div><span>넣는 것</span>2번에서 웹교안을 만든 <b>클로드 대화</b>, 내 수업 주제</div><div><span>나오는 것</span>내 수업 웹교안</div></div>
+  <div class="do"><ol class="todo">
+    <li><i class="at p">이 페이지</i><span><b>내 주제</b>를 하나 눌러요. 없으면 직접 쓰기를 눌러요.</span></li>
+    <li><i class="at c">클로드</i><span><b>같은 대화</b>에 <b>5-1</b>을 복사해 붙여 넣고, 파란 글씨를 우리 수업에 맞게 고쳐 보내요.</span></li>
+    <li><i class="at c">클로드</i><span>우리 센터와 다른 곳은 <b>5-2</b>로 고쳐요.</span></li>
   </ol></div>
   <div class="picks" id="picks" role="group" aria-label="내 주제 고르기"></div>
-  <div class="box"><div class="bar"><span>3-1 내 주제로 바꾸기</span></div>
-<div class="txt" id="topic">지금 만든 웹교안의 틀로 <span class="ph" data-k="title">[손 씻기]</span> 웹교안을 새 HTML 파일로 만들어줘.
+  <div class="box"><div class="bar"><span>5-1 내 수업으로 바꾸기</span></div>
+<div class="txt" id="topic">지금 웹교안과 똑같은 모양으로 <span class="ph" data-k="title">[손 씻기]</span> 웹교안을 새로 만들어줘.
 - 순서 카드: <span class="ph" data-k="cards">[물 틀기 → 비누 묻히기 → 30초 문지르기 → 헹구고 닦기]</span>
 - 역할극: <span class="ph" data-k="play">[선생님과 참여자, 손 씻으러 가자고 말하고 대답하기]</span>
 - 듣기 게임: <span class="ph" data-k="game">[비누 · 수건 · 물]</span> 중 맞는 그림 누르기
 - 새로 더할 것: <span class="ph" data-k="extra">[누르면 숫자를 크게 세어 주는 30초 타이머]</span>
-- O, X 퀴즈 3문제와 힌트, 영상 자막도 새 주제로
-- 그림 칸은 새 장면에 맞는 단순한 SVG 그림으로
-디자인, 듣기, 고치기, 저장은 그대로 둬. 쉬운 말로, 실명 없이. 모르는 내용은 [확인 필요]로 적어줘.</div></div>
-  <div class="box"><div class="bar"><span>3-2 우리 센터에 맞게 다듬기</span></div>
-<div class="txt"><span class="ph">[2]</span>번 카드를 <span class="ph">[우리 센터에서 실제로 하는 순서]</span>로 바꾸고, 말풍선은 <span class="ph">[우리가 평소 쓰는 말]</span>로. 나머지는 그대로 둬.</div></div>
-  <p class="check">내웹교안 폴더의 index.html을 열어 카드 순서가 맞는지, 고치기 단추가 되는지</p>
-  <details class="more"><summary>안 될 때, 같은 주제로 다음 회차 만들기</summary>
+- O, X 퀴즈 3문제와 힌트, 그림도 새 주제에 맞게
+디자인과 단추는 그대로 둬. 쉬운 말로, 실명 없이. 모르는 내용은 [확인 필요]로 적어줘.</div></div>
+  <div class="box"><div class="bar"><span>5-2 우리 센터에 맞게</span></div>
+<div class="txt"><span class="ph">[2]</span>번 카드를 <span class="ph">[우리 센터에서 실제로 하는 순서]</span>로 바꾸고, 말풍선은 <span class="ph">[우리가 평소 쓰는 말]</span>로 바꿔줘. 나머지는 그대로 둬.</div></div>
+  <p class="check">카드 순서가 우리 센터와 맞는지, [확인 필요]가 남아 있지 않은지</p>
+  <details class="more"><summary>다음 수업 때 혼자 만드는 순서</summary>
     <ul>
-      <li>한도에 걸리면 비상용 index.html을 열어 <b>선생님용 고치기</b>로 글을 직접 바꾸세요. 클로드 없이도 됩니다.</li>
-      <li>그림을 넣어 저장한 파일은 용량이 커요. 클로드에 다시 올리지 말고, 1번 대화에서 이어서 하세요.</li>
-      <li>카페를 이어서 할 분: <span class="say">지금 웹교안을 2회차 "계산하기"로 바꿔줘. 카드는 금액 말하기 → 카드 받기 → 영수증 드리기. 디자인과 고치기는 그대로 둬.</span></li>
+      <li><a href="1.html#s1">주제카드.txt</a>를 새 주제로 만들어 1차시 순서대로 하고, 2차시 <b>2-1</b>에서 파란 글씨만 바꿔 보내요.</li>
+      <li>카페를 이어서 할 분: <span class="say">지금 웹교안을 2회차 "계산하기"로 바꿔줘. 카드는 금액 말하기 → 카드 받기 → 영수증 드리기. 디자인과 단추는 그대로 둬.</span></li>
+      <li>내 주제 그림은 <a href="1.html#s4">1차시 4번</a>에 새 주제카드를 올려 그려요.</li>
       <li>활동지나 수업안까지 필요하면 <a href="extra-topics.html">주제별 교안 틀</a>에서 골라 쓰세요.</li>
-      <li>내 주제 그림은 <a href="1.html#s4">1차시 4-3</a>에서 장면 설명만 바꿔 챗GPT로 그려요.</li>
+      <li>그림을 넣어 저장한 파일은 커서 클로드에 다시 올리지 않아요. 대화에서 이어서 해요.</li>
+      <li>한도에 걸리면 비상용 웹교안을 열어 <b>선생님용 고치기</b>로 글을 직접 바꿔요.</li>
     </ul>
-  </details>
-  <details class="more"><summary>먼저 끝났다면: 활동 순서 미리 보기 (시각 일정표)</summary>
-    <p>오늘 할 일을 미리 보여 주면 이용인이 덜 불안해요. 앞 교시의 <b>위기행동 예방</b>에도 이어지는 쓰임입니다.</p>
-    <div class="box"><div class="bar"><span>시각 일정표</span></div>
-<div class="txt">오늘 활동 순서를 보여 주는 웹페이지를 만들어줘.
-<span class="ph">[도착 → 손 씻기 → 카페 연습 → 쉬는 시간 → 점심]</span>
-칸마다 큰 그림 + 한 단어, 지금 하는 칸은 크게 표시, "다음" 단추로 넘기기, 듣기.
-바뀌는 일정은 "오늘은 달라요" 표시. 고치기 단추 포함.</div></div>
   </details>
 </section>
 
-<section id="s4" data-n="4" class="key" data-t="링크와 QR">
-  <div class="head"><span class="num">4</span><h2>링크 · QR로 나누기</h2><span class="req">선생님 요청</span><span class="time">10분</span></div>
-  <p class="goal">폴더를 버셀에 올리면 내 주소가 생깁니다. 그 주소를 QR로 만들어요.</p>
-  <div class="io"><div><span>넣는 것</span>3번에서 만든 <b class="file">내웹교안</b> 폴더 (못 만들었으면 카페웹교안)</div><div><span>나오는 것</span>내 웹교안 주소와 QR</div></div>
-  <div class="do"><h3>할 일</h3><ol class="todo">
-    <li><i class="at w">버셀</i><span><b>vercel.com/drop</b>을 열고 Google로 가입해요. 요금제는 <b>Hobby</b>(무료)를 골라요.</span></li>
-    <li><i class="at w">버셀</i><span><b>내웹교안 폴더</b>를 화면에 끌어다 놓아요.</span></li>
-    <li><i class="at w">버셀</i><span>이름을 영어로 적고 <b>Deploy</b>를 눌러요.</span></li>
-    <li><i class="at w">버셀</i><span>다 되면 내 주소를 크롬으로 열어요.</span></li>
-    <li><i class="at m">내 컴퓨터</i><span>크롬 주소창의 <b>공유 → QR 코드 만들기</b>에서 QR을 다운로드해요.</span></li>
-    <li><i class="at h">휴대폰</i><span>카메라로 QR을 찍어요.</span></li>
+<section id="s6" data-n="6" class="key" data-t="링크와 QR">
+  <div class="head"><span class="num">6</span><h2>링크 · QR로 나누기</h2><span class="req">선생님 요청</span><span class="time">7분</span></div>
+  <p class="goal">파일로 보내면 휴대폰에서 안 열리는 일이 많아요. <b>링크</b>로 보내면 한 번 누르면 열립니다.</p>
+  <div class="io"><div><span>넣는 것</span>5번의 내 수업 웹교안</div><div><span>나오는 것</span>내 링크와 QR</div></div>
+  <h3>빠른 방법: 클로드 링크</h3>
+  <div class="do"><ol class="todo">
+    <li><i class="at c">클로드</i><span>오른쪽 창 위의 <b>공개(Publish)</b>를 누르고 <b>링크를 복사</b>해요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>크롬에서 <b>Ctrl + Shift + N</b>으로 새 창을 열고 링크를 붙여 넣어요. 로그인 없이 열리면 성공이에요.</span></li>
+    <li><i class="at m">내 컴퓨터</i><span>원래 크롬 창에서도 링크를 열고, 주소창의 <b>공유 → QR 코드 만들기</b>를 눌러 QR을 다운로드해요.</span></li>
+    <li><i class="at h">휴대폰</i><span>카메라로 QR을 찍어 듣기까지 눌러 봐요.</span></li>
   </ol></div>
-  <p class="check">휴대폰에서 내 웹교안이 열리고 듣기가 되는지. 화면이 다르면 <a href="vercel-help.html">그림으로 보는 버셀 안내</a></p>
-  <p class="note">올린 페이지는 누구나 볼 수 있어요. 이름 · 얼굴 사진 · 연락처는 넣지 마세요.</p>
-  <details class="more"><summary>다시 올리기 · 빠른 방법 · PPT에 QR</summary>
+  <p class="note">링크를 아는 사람은 누구나 볼 수 있어요. 이름, 얼굴 사진, 연락처는 넣지 마세요.</p>
+  <details class="more"><summary>그림을 넣은 웹교안을 올릴 때 · 링크가 로그인하라고 할 때: 버셀</summary>
+  <p>1차시 그림을 넣은 <b>카페웹교안</b> 폴더는 버셀에 올려요. 내 수업 웹교안은 내려받아 <b>내웹교안</b> 폴더에 index.html로 넣으면 똑같이 올릴 수 있어요.</p>
+  <div class="do"><ol class="todo">
+    <li><i class="at w">버셀</i><span><b>vercel.com/drop</b>을 열고 Google로 가입해요. 요금제는 <b>Hobby</b>(무료)를 골라요. 카드 번호를 물으면 뒤로 가서 Hobby를 다시 골라요.</span></li>
+    <li><i class="at w">버셀</i><span><b>폴더째</b> 화면에 끌어다 놓고, 이름을 영어로 적어 <b>Deploy</b>를 눌러요.</span></li>
+    <li><i class="at w">버셀</i><span>내 주소를 크롬으로 열어 위와 같이 QR을 만들어요.</span></li>
+  </ol></div>
     <ul>
-      <li>고친 뒤에는 drop이 아니라 <b>내 프로젝트 화면</b>에 올려야 주소와 QR이 그대로예요. → <a href="vercel-help.html">화면으로 따라 하기</a></li>
-      <li>빠르게 나눌 때는 아티팩트 창의 <b>게시(Publish)</b> 링크도 쓸 수 있어요.</li>
-      <li>PPT 끝에 QR: <span class="say">올린 PPT 끝에 QR 그림 슬라이드를 추가하고 "집에서 다시 봐요". 나머지는 그대로.</span></li>
+      <li>화면이 다르면 <a href="vercel-help.html">그림으로 보는 버셀 안내</a></li>
+      <li>고친 뒤에는 drop이 아니라 <b>내 프로젝트 화면</b>에 올려야 주소와 QR이 그대로예요.</li>
     </ul>
+  </details>
+  <details class="more"><summary>PPT 끝에 QR 넣기</summary>
+    <ul><li>1차시에 만든 <b>발표자료_완성</b>을 파워포인트로 열고, 마지막 장에 <b>삽입 → 그림</b>으로 QR을 넣어요.</li></ul>
   </details>
 </section>
 
 <section id="q" data-n="정리" data-t="정리">
-  <div class="head"><span class="num y">✓</span><h2>정리 — 보여 주고, 하나 정하기</h2><span class="time">5분</span></div>
+  <div class="head"><span class="num y">✓</span><h2>정리 — 보여 주고, 하나 정하기</h2><span class="time">4분</span></div>
   <div class="do"><h3>할 일</h3><ol class="todo">
     <li><i class="at h">휴대폰</i><span>옆 사람의 QR을 찍어 웹교안을 눌러 봐요.</span></li>
     <li><i class="at a">다 같이</i><span>오늘 만든 내 교안을 <b>언제, 누구와</b> 써 볼지 한 줄로 적어요.</span></li>
@@ -205,8 +269,8 @@
     <li><i class="at a">다 같이</i><span>시간이 남으면 <a href="#more">아래 1번</a>부터 해요.</span></li>
   </ol></div>
   <div class="quiz">
-    <details><summary>같은 캐릭터를 쓰려면 매번 새 대화에서 그린다.</summary><p><span class="x">X</span> 같은 대화에서, 캐릭터 그림을 기준으로 그려요.</p></details>
-    <details><summary>웹교안 글자를 고치려면 코드를 알아야 한다.</summary><p><span class="x">X</span> 고치기 단추를 쓰거나, 클로드에게 "이것만 바꿔줘"라고 하면 돼요.</p></details>
+    <details><summary>글씨만 키우고 싶어도 처음부터 다시 만들어 달라고 한다.</summary><p><span class="x">X</span> "글씨만 크게 해줘. 나머지는 그대로 둬." 한마디면 돼요.</p></details>
+    <details><summary>공개한 링크는 주소를 아는 사람이면 누구나 볼 수 있다.</summary><p><b>O</b> 그래서 이름, 얼굴 사진, 연락처는 넣지 않아요.</p></details>
   </div>
 </section>
 
